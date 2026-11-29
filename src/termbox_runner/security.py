@@ -269,3 +269,7 @@ def calculate_swap_limit_bytes(memory_bytes: int, swap_ratio: float = 1.0) -> in
     if swap_ratio <= 0:
         return memory_bytes
     return int(memory_bytes * (1.0 + swap_ratio))
+
+def is_valid_stop_signal(sig: str) -> bool:
+    """Validate standard container termination stop signals."""
+    return sig.upper() in ("SIGTERM", "SIGKILL", "SIGINT", "SIGQUIT", "SIGHUP", "SIGUSR1", "SIGUSR2")
