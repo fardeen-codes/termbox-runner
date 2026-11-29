@@ -1121,3 +1121,10 @@ async def get_error_rate_endpoint(storage: RunStorage = Depends(get_storage_depe
 async def get_runs_by_duration_filter(min_ms: float = 0.0, max_ms: float = 60000.0, storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import query_runs_by_duration_range
     return {"run_ids": await query_runs_by_duration_range(storage, min_ms, max_ms)}
+
+@app.get("/stats/latency-iqr")
+async def get_latency_iqr_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import calculate_latency_iqr, calculate_latency_variance
+    return {"iqr_ms": calculate_latency_iqr(durs), "variance_ms": calculate_latency_variance(durs), "samples": len(durs)}
