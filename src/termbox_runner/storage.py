@@ -985,3 +985,10 @@ async def query_successful_runs(storage, limit: int = 50) -> list[str]:
     async with conn.execute("SELECT run_id FROM runs WHERE exit_code = 0 ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def query_failed_runs(storage, limit: int = 50) -> list[str]:
+    """Return list of run IDs with non-zero exit code."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE exit_code != 0 AND exit_code IS NOT NULL ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
