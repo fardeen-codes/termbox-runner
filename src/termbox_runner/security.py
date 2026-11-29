@@ -280,3 +280,7 @@ def format_tmpfs_mount_options(size_mb: int, mode: str = "1777", noexec: bool = 
     if noexec:
         opts.append("noexec")
     return ",".join(opts)
+
+def normalize_cpu_period(period_us: int) -> int:
+    """Clamp CFS scheduler period within safe bounds [1000, 1000000] us."""
+    return max(1000, min(1000000, period_us))
