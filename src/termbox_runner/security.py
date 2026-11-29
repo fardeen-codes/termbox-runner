@@ -284,3 +284,10 @@ def format_tmpfs_mount_options(size_mb: int, mode: str = "1777", noexec: bool = 
 def normalize_cpu_period(period_us: int) -> int:
     """Clamp CFS scheduler period within safe bounds [1000, 1000000] us."""
     return max(1000, min(1000000, period_us))
+
+def is_valid_dns_search_domain(domain: str) -> bool:
+    """Validate DNS search domain conforming to RFC 1035."""
+    import re
+    if not domain or len(domain) > 253:
+        return False
+    return bool(re.match(r"^([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?$", domain))
