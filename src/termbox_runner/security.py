@@ -263,3 +263,9 @@ def sanitize_env_var_name(name: str) -> str:
     if clean and clean[0].isdigit():
         clean = "_" + clean
     return clean.upper()
+
+def calculate_swap_limit_bytes(memory_bytes: int, swap_ratio: float = 1.0) -> int:
+    """Calculate total memory + swap limit based on memory cap and swap ratio."""
+    if swap_ratio <= 0:
+        return memory_bytes
+    return int(memory_bytes * (1.0 + swap_ratio))
