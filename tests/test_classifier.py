@@ -380,3 +380,20 @@ def test_modern_detectors_and_extractors():
     assert detect_playwright_page_crashed("playwright.TargetPageCrashed: Target crashed") is True
     assert extract_cypress_failed_count("Spec execution finished: 3 failed, 12 passed") == 3
     assert count_shellcheck_findings("line 2:\n  ^-- SC2086 (info): Double quote to prevent globbing") == 1
+
+
+def test_classifier_scripting_languages():
+    from termbox_runner.classifier import (
+        detect_ruby_syntax_error,
+        detect_php_fatal_error,
+        detect_perl_compilation_error,
+        detect_elixir_compile_error,
+        detect_lua_runtime_error,
+        detect_recursion_error,
+    )
+    assert detect_ruby_syntax_error("test.rb:5: syntax error, unexpected end-of-input") is True
+    assert detect_php_fatal_error("PHP Fatal error: Uncaught Error: Call to undefined function") is True
+    assert detect_perl_compilation_error("Execution of script.pl aborted due to compilation errors.") is True
+    assert detect_elixir_compile_error("** (CompileError) lib/foo.ex: undefined function") is True
+    assert detect_lua_runtime_error("lua: test.lua:10: attempt to index a nil value") is True
+    assert detect_recursion_error("RecursionError: maximum recursion depth exceeded while calling a Python object") is True
