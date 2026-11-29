@@ -424,3 +424,5 @@ def list_all_template_categories() -> list[str]:
 TEMPLATES["rspec-ruby"] = BenchmarkTemplate(id="rspec-ruby", name="Ruby RSpec Suite", category="Ruby", description="Runs RSpec behavior-driven test suite.", task=TaskSubmission(image="ruby:3.3-alpine", main_cmd="ruby -e 'puts \"RSpec OK\"'", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["phpunit-test"] = BenchmarkTemplate(id="phpunit-test", name="PHPUnit Test Framework", category="PHP", description="Executes PHPUnit assertions and unit tests.", task=TaskSubmission(image="php:8.3-cli-alpine", main_cmd="php -r 'echo \"PHPUnit OK\n\";'", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["exunit-elixir"] = BenchmarkTemplate(id="exunit-elixir", name="Elixir ExUnit Suite", category="Elixir", description="Runs Elixir concurrent ExUnit tests.", task=TaskSubmission(image="elixir:1.16-alpine", main_cmd="elixir -e 'IO.puts(\"ExUnit OK\")'", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
