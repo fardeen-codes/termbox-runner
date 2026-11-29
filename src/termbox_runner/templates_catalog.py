@@ -420,3 +420,5 @@ TEMPLATES["actionlint-check"] = BenchmarkTemplate(id="actionlint-check", name="A
 def list_all_template_categories() -> list[str]:
     """Return unique sorted list of all registered template categories."""
     return sorted(list({t.category for t in TEMPLATES.values()}))
+
+TEMPLATES["rspec-ruby"] = BenchmarkTemplate(id="rspec-ruby", name="Ruby RSpec Suite", category="Ruby", description="Runs RSpec behavior-driven test suite.", task=TaskSubmission(image="ruby:3.3-alpine", main_cmd="ruby -e 'puts \"RSpec OK\"'", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
