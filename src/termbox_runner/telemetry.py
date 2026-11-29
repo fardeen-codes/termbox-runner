@@ -306,3 +306,13 @@ def calculate_latency_variance(durations: list[float]) -> float:
         return 0.0
     mean = sum(durations) / len(durations)
     return sum((x - mean) ** 2 for x in durations) / (len(durations) - 1)
+
+def calculate_latency_iqr(durations: list[float]) -> float:
+    """Calculate interquartile range (IQR = Q3 - Q1) of execution latencies."""
+    if len(durations) < 4:
+        return 0.0
+    s = sorted(durations)
+    n = len(s)
+    q1 = s[n // 4]
+    q3 = s[(3 * n) // 4]
+    return float(q3 - q1)
