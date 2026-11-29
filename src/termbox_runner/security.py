@@ -255,3 +255,11 @@ def forbid_privileged_mode(privileged: bool) -> bool:
 def is_forbidden_socket_mount(host_path: str) -> bool:
     """Check if mount path attempts to expose docker.sock."""
     return "docker.sock" in host_path.lower()
+
+def sanitize_env_var_name(name: str) -> str:
+    """Sanitize environment variable name to ensure safe POSIX compliance."""
+    import re
+    clean = re.sub(r"[^a-zA-Z0-9_]", "_", name)
+    if clean and clean[0].isdigit():
+        clean = "_" + clean
+    return clean.upper()
