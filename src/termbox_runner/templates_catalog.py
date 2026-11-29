@@ -428,3 +428,5 @@ TEMPLATES["phpunit-test"] = BenchmarkTemplate(id="phpunit-test", name="PHPUnit T
 TEMPLATES["exunit-elixir"] = BenchmarkTemplate(id="exunit-elixir", name="Elixir ExUnit Suite", category="Elixir", description="Runs Elixir concurrent ExUnit tests.", task=TaskSubmission(image="elixir:1.16-alpine", main_cmd="elixir -e 'IO.puts(\"ExUnit OK\")'", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["busted-lua"] = BenchmarkTemplate(id="busted-lua", name="Lua Busted Framework", category="Lua", description="Executes Busted BDD tests for Lua scripts.", task=TaskSubmission(image="nickblah/lua:5.4-alpine", main_cmd="lua -e 'print(\"Busted OK\")'", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["dart-test"] = BenchmarkTemplate(id="dart-test", name="Dart Test Harness", category="Dart", description="Runs Dart SDK automated unit tests.", task=TaskSubmission(image="dart:stable-sdk", main_cmd="dart --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=20.0)))
