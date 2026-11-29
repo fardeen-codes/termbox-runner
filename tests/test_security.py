@@ -167,3 +167,26 @@ def test_sandboxing_options_and_ulimits():
     assert is_valid_host_ip("999.1.1.1") is False
     assert forbid_privileged_mode(False) is True
     assert is_forbidden_socket_mount("/var/run/docker.sock") is True
+
+
+def test_security_stop_signals_and_env():
+    from termbox_runner.security import (
+        sanitize_env_var_name,
+        calculate_swap_limit_bytes,
+        is_valid_stop_signal,
+        format_tmpfs_mount_options,
+        normalize_cpu_period,
+        is_valid_dns_search_domain,
+    )
+    assert sanitize_env_var_name("my-var-1") == "MY_VAR_1"
+    assert sanitize_env_var_name("1var") == "_1VAR"
+    assert calculate_swap_limit_bytes(100, 1.0) == 200
+    assert calculate_swap_limit_bytes(100, 0.0) == 100
+    assert is_valid_stop_signal("SIGTERM") is True
+    assert is_valid_stop_signal("SIGINVALID") is False
+    opts = format_tmpfs_mount_options(128)
+    assert "size=128m" in opts and "noexec" in opts
+    assert normalize_cpu_period(500) == 1000
+    assert normalize_cpu_period(2000000) == 1000000
+    assert is_valid_dns_search_domain("sub.example.com") is True
+    assert is_valid_dns_search_domain("") is False
