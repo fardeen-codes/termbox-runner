@@ -739,3 +739,7 @@ def detect_php_fatal_error(output: str) -> bool:
 def detect_perl_compilation_error(output: str) -> bool:
     """Detect Perl script compilation failure."""
     return "aborted due to compilation errors" in output.lower()
+
+def detect_elixir_compile_error(output: str) -> bool:
+    """Detect Elixir compiler failure."""
+    return "** (compileerror)" in output.lower()
