@@ -978,3 +978,10 @@ async def calculate_average_duration_by_image(storage) -> dict[str, float]:
         if getattr(r, "duration_ms", None) is not None:
             img_map.setdefault(img, []).append(r.duration_ms)
     return {img: sum(durs) / len(durs) for img, durs in img_map.items()}
+
+async def query_successful_runs(storage, limit: int = 50) -> list[str]:
+    """Return list of run IDs with clean exit code 0."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE exit_code = 0 ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
