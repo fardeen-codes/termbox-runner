@@ -273,3 +273,10 @@ def calculate_swap_limit_bytes(memory_bytes: int, swap_ratio: float = 1.0) -> in
 def is_valid_stop_signal(sig: str) -> bool:
     """Validate standard container termination stop signals."""
     return sig.upper() in ("SIGTERM", "SIGKILL", "SIGINT", "SIGQUIT", "SIGHUP", "SIGUSR1", "SIGUSR2")
+
+def format_tmpfs_mount_options(size_mb: int, mode: str = "1777", noexec: bool = True) -> str:
+    """Format mount options string for container tmpfs."""
+    opts = [f"size={size_mb}m", f"mode={mode}", "nosuid", "nodev"]
+    if noexec:
+        opts.append("noexec")
+    return ",".join(opts)
