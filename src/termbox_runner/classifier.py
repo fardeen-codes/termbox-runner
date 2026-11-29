@@ -727,3 +727,7 @@ def count_shellcheck_findings(output: str) -> int:
     """Count SC code violations in Shellcheck output."""
     import re
     return len(re.findall(r"\^-- SC\d{4}", output))
+
+def detect_ruby_syntax_error(output: str) -> bool:
+    """Detect syntax error in Ruby output."""
+    return "syntax error, unexpected" in output.lower()
