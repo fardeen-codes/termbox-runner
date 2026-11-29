@@ -143,3 +143,22 @@ def test_telemetry_tps_and_jitter():
     assert estimate_throughput_tps(10, 1000.0) == 10.0
     assert calculate_error_rate_percentage(5, 50) == 10.0
     assert calculate_memory_efficiency_ratio(128.0, 256.0) == 0.5
+
+
+def test_telemetry_variance_and_iqr():
+    from termbox_runner.telemetry import calculate_latency_variance, calculate_latency_iqr
+    assert calculate_latency_variance([10.0, 10.0]) == 0.0
+    assert calculate_latency_variance([10.0, 20.0]) == 50.0
+    vals = [10.0, 20.0, 30.0, 40.0, 50.0]
+    assert calculate_latency_iqr(vals) > 0.0
+
+async def test_storage_success_and_fail_queries(tmp_path):
+    from termbox_runner.storage import RunStorage, query_successful_runs, query_failed_runs
+    db_file = str(tmp_path / "succ_test.db")
+    storage = RunStorage(db_file)
+    await storage.init_db()
+    res1 = await query_successful_runs(storage, 10)
+    assert isinstance(res1, list)
+    res2 = await query_failed_runs(storage, 10)
+    assert isinstance(res2, list)
+    await storage.close()
