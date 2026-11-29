@@ -743,3 +743,8 @@ def detect_perl_compilation_error(output: str) -> bool:
 def detect_elixir_compile_error(output: str) -> bool:
     """Detect Elixir compiler failure."""
     return "** (compileerror)" in output.lower()
+
+def detect_lua_runtime_error(output: str) -> bool:
+    """Detect Lua script runtime error."""
+    low = output.lower()
+    return "attempt to index" in low or "attempt to call" in low or ("lua: " in low and "assertion failed" in low)
