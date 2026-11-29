@@ -299,3 +299,10 @@ def calculate_memory_efficiency_ratio(used_mb: float, allocated_mb: float) -> fl
     if allocated_mb <= 0:
         return 0.0
     return min(1.0, max(0.0, used_mb / allocated_mb))
+
+def calculate_latency_variance(durations: list[float]) -> float:
+    """Calculate sample variance of execution latencies."""
+    if len(durations) < 2:
+        return 0.0
+    mean = sum(durations) / len(durations)
+    return sum((x - mean) ** 2 for x in durations) / (len(durations) - 1)
