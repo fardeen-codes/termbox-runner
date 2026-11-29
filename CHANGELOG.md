@@ -93,3 +93,9 @@
 - Slack Block Kit and Discord Webhook alert exporters.
 - Telemetry TPS, latency jitter, and EMA trackers.
 - Ulimits parsing and security hardening validators.
+
+## [1.2.0] - 2026-11-29
+### Added
+- Added language runner presets for Ruby (RSpec), PHP (PHPUnit), Elixir (ExUnit), Lua (Busted), Dart, and Swift.
+- Added telemetry IQR and variance analysis.
+- Added stop signal validators and CFS period normalizer.
