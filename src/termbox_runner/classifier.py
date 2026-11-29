@@ -748,3 +748,7 @@ def detect_lua_runtime_error(output: str) -> bool:
     """Detect Lua script runtime error."""
     low = output.lower()
     return "attempt to index" in low or "attempt to call" in low or ("lua: " in low and "assertion failed" in low)
+
+def detect_recursion_error(output: str) -> bool:
+    """Detect Python RecursionError."""
+    return "recursionerror: maximum recursion depth exceeded" in output.lower()
