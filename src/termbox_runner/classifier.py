@@ -735,3 +735,7 @@ def detect_ruby_syntax_error(output: str) -> bool:
 def detect_php_fatal_error(output: str) -> bool:
     """Detect PHP fatal runtime error."""
     return "fatal error: uncaught" in output.lower() or "php fatal error:" in output.lower()
+
+def detect_perl_compilation_error(output: str) -> bool:
+    """Detect Perl script compilation failure."""
+    return "aborted due to compilation errors" in output.lower()
