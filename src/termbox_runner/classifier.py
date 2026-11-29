@@ -731,3 +731,7 @@ def count_shellcheck_findings(output: str) -> int:
 def detect_ruby_syntax_error(output: str) -> bool:
     """Detect syntax error in Ruby output."""
     return "syntax error, unexpected" in output.lower()
+
+def detect_php_fatal_error(output: str) -> bool:
+    """Detect PHP fatal runtime error."""
+    return "fatal error: uncaught" in output.lower() or "php fatal error:" in output.lower()
