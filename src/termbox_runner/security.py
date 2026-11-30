@@ -291,3 +291,9 @@ def is_valid_dns_search_domain(domain: str) -> bool:
     if not domain or len(domain) > 253:
         return False
     return bool(re.match(r"^([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?$", domain))
+
+def is_valid_memory_swap_limit(mem_bytes: int, swap_bytes: int) -> bool:
+    """Validate memory-swap limit is >= memory or unlimited (-1)."""
+    if swap_bytes == -1:
+        return True
+    return swap_bytes >= mem_bytes
