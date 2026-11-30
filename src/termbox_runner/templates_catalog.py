@@ -432,3 +432,5 @@ TEMPLATES["busted-lua"] = BenchmarkTemplate(id="busted-lua", name="Lua Busted Fr
 TEMPLATES["dart-test"] = BenchmarkTemplate(id="dart-test", name="Dart Test Harness", category="Dart", description="Runs Dart SDK automated unit tests.", task=TaskSubmission(image="dart:stable-sdk", main_cmd="dart --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=20.0)))
 
 TEMPLATES["swift-test"] = BenchmarkTemplate(id="swift-test", name="Swift Package Manager Test", category="Swift", description="Executes swift test package assertions.", task=TaskSubmission(image="swift:5.9-slim", main_cmd="swift --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["pytest-watch"] = BenchmarkTemplate(id="pytest-watch", name="Pytest Watcher Harness", category="Testing", description="Runs test-driven loop with pytest-watch.", task=TaskSubmission(image="python:3.12-slim", main_cmd="pytest -h", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
