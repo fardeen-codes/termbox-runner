@@ -190,3 +190,12 @@ def test_security_stop_signals_and_env():
     assert normalize_cpu_period(2000000) == 1000000
     assert is_valid_dns_search_domain("sub.example.com") is True
     assert is_valid_dns_search_domain("") is False
+
+
+def test_swap_limit_and_seccomp():
+    from termbox_runner.security import is_valid_memory_swap_limit, is_valid_builtin_seccomp_profile
+    assert is_valid_memory_swap_limit(1024, 2048) is True
+    assert is_valid_memory_swap_limit(1024, -1) is True
+    assert is_valid_memory_swap_limit(1024, 512) is False
+    assert is_valid_builtin_seccomp_profile("default") is True
+    assert is_valid_builtin_seccomp_profile("unknown") is False
