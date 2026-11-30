@@ -297,3 +297,7 @@ def is_valid_memory_swap_limit(mem_bytes: int, swap_bytes: int) -> bool:
     if swap_bytes == -1:
         return True
     return swap_bytes >= mem_bytes
+
+def is_valid_builtin_seccomp_profile(name: str) -> bool:
+    """Check if profile name is a recognized Docker builtin."""
+    return name.lower() in ("default", "unconfined", "audit")
