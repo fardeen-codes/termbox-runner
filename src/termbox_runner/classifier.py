@@ -756,3 +756,7 @@ def detect_recursion_error(output: str) -> bool:
 def detect_zig_compile_error(output: str) -> bool:
     """Detect Zig compilation failure messages."""
     return ".zig:" in output and ": error: " in output
+
+def detect_rust_e0506_error(output: str) -> bool:
+    """Detect Rust cannot assign because borrowed [E0506] error."""
+    return "cannot assign to" in output.lower() and "because it is borrowed" in output.lower()
