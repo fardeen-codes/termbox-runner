@@ -397,3 +397,9 @@ def test_classifier_scripting_languages():
     assert detect_elixir_compile_error("** (CompileError) lib/foo.ex: undefined function") is True
     assert detect_lua_runtime_error("lua: test.lua:10: attempt to index a nil value") is True
     assert detect_recursion_error("RecursionError: maximum recursion depth exceeded while calling a Python object") is True
+
+
+def test_zig_and_rust_e0506():
+    from termbox_runner.classifier import detect_zig_compile_error, detect_rust_e0506_error
+    assert detect_zig_compile_error("src/main.zig:15:9: error: expected ';' after statement") is True
+    assert detect_rust_e0506_error("error[E0506]: cannot assign to `x` because it is borrowed") is True
