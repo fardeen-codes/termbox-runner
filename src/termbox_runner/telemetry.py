@@ -316,3 +316,15 @@ def calculate_latency_iqr(durations: list[float]) -> float:
     q1 = s[n // 4]
     q3 = s[(3 * n) // 4]
     return float(q3 - q1)
+
+def calculate_duration_skewness(durations: list[float]) -> float:
+    """Calculate Fisher-Pearson standardized moment coefficient for skewness."""
+    if len(durations) < 3:
+        return 0.0
+    n = len(durations)
+    mean = sum(durations) / n
+    std = (sum((x - mean) ** 2 for x in durations) / n) ** 0.5
+    if std == 0.0:
+        return 0.0
+    m3 = sum((x - mean) ** 3 for x in durations) / n
+    return m3 / (std ** 3)
