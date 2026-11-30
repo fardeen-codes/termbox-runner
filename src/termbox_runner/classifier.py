@@ -752,3 +752,7 @@ def detect_lua_runtime_error(output: str) -> bool:
 def detect_recursion_error(output: str) -> bool:
     """Detect Python RecursionError."""
     return "recursionerror: maximum recursion depth exceeded" in output.lower()
+
+def detect_zig_compile_error(output: str) -> bool:
+    """Detect Zig compilation failure messages."""
+    return ".zig:" in output and ": error: " in output
