@@ -162,3 +162,16 @@ async def test_storage_success_and_fail_queries(tmp_path):
     res2 = await query_failed_runs(storage, 10)
     assert isinstance(res2, list)
     await storage.close()
+
+
+async def test_skewness_and_exit_code_query(tmp_path):
+    from termbox_runner.telemetry import calculate_duration_skewness
+    from termbox_runner.storage import RunStorage, query_runs_by_exit_code
+    vals = [10.0, 10.0, 10.0, 50.0]
+    assert calculate_duration_skewness(vals) > 0.0
+    db_file = str(tmp_path / "exit_test.db")
+    storage = RunStorage(db_file)
+    await storage.init_db()
+    res = await query_runs_by_exit_code(storage, 0, 10)
+    assert isinstance(res, list)
+    await storage.close()
