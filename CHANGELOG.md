@@ -99,3 +99,9 @@
 - Added language runner presets for Ruby (RSpec), PHP (PHPUnit), Elixir (ExUnit), Lua (Busted), Dart, and Swift.
 - Added telemetry IQR and variance analysis.
 - Added stop signal validators and CFS period normalizer.
+
+## [1.2.1] - 2026-11-30
+### Added
+- Added Zig compiler error and Rust E0506 borrow checker detectors.
+- Added telemetry distribution skewness calculator.
+- Added query_runs_by_exit_code storage function.
