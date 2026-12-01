@@ -328,3 +328,15 @@ def calculate_duration_skewness(durations: list[float]) -> float:
         return 0.0
     m3 = sum((x - mean) ** 3 for x in durations) / n
     return m3 / (std ** 3)
+
+def calculate_duration_kurtosis(durations: list[float]) -> float:
+    """Calculate excess kurtosis of execution durations."""
+    if len(durations) < 4:
+        return 0.0
+    n = len(durations)
+    mean = sum(durations) / n
+    var = sum((x - mean) ** 2 for x in durations) / n
+    if var == 0.0:
+        return 0.0
+    m4 = sum((x - mean) ** 4 for x in durations) / n
+    return (m4 / (var ** 2)) - 3.0
