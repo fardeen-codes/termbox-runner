@@ -760,3 +760,7 @@ def detect_zig_compile_error(output: str) -> bool:
 def detect_rust_e0506_error(output: str) -> bool:
     """Detect Rust cannot assign because borrowed [E0506] error."""
     return "cannot assign to" in output.lower() and "because it is borrowed" in output.lower()
+
+def detect_python_memory_error(output: str) -> bool:
+    """Detect Python MemoryError exception."""
+    return "memoryerror" in output.lower()
