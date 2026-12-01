@@ -1006,3 +1006,10 @@ async def query_slowest_run_ids(storage, limit: int = 10) -> list[str]:
     async with conn.execute("SELECT run_id FROM runs WHERE duration_ms IS NOT NULL ORDER BY duration_ms DESC LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def query_fastest_run_ids(storage, limit: int = 10) -> list[str]:
+    """Return run IDs ordered by ascending execution duration."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE duration_ms IS NOT NULL AND duration_ms > 0 ORDER BY duration_ms ASC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
