@@ -340,3 +340,13 @@ def calculate_duration_kurtosis(durations: list[float]) -> float:
         return 0.0
     m4 = sum((x - mean) ** 4 for x in durations) / n
     return (m4 / (var ** 2)) - 3.0
+
+def calculate_duration_cv(durations: list[float]) -> float:
+    """Calculate coefficient of variation (std / mean) for durations."""
+    if len(durations) < 2:
+        return 0.0
+    mean = sum(durations) / len(durations)
+    if mean == 0.0:
+        return 0.0
+    std = (sum((x - mean) ** 2 for x in durations) / len(durations)) ** 0.5
+    return std / mean
