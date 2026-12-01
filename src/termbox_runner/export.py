@@ -524,3 +524,8 @@ def generate_gitlab_code_quality_json(manifest: RunManifest) -> list[dict]:
         "severity": "major",
         "location": {"path": "main.py", "lines": {"begin": 1}},
     }]
+
+def strip_ansi_escape_codes(text: str) -> str:
+    """Strip ANSI color and control escape sequences from terminal output."""
+    import re
+    return re.sub(r"\x1b\[[0-9;]*[a-zA-Z]", "", text)
