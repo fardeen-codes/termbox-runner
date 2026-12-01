@@ -444,3 +444,5 @@ TEMPLATES["ruff-lint"] = BenchmarkTemplate(id="ruff-lint", name="Ruff Fast Linte
 TEMPLATES["black-check"] = BenchmarkTemplate(id="black-check", name="Black Code Formatter", category="Linting", description="Verifies Python formatting with black --check.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Black OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["go-vet"] = BenchmarkTemplate(id="go-vet", name="Go Vet Analyzer", category="Linting", description="Runs go vet static analysis checks.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["rust-clippy"] = BenchmarkTemplate(id="rust-clippy", name="Rust Clippy Linter", category="Linting", description="Runs cargo clippy lint checks.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
