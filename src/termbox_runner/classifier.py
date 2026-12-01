@@ -786,3 +786,8 @@ def detect_go_panic(output: str) -> bool:
     """Detect Go runtime panic stack trace."""
     low = output.lower()
     return "panic:" in low and ("goroutine " in low or "runtime error:" in low)
+
+def detect_node_unhandled_rejection(output: str) -> bool:
+    """Detect Node.js UnhandledPromiseRejection error."""
+    low = output.lower()
+    return "unhandledpromiserejection" in low or "unhandled promise rejection" in low
