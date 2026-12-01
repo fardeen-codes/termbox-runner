@@ -350,3 +350,13 @@ def calculate_duration_cv(durations: list[float]) -> float:
         return 0.0
     std = (sum((x - mean) ** 2 for x in durations) / len(durations)) ** 0.5
     return std / mean
+
+def calculate_p50(durations: list[float]) -> float:
+    """Calculate 50th percentile (median) duration."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    mid = len(s) // 2
+    if len(s) % 2 == 1:
+        return s[mid]
+    return (s[mid - 1] + s[mid]) / 2.0
