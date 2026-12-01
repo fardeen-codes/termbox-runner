@@ -999,3 +999,10 @@ async def query_runs_by_exit_code(storage, code: int, limit: int = 50) -> list[s
     async with conn.execute("SELECT run_id FROM runs WHERE exit_code = ? ORDER BY created_at DESC LIMIT ?", (code, limit)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def query_slowest_run_ids(storage, limit: int = 10) -> list[str]:
+    """Return run IDs ordered by descending execution duration."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE duration_ms IS NOT NULL ORDER BY duration_ms DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
