@@ -512,3 +512,15 @@ def format_buildkite_annotation(manifest: RunManifest) -> str:
     """Format markdown annotation for Buildkite agent annotate."""
     status = "PASSED" if manifest.exit_code == 0 else "FAILED"
     return f"### Termbox Run `{manifest.run_id}`: **{status}**\n- Exit Code: `{manifest.exit_code}`\n- Duration: `{manifest.duration_ms:.1f}ms`"
+
+def generate_gitlab_code_quality_json(manifest: RunManifest) -> list[dict]:
+    """Generate GitLab Code Quality report JSON list for failed runs."""
+    if manifest.exit_code == 0:
+        return []
+    return [{
+        "description": manifest.failure_reason or f"Run {manifest.run_id} failed with exit code {manifest.exit_code}",
+        "check_name": "termbox-runner",
+        "fingerprint": manifest.run_id,
+        "severity": "major",
+        "location": {"path": "main.py", "lines": {"begin": 1}},
+    }]
