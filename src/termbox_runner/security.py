@@ -305,3 +305,7 @@ def is_valid_builtin_seccomp_profile(name: str) -> bool:
 def is_valid_cpu_shares(shares: int) -> bool:
     """Validate Docker CPU shares within Linux cgroup bounds [2, 262144]."""
     return 2 <= shares <= 262144
+
+def is_valid_blkio_weight(weight: int) -> bool:
+    """Validate block IO relative weight within [10, 1000]."""
+    return 10 <= weight <= 1000
