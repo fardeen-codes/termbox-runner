@@ -781,3 +781,8 @@ def detect_python_import_error(output: str) -> bool:
     """Detect Python ImportError or ModuleNotFoundError."""
     low = output.lower()
     return "importerror:" in low or "modulenotfounderror:" in low
+
+def detect_go_panic(output: str) -> bool:
+    """Detect Go runtime panic stack trace."""
+    low = output.lower()
+    return "panic:" in low and ("goroutine " in low or "runtime error:" in low)
