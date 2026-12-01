@@ -529,3 +529,9 @@ def strip_ansi_escape_codes(text: str) -> str:
     """Strip ANSI color and control escape sequences from terminal output."""
     import re
     return re.sub(r"\x1b\[[0-9;]*[a-zA-Z]", "", text)
+
+def truncate_log_preview(text: str, max_chars: int = 500) -> str:
+    """Truncate log text to max_chars with ellipsis indicator."""
+    if len(text) <= max_chars:
+        return text
+    return text[:max_chars] + "... [truncated]"
