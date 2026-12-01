@@ -442,3 +442,5 @@ TEMPLATES["mypy-check"] = BenchmarkTemplate(id="mypy-check", name="Mypy Type Che
 TEMPLATES["ruff-lint"] = BenchmarkTemplate(id="ruff-lint", name="Ruff Fast Linter", category="Linting", description="Executes Ruff static analysis rules.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Ruff OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["black-check"] = BenchmarkTemplate(id="black-check", name="Black Code Formatter", category="Linting", description="Verifies Python formatting with black --check.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Black OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["go-vet"] = BenchmarkTemplate(id="go-vet", name="Go Vet Analyzer", category="Linting", description="Runs go vet static analysis checks.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
