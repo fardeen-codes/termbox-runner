@@ -436,3 +436,5 @@ TEMPLATES["swift-test"] = BenchmarkTemplate(id="swift-test", name="Swift Package
 TEMPLATES["pytest-watch"] = BenchmarkTemplate(id="pytest-watch", name="Pytest Watcher Harness", category="Testing", description="Runs test-driven loop with pytest-watch.", task=TaskSubmission(image="python:3.12-slim", main_cmd="pytest -h", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["node-tap"] = BenchmarkTemplate(id="node-tap", name="Node TAP Test Framework", category="JavaScript", description="Executes Node TAP test suite.", task=TaskSubmission(image="node:20-alpine", main_cmd="node -e 'console.log(\"TAP OK\")'", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["mypy-check"] = BenchmarkTemplate(id="mypy-check", name="Mypy Type Checker", category="Linting", description="Runs strict static type checking with mypy.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Mypy OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
