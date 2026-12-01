@@ -220,3 +220,26 @@ def test_chatops_and_metric_exporters():
     assert calculate_webhook_backoff(1) == 1.0
     assert calculate_webhook_backoff(3) == 4.0
     assert get_webhook_signature_header() == "X-Termbox-Signature-256"
+
+
+def test_buildkite_gitlab_and_log_helpers():
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits, FailureMode
+    from termbox_runner.export import (
+        format_buildkite_annotation,
+        generate_gitlab_code_quality_json,
+        strip_ansi_escape_codes,
+        truncate_log_preview,
+    )
+    manifest = RunManifest(
+        run_id="run-export-35",
+        task=TaskSubmission(image="alpine", main_cmd="echo fail", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=1,
+        failure_mode=FailureMode.RUNTIME_ERROR,
+        duration_ms=120.0,
+    )
+    ann = format_buildkite_annotation(manifest)
+    assert "FAILED" in ann
+    cq = generate_gitlab_code_quality_json(manifest)
+    assert len(cq) == 1 and cq[0]["fingerprint"] == "run-export-35"
+    assert strip_ansi_escape_codes("\x1b[31mError\x1b[0m") == "Error"
+    assert truncate_log_preview("abcdefghij", max_chars=5) == "abcde... [truncated]"
