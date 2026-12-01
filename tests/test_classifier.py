@@ -403,3 +403,22 @@ def test_zig_and_rust_e0506():
     from termbox_runner.classifier import detect_zig_compile_error, detect_rust_e0506_error
     assert detect_zig_compile_error("src/main.zig:15:9: error: expected ';' after statement") is True
     assert detect_rust_e0506_error("error[E0506]: cannot assign to `x` because it is borrowed") is True
+
+
+def test_python_go_and_node_detectors():
+    from termbox_runner.classifier import (
+        detect_python_memory_error,
+        detect_python_key_error,
+        detect_python_value_error,
+        detect_python_type_error,
+        detect_python_import_error,
+        detect_go_panic,
+        detect_node_unhandled_rejection,
+    )
+    assert detect_python_memory_error("MemoryError: unable to allocate array") is True
+    assert detect_python_key_error("KeyError: 'missing_key'") is True
+    assert detect_python_value_error("ValueError: invalid literal for int()") is True
+    assert detect_python_type_error("TypeError: unsupported operand type(s)") is True
+    assert detect_python_import_error("ModuleNotFoundError: No module named 'foo'") is True
+    assert detect_go_panic("panic: runtime error: index out of range\ngoroutine 1 [running]:") is True
+    assert detect_node_unhandled_rejection("UnhandledPromiseRejection: Promise rejected") is True
