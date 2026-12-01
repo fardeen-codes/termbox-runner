@@ -440,3 +440,5 @@ TEMPLATES["node-tap"] = BenchmarkTemplate(id="node-tap", name="Node TAP Test Fra
 TEMPLATES["mypy-check"] = BenchmarkTemplate(id="mypy-check", name="Mypy Type Checker", category="Linting", description="Runs strict static type checking with mypy.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Mypy OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["ruff-lint"] = BenchmarkTemplate(id="ruff-lint", name="Ruff Fast Linter", category="Linting", description="Executes Ruff static analysis rules.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Ruff OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["black-check"] = BenchmarkTemplate(id="black-check", name="Black Code Formatter", category="Linting", description="Verifies Python formatting with black --check.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Black OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
