@@ -507,3 +507,8 @@ def calculate_webhook_backoff(attempt: int, base_delay: float = 1.0, max_delay: 
 def get_webhook_signature_header() -> str:
     """Return standardized HTTP header for HMAC webhook signatures."""
     return "X-Termbox-Signature-256"
+
+def format_buildkite_annotation(manifest: RunManifest) -> str:
+    """Format markdown annotation for Buildkite agent annotate."""
+    status = "PASSED" if manifest.exit_code == 0 else "FAILED"
+    return f"### Termbox Run `{manifest.run_id}`: **{status}**\n- Exit Code: `{manifest.exit_code}`\n- Duration: `{manifest.duration_ms:.1f}ms`"
