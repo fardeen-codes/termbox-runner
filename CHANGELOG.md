@@ -105,3 +105,10 @@
 - Added Zig compiler error and Rust E0506 borrow checker detectors.
 - Added telemetry distribution skewness calculator.
 - Added query_runs_by_exit_code storage function.
+
+## [1.3.0] - 2026-12-01
+### Added
+- Added linter templates (mypy, ruff, black, go vet, clippy).
+- Added Python, Go panic, and Node.js rejection error detectors.
+- Added Buildkite annotation and GitLab Code Quality JSON exporters.
+- Added latency distribution endpoint (p50, CV, kurtosis) and slowest/fastest storage queries.
