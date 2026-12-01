@@ -328,3 +328,7 @@ def sanitize_container_label_key(key: str) -> str:
     """Sanitize container label key to lowercase alphanumeric and dots/dashes."""
     import re
     return re.sub(r"[^a-z0-9.\-]", "-", key.lower()).strip(".-")
+
+def is_valid_memory_reservation(reservation_mb: int, limit_mb: int) -> bool:
+    """Ensure soft memory reservation does not exceed hard memory limit."""
+    return 4 <= reservation_mb <= limit_mb
