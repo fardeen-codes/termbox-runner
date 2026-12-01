@@ -1128,3 +1128,15 @@ async def get_latency_iqr_endpoint(storage: RunStorage = Depends(get_storage_dep
     durs = [r.duration_ms for r in runs if r.duration_ms is not None]
     from termbox_runner.telemetry import calculate_latency_iqr, calculate_latency_variance
     return {"iqr_ms": calculate_latency_iqr(durs), "variance_ms": calculate_latency_variance(durs), "samples": len(durs)}
+
+@app.get("/stats/latency-distribution")
+async def get_latency_distribution_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import calculate_p50, calculate_duration_cv, calculate_duration_kurtosis
+    return {
+        "p50_ms": calculate_p50(durs),
+        "cv": calculate_duration_cv(durs),
+        "kurtosis": calculate_duration_kurtosis(durs),
+        "samples": len(durs),
+    }
