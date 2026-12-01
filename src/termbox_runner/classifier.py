@@ -768,3 +768,7 @@ def detect_python_memory_error(output: str) -> bool:
 def detect_python_key_error(output: str) -> bool:
     """Detect Python KeyError lookup failure."""
     return "keyerror:" in output.lower()
+
+def detect_python_value_error(output: str) -> bool:
+    """Detect Python ValueError exception."""
+    return "valueerror:" in output.lower()
