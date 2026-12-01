@@ -764,3 +764,7 @@ def detect_rust_e0506_error(output: str) -> bool:
 def detect_python_memory_error(output: str) -> bool:
     """Detect Python MemoryError exception."""
     return "memoryerror" in output.lower()
+
+def detect_python_key_error(output: str) -> bool:
+    """Detect Python KeyError lookup failure."""
+    return "keyerror:" in output.lower()
