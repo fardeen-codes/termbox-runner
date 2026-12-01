@@ -199,3 +199,25 @@ def test_swap_limit_and_seccomp():
     assert is_valid_memory_swap_limit(1024, 512) is False
     assert is_valid_builtin_seccomp_profile("default") is True
     assert is_valid_builtin_seccomp_profile("unknown") is False
+
+
+def test_cpu_shares_blkio_and_dns():
+    from termbox_runner.security import (
+        is_valid_cpu_shares,
+        is_valid_blkio_weight,
+        get_init_process_flag,
+        is_valid_dns_server,
+        sanitize_container_label_key,
+        is_valid_memory_reservation,
+    )
+    assert is_valid_cpu_shares(1024) is True
+    assert is_valid_cpu_shares(1) is False
+    assert is_valid_blkio_weight(500) is True
+    assert is_valid_blkio_weight(5) is False
+    assert get_init_process_flag(True) == ["--init"]
+    assert get_init_process_flag(False) == []
+    assert is_valid_dns_server("1.1.1.1") is True
+    assert is_valid_dns_server("300.1.1.1") is False
+    assert sanitize_container_label_key("Com.Example/App_1") == "com.example-app-1"
+    assert is_valid_memory_reservation(128, 256) is True
+    assert is_valid_memory_reservation(512, 256) is False
