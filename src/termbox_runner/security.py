@@ -309,3 +309,7 @@ def is_valid_cpu_shares(shares: int) -> bool:
 def is_valid_blkio_weight(weight: int) -> bool:
     """Validate block IO relative weight within [10, 1000]."""
     return 10 <= weight <= 1000
+
+def get_init_process_flag(enabled: bool) -> list[str]:
+    """Return --init flag to reap zombie processes inside sandbox container."""
+    return ["--init"] if enabled else []
