@@ -131,3 +131,11 @@ def test_modern_templates_and_categories():
     assert "Systems" in categories
     assert "JavaScript" in categories
     assert "Performance" in categories
+
+
+def test_linter_templates():
+    from termbox_runner.templates_catalog import TEMPLATES, get_templates_by_category
+    for tid in ("mypy-check", "ruff-lint", "black-check", "go-vet", "rust-clippy"):
+        assert tid in TEMPLATES
+    lints = get_templates_by_category("Linting")
+    assert len(lints) >= 5
