@@ -772,3 +772,7 @@ def detect_python_key_error(output: str) -> bool:
 def detect_python_value_error(output: str) -> bool:
     """Detect Python ValueError exception."""
     return "valueerror:" in output.lower()
+
+def detect_python_type_error(output: str) -> bool:
+    """Detect Python TypeError exception."""
+    return "typeerror:" in output.lower()
