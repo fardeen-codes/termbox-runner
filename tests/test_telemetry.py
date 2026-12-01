@@ -175,3 +175,18 @@ async def test_skewness_and_exit_code_query(tmp_path):
     res = await query_runs_by_exit_code(storage, 0, 10)
     assert isinstance(res, list)
     await storage.close()
+
+
+async def test_kurtosis_cv_p50_and_duration_queries(tmp_path):
+    from termbox_runner.telemetry import calculate_duration_kurtosis, calculate_duration_cv, calculate_p50
+    from termbox_runner.storage import RunStorage, query_slowest_run_ids, query_fastest_run_ids
+    vals = [10.0, 20.0, 30.0, 40.0]
+    assert calculate_p50(vals) == 25.0
+    assert calculate_duration_cv(vals) > 0.0
+    assert isinstance(calculate_duration_kurtosis(vals), float)
+    db_file = str(tmp_path / "dur_order.db")
+    storage = RunStorage(db_file)
+    await storage.init_db()
+    assert isinstance(await query_slowest_run_ids(storage, 5), list)
+    assert isinstance(await query_fastest_run_ids(storage, 5), list)
+    await storage.close()
