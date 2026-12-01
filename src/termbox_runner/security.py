@@ -301,3 +301,7 @@ def is_valid_memory_swap_limit(mem_bytes: int, swap_bytes: int) -> bool:
 def is_valid_builtin_seccomp_profile(name: str) -> bool:
     """Check if profile name is a recognized Docker builtin."""
     return name.lower() in ("default", "unconfined", "audit")
+
+def is_valid_cpu_shares(shares: int) -> bool:
+    """Validate Docker CPU shares within Linux cgroup bounds [2, 262144]."""
+    return 2 <= shares <= 262144
