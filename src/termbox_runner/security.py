@@ -313,3 +313,13 @@ def is_valid_blkio_weight(weight: int) -> bool:
 def get_init_process_flag(enabled: bool) -> list[str]:
     """Return --init flag to reap zombie processes inside sandbox container."""
     return ["--init"] if enabled else []
+
+def is_valid_dns_server(ip: str) -> bool:
+    """Validate IPv4 address for custom container DNS server."""
+    parts = ip.split(".")
+    if len(parts) != 4:
+        return False
+    try:
+        return all(0 <= int(p) <= 255 for p in parts)
+    except ValueError:
+        return False
