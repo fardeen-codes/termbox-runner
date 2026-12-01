@@ -323,3 +323,8 @@ def is_valid_dns_server(ip: str) -> bool:
         return all(0 <= int(p) <= 255 for p in parts)
     except ValueError:
         return False
+
+def sanitize_container_label_key(key: str) -> str:
+    """Sanitize container label key to lowercase alphanumeric and dots/dashes."""
+    import re
+    return re.sub(r"[^a-z0-9.\-]", "-", key.lower()).strip(".-")
