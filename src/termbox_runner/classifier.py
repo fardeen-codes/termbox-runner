@@ -776,3 +776,8 @@ def detect_python_value_error(output: str) -> bool:
 def detect_python_type_error(output: str) -> bool:
     """Detect Python TypeError exception."""
     return "typeerror:" in output.lower()
+
+def detect_python_import_error(output: str) -> bool:
+    """Detect Python ImportError or ModuleNotFoundError."""
+    low = output.lower()
+    return "importerror:" in low or "modulenotfounderror:" in low
