@@ -340,3 +340,8 @@ def is_valid_cpu_quota_us(quota_us: int) -> bool:
 def is_valid_ro_mount_path(path: str) -> bool:
     """Ensure read-only bind mount target is an absolute non-root path."""
     return path.startswith("/") and path != "/" and ".." not in path.split("/")
+
+def is_blocked_env_var(name: str) -> bool:
+    """Check whether an environment variable name is blocked for security."""
+    blocked = {"LD_PRELOAD", "LD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES", "DOCKER_HOST"}
+    return name.upper() in blocked
