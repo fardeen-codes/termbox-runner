@@ -1013,3 +1013,10 @@ async def query_fastest_run_ids(storage, limit: int = 10) -> list[str]:
     async with conn.execute("SELECT run_id FROM runs WHERE duration_ms IS NOT NULL AND duration_ms > 0 ORDER BY duration_ms ASC LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def count_total_runs(storage) -> int:
+    """Return total number of runs stored in the database."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs") as cur:
+        row = await cur.fetchone()
+        return row[0] if row else 0
