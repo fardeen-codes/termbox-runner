@@ -448,3 +448,5 @@ TEMPLATES["go-vet"] = BenchmarkTemplate(id="go-vet", name="Go Vet Analyzer", cat
 TEMPLATES["rust-clippy"] = BenchmarkTemplate(id="rust-clippy", name="Rust Clippy Linter", category="Linting", description="Runs cargo clippy lint checks.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["bandit-sec"] = BenchmarkTemplate(id="bandit-sec", name="Bandit Security Linter", category="Security", description="Scans Python code for common security issues.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Bandit OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=15.0)))
+
+TEMPLATES["flake8-lint"] = BenchmarkTemplate(id="flake8-lint", name="Flake8 Style Linter", category="Linting", description="Checks Python PEP8 style compliance with flake8.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Flake8 OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
