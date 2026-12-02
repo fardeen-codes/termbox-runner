@@ -190,3 +190,23 @@ async def test_kurtosis_cv_p50_and_duration_queries(tmp_path):
     assert isinstance(await query_slowest_run_ids(storage, 5), list)
     assert isinstance(await query_fastest_run_ids(storage, 5), list)
     await storage.close()
+
+
+async def test_p90_plain_export_and_total_runs(tmp_path):
+    from termbox_runner.telemetry import calculate_p90
+    from termbox_runner.export import format_plain_text_report
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.storage import RunStorage, count_total_runs
+    assert calculate_p90([10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0]) == 100.0
+    m = RunManifest(
+        run_id="run-plain-1",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=0,
+        duration_ms=42.5,
+    )
+    txt = format_plain_text_report(m)
+    assert "Status: PASSED" in txt
+    storage = RunStorage(str(tmp_path / "count_total.db"))
+    await storage.init_db()
+    assert await count_total_runs(storage) == 0
+    await storage.close()
