@@ -803,3 +803,8 @@ def detect_python_file_not_found_error(output: str) -> bool:
 def detect_java_null_pointer_exception(output: str) -> bool:
     """Detect Java NullPointerException stack trace."""
     return "java.lang.nullpointerexception" in output.lower()
+
+def detect_segfault_message(output: str) -> bool:
+    """Detect segmentation fault message in C/C++ or native runtime output."""
+    low = output.lower()
+    return "segmentation fault" in low or "sigsegv" in low
