@@ -332,3 +332,7 @@ def sanitize_container_label_key(key: str) -> str:
 def is_valid_memory_reservation(reservation_mb: int, limit_mb: int) -> bool:
     """Ensure soft memory reservation does not exceed hard memory limit."""
     return 4 <= reservation_mb <= limit_mb
+
+def is_valid_cpu_quota_us(quota_us: int) -> bool:
+    """Validate CFS CPU quota in microseconds (-1 for unlimited or >= 1000)."""
+    return quota_us == -1 or quota_us >= 1000
