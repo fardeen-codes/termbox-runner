@@ -799,3 +799,7 @@ def detect_python_zero_division_error(output: str) -> bool:
 def detect_python_file_not_found_error(output: str) -> bool:
     """Detect Python FileNotFoundError exception."""
     return "filenotfounderror:" in output.lower()
+
+def detect_java_null_pointer_exception(output: str) -> bool:
+    """Detect Java NullPointerException stack trace."""
+    return "java.lang.nullpointerexception" in output.lower()
