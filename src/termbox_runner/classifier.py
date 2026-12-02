@@ -795,3 +795,7 @@ def detect_node_unhandled_rejection(output: str) -> bool:
 def detect_python_zero_division_error(output: str) -> bool:
     """Detect Python ZeroDivisionError exception."""
     return "zerodivisionerror:" in output.lower()
+
+def detect_python_file_not_found_error(output: str) -> bool:
+    """Detect Python FileNotFoundError exception."""
+    return "filenotfounderror:" in output.lower()
