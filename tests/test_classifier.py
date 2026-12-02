@@ -422,3 +422,16 @@ def test_python_go_and_node_detectors():
     assert detect_python_import_error("ModuleNotFoundError: No module named 'foo'") is True
     assert detect_go_panic("panic: runtime error: index out of range\ngoroutine 1 [running]:") is True
     assert detect_node_unhandled_rejection("UnhandledPromiseRejection: Promise rejected") is True
+
+
+def test_zero_div_file_not_found_npe_and_segfault():
+    from termbox_runner.classifier import (
+        detect_python_zero_division_error,
+        detect_python_file_not_found_error,
+        detect_java_null_pointer_exception,
+        detect_segfault_message,
+    )
+    assert detect_python_zero_division_error("ZeroDivisionError: division by zero") is True
+    assert detect_python_file_not_found_error("FileNotFoundError: [Errno 2] No such file") is True
+    assert detect_java_null_pointer_exception("Exception in thread main java.lang.NullPointerException") is True
+    assert detect_segfault_message("Segmentation fault (core dumped)") is True
