@@ -791,3 +791,7 @@ def detect_node_unhandled_rejection(output: str) -> bool:
     """Detect Node.js UnhandledPromiseRejection error."""
     low = output.lower()
     return "unhandledpromiserejection" in low or "unhandled promise rejection" in low
+
+def detect_python_zero_division_error(output: str) -> bool:
+    """Detect Python ZeroDivisionError exception."""
+    return "zerodivisionerror:" in output.lower()
