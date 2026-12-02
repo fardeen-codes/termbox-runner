@@ -221,3 +221,19 @@ def test_cpu_shares_blkio_and_dns():
     assert sanitize_container_label_key("Com.Example/App_1") == "com.example-app-1"
     assert is_valid_memory_reservation(128, 256) is True
     assert is_valid_memory_reservation(512, 256) is False
+
+
+def test_cpu_quota_ro_mount_and_env_blocklist():
+    from termbox_runner.security import (
+        is_valid_cpu_quota_us,
+        is_valid_ro_mount_path,
+        is_blocked_env_var,
+    )
+    assert is_valid_cpu_quota_us(-1) is True
+    assert is_valid_cpu_quota_us(50000) is True
+    assert is_valid_cpu_quota_us(100) is False
+    assert is_valid_ro_mount_path("/workspace/data") is True
+    assert is_valid_ro_mount_path("/") is False
+    assert is_valid_ro_mount_path("/workspace/../etc") is False
+    assert is_blocked_env_var("LD_PRELOAD") is True
+    assert is_blocked_env_var("APP_ENV") is False
