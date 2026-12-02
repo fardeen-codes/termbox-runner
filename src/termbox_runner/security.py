@@ -336,3 +336,7 @@ def is_valid_memory_reservation(reservation_mb: int, limit_mb: int) -> bool:
 def is_valid_cpu_quota_us(quota_us: int) -> bool:
     """Validate CFS CPU quota in microseconds (-1 for unlimited or >= 1000)."""
     return quota_us == -1 or quota_us >= 1000
+
+def is_valid_ro_mount_path(path: str) -> bool:
+    """Ensure read-only bind mount target is an absolute non-root path."""
+    return path.startswith("/") and path != "/" and ".." not in path.split("/")
