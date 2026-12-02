@@ -535,3 +535,13 @@ def truncate_log_preview(text: str, max_chars: int = 500) -> str:
     if len(text) <= max_chars:
         return text
     return text[:max_chars] + "... [truncated]"
+
+def format_plain_text_report(manifest: RunManifest) -> str:
+    """Format human-readable plain text execution report."""
+    status = "PASSED" if manifest.exit_code == 0 else "FAILED"
+    return (
+        f"Run ID: {manifest.run_id}\n"
+        f"Status: {status}\n"
+        f"Exit Code: {manifest.exit_code}\n"
+        f"Duration: {manifest.duration_ms:.2f}ms\n"
+    )
