@@ -139,3 +139,9 @@ def test_linter_templates():
         assert tid in TEMPLATES
     lints = get_templates_by_category("Linting")
     assert len(lints) >= 5
+
+
+def test_bandit_and_flake8_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    assert "bandit-sec" in TEMPLATES
+    assert "flake8-lint" in TEMPLATES
