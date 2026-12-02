@@ -112,3 +112,9 @@
 - Added Python, Go panic, and Node.js rejection error detectors.
 - Added Buildkite annotation and GitLab Code Quality JSON exporters.
 - Added latency distribution endpoint (p50, CV, kurtosis) and slowest/fastest storage queries.
+
+## [1.3.1] - 2026-12-02
+### Added
+- Added CPU quota, read-only mount path, and env blocklist security validators.
+- Added ZeroDivisionError, FileNotFoundError, Java NPE, and segfault detectors.
+- Added Bandit and Flake8 templates, plain text report exporter, p90 metric, and total runs query.
