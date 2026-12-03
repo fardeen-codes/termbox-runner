@@ -372,3 +372,7 @@ def is_allowed_sysctl_key(key: str) -> bool:
 def is_valid_mount_mode(mode: str) -> bool:
     """Validate Docker volume mount mode ('ro' or 'rw')."""
     return mode.lower() in ("ro", "rw")
+
+def format_security_label(key: str, value: str) -> str:
+    """Format Docker --security-opt label=key:value flag."""
+    return f"label={key}:{value}"
