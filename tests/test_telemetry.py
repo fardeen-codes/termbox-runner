@@ -210,3 +210,17 @@ async def test_p90_plain_export_and_total_runs(tmp_path):
     await storage.init_db()
     assert await count_total_runs(storage) == 0
     await storage.close()
+
+
+async def test_percentiles_harmonic_and_image_queries(tmp_path):
+    from termbox_runner.telemetry import calculate_p95, calculate_p99, calculate_harmonic_mean
+    from termbox_runner.storage import RunStorage, query_runs_by_image, run_exists
+    vals = [float(i) for i in range(1, 101)]
+    assert calculate_p95(vals) == 96.0
+    assert calculate_p99(vals) == 100.0
+    assert calculate_harmonic_mean([2.0, 6.0]) == 3.0
+    storage = RunStorage(str(tmp_path / "img_exists.db"))
+    await storage.init_db()
+    assert await query_runs_by_image(storage, "alpine:3.19") == []
+    assert await run_exists(storage, "missing-run") is False
+    await storage.close()
