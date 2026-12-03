@@ -345,3 +345,14 @@ def is_blocked_env_var(name: str) -> bool:
     """Check whether an environment variable name is blocked for security."""
     blocked = {"LD_PRELOAD", "LD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES", "DOCKER_HOST"}
     return name.upper() in blocked
+
+def parse_memory_limit_bytes(mem_str: str) -> int:
+    """Parse Docker memory limit string (e.g. '256m', '1g') into bytes."""
+    s = mem_str.strip().lower()
+    if s.endswith("g"):
+        return int(float(s[:-1]) * 1024 * 1024 * 1024)
+    if s.endswith("m"):
+        return int(float(s[:-1]) * 1024 * 1024)
+    if s.endswith("k"):
+        return int(float(s[:-1]) * 1024)
+    return int(s)
