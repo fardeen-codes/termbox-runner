@@ -452,3 +452,5 @@ TEMPLATES["bandit-sec"] = BenchmarkTemplate(id="bandit-sec", name="Bandit Securi
 TEMPLATES["flake8-lint"] = BenchmarkTemplate(id="flake8-lint", name="Flake8 Style Linter", category="Linting", description="Checks Python PEP8 style compliance with flake8.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Flake8 OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["isort-check"] = BenchmarkTemplate(id="isort-check", name="isort Import Sorter", category="Linting", description="Checks Python import sorting with isort --check.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo isort OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["pylint-check"] = BenchmarkTemplate(id="pylint-check", name="Pylint Static Analyzer", category="Linting", description="Runs Pylint code quality analysis.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Pylint OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
