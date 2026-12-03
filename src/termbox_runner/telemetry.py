@@ -384,3 +384,10 @@ def calculate_p99(durations: list[float]) -> float:
     s = sorted(durations)
     idx = min(int(len(s) * 0.99), len(s) - 1)
     return s[idx]
+
+def calculate_harmonic_mean(durations: list[float]) -> float:
+    """Calculate harmonic mean of positive execution durations."""
+    positives = [d for d in durations if d > 0]
+    if not positives:
+        return 0.0
+    return len(positives) / sum(1.0 / d for d in positives)
