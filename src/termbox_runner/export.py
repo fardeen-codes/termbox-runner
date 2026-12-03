@@ -564,3 +564,7 @@ def escape_xml_text(text: str) -> str:
         .replace('"', "&quot;")
         .replace("'", "&apos;")
     )
+
+def wrap_markdown_code_block(content: str, lang: str = "text") -> str:
+    """Wrap log or code snippet in fenced markdown block."""
+    return f"```{lang}\n{content}\n```"
