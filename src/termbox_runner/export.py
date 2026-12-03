@@ -550,3 +550,7 @@ def format_woodpecker_summary(manifest: RunManifest) -> str:
     """Format concise Woodpecker CI step summary line."""
     status = "PASS" if manifest.exit_code == 0 else "FAIL"
     return f"[woodpecker] run={manifest.run_id} status={status} exit={manifest.exit_code} duration_ms={manifest.duration_ms:.1f}"
+
+def format_drone_badge_url(repo_slug: str, branch: str = "main") -> str:
+    """Construct Drone CI status badge markdown URL."""
+    return f"https://cloud.drone.io/api/badges/{repo_slug}/status.svg?ref=refs/heads/{branch}"
