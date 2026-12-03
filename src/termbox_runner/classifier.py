@@ -816,3 +816,7 @@ def detect_python_index_error(output: str) -> bool:
 def detect_python_syntax_error(output: str) -> bool:
     """Detect Python SyntaxError exception."""
     return "syntaxerror:" in output.lower()
+
+def detect_python_indentation_error(output: str) -> bool:
+    """Detect Python IndentationError exception."""
+    return "indentationerror:" in output.lower()
