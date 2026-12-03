@@ -824,3 +824,7 @@ def detect_python_indentation_error(output: str) -> bool:
 def detect_java_oom_error(output: str) -> bool:
     """Detect Java OutOfMemoryError in JVM logs."""
     return "java.lang.outofmemoryerror" in output.lower()
+
+def detect_node_reference_error(output: str) -> bool:
+    """Detect Node.js ReferenceError exception."""
+    return "referenceerror:" in output.lower()
