@@ -812,3 +812,7 @@ def detect_segfault_message(output: str) -> bool:
 def detect_python_index_error(output: str) -> bool:
     """Detect Python IndexError exception."""
     return "indexerror:" in output.lower()
+
+def detect_python_syntax_error(output: str) -> bool:
+    """Detect Python SyntaxError exception."""
+    return "syntaxerror:" in output.lower()
