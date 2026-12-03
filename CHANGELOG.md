@@ -118,3 +118,10 @@
 - Added CPU quota, read-only mount path, and env blocklist security validators.
 - Added ZeroDivisionError, FileNotFoundError, Java NPE, and segfault detectors.
 - Added Bandit and Flake8 templates, plain text report exporter, p90 metric, and total runs query.
+
+## [1.4.0] - 2026-12-03
+### Added
+- Added p95, p99, harmonic mean telemetry calculators and `/stats/percentiles` endpoint.
+- Added linter templates for isort, pylint, eslint, prettier, tsc, and rustfmt.
+- Added Python, Java OOM, Node.js, and Rust thread panic classifiers.
+- Added memory limit parser, nano CPU validator, and sysctl validators.
