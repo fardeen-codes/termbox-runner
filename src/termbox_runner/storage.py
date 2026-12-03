@@ -1020,3 +1020,10 @@ async def count_total_runs(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs") as cur:
         row = await cur.fetchone()
         return row[0] if row else 0
+
+async def query_runs_by_image(storage, image: str, limit: int = 50) -> list[str]:
+    """Fetch run IDs executed using a given container image."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE image = ? ORDER BY created_at DESC LIMIT ?", (image, limit)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
