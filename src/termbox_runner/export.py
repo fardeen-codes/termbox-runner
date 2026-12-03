@@ -554,3 +554,13 @@ def format_woodpecker_summary(manifest: RunManifest) -> str:
 def format_drone_badge_url(repo_slug: str, branch: str = "main") -> str:
     """Construct Drone CI status badge markdown URL."""
     return f"https://cloud.drone.io/api/badges/{repo_slug}/status.svg?ref=refs/heads/{branch}"
+
+def escape_xml_text(text: str) -> str:
+    """Escape XML special characters in report fields."""
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+        .replace("'", "&apos;")
+    )
