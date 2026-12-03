@@ -458,3 +458,5 @@ TEMPLATES["pylint-check"] = BenchmarkTemplate(id="pylint-check", name="Pylint St
 TEMPLATES["eslint-lint"] = BenchmarkTemplate(id="eslint-lint", name="ESLint JS/TS Linter", category="Linting", description="Runs ESLint static analysis on JS/TS files.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["prettier-check"] = BenchmarkTemplate(id="prettier-check", name="Prettier Format Check", category="Linting", description="Verifies code formatting with Prettier.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["tsc-typecheck"] = BenchmarkTemplate(id="tsc-typecheck", name="TypeScript Compiler Check", category="Linting", description="Runs tsc --noEmit type verification.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
