@@ -368,3 +368,11 @@ def calculate_p90(durations: list[float]) -> float:
     s = sorted(durations)
     idx = min(int(len(s) * 0.90), len(s) - 1)
     return s[idx]
+
+def calculate_p95(durations: list[float]) -> float:
+    """Calculate 95th percentile duration."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    idx = min(int(len(s) * 0.95), len(s) - 1)
+    return s[idx]
