@@ -243,3 +243,23 @@ def test_buildkite_gitlab_and_log_helpers():
     assert len(cq) == 1 and cq[0]["fingerprint"] == "run-export-35"
     assert strip_ansi_escape_codes("\x1b[31mError\x1b[0m") == "Error"
     assert truncate_log_preview("abcdefghij", max_chars=5) == "abcde... [truncated]"
+
+
+def test_woodpecker_drone_xml_and_markdown():
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.export import (
+        format_woodpecker_summary,
+        format_drone_badge_url,
+        escape_xml_text,
+        wrap_markdown_code_block,
+    )
+    m = RunManifest(
+        run_id="run-wp-1",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=0,
+        duration_ms=15.0,
+    )
+    assert "status=PASS" in format_woodpecker_summary(m)
+    assert "org/repo" in format_drone_badge_url("org/repo", "main")
+    assert escape_xml_text('<tag attr="1">') == "&lt;tag attr=&quot;1&quot;&gt;"
+    assert wrap_markdown_code_block("print(1)", "python") == "```python\nprint(1)\n```"
