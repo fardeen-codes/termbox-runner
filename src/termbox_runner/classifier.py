@@ -808,3 +808,7 @@ def detect_segfault_message(output: str) -> bool:
     """Detect segmentation fault message in C/C++ or native runtime output."""
     low = output.lower()
     return "segmentation fault" in low or "sigsegv" in low
+
+def detect_python_index_error(output: str) -> bool:
+    """Detect Python IndexError exception."""
+    return "indexerror:" in output.lower()
