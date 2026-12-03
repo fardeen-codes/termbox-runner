@@ -833,3 +833,7 @@ def detect_node_type_error(output: str) -> bool:
     """Detect Node.js TypeError exception."""
     low = output.lower()
     return "typeerror:" in low and ("is not a function" in low or "cannot read propert" in low or "cannot set propert" in low)
+
+def detect_rust_thread_panic(output: str) -> bool:
+    """Detect Rust thread panicked runtime error."""
+    return "thread '" in output.lower() and "panicked at" in output.lower()
