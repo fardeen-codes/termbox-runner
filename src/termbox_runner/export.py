@@ -545,3 +545,8 @@ def format_plain_text_report(manifest: RunManifest) -> str:
         f"Exit Code: {manifest.exit_code}\n"
         f"Duration: {manifest.duration_ms:.2f}ms\n"
     )
+
+def format_woodpecker_summary(manifest: RunManifest) -> str:
+    """Format concise Woodpecker CI step summary line."""
+    status = "PASS" if manifest.exit_code == 0 else "FAIL"
+    return f"[woodpecker] run={manifest.run_id} status={status} exit={manifest.exit_code} duration_ms={manifest.duration_ms:.1f}"
