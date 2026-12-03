@@ -435,3 +435,22 @@ def test_zero_div_file_not_found_npe_and_segfault():
     assert detect_python_file_not_found_error("FileNotFoundError: [Errno 2] No such file") is True
     assert detect_java_null_pointer_exception("Exception in thread main java.lang.NullPointerException") is True
     assert detect_segfault_message("Segmentation fault (core dumped)") is True
+
+
+def test_index_syntax_java_oom_and_rust_panic():
+    from termbox_runner.classifier import (
+        detect_python_index_error,
+        detect_python_syntax_error,
+        detect_python_indentation_error,
+        detect_java_oom_error,
+        detect_node_reference_error,
+        detect_node_type_error,
+        detect_rust_thread_panic,
+    )
+    assert detect_python_index_error("IndexError: list index out of range") is True
+    assert detect_python_syntax_error("SyntaxError: invalid syntax") is True
+    assert detect_python_indentation_error("IndentationError: unexpected indent") is True
+    assert detect_java_oom_error("java.lang.OutOfMemoryError: Java heap space") is True
+    assert detect_node_reference_error("ReferenceError: x is not defined") is True
+    assert detect_node_type_error("TypeError: foo is not a function") is True
+    assert detect_rust_thread_panic("thread 'main' panicked at 'index out of bounds'") is True
