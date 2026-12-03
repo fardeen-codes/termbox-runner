@@ -450,3 +450,5 @@ TEMPLATES["rust-clippy"] = BenchmarkTemplate(id="rust-clippy", name="Rust Clippy
 TEMPLATES["bandit-sec"] = BenchmarkTemplate(id="bandit-sec", name="Bandit Security Linter", category="Security", description="Scans Python code for common security issues.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Bandit OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=15.0)))
 
 TEMPLATES["flake8-lint"] = BenchmarkTemplate(id="flake8-lint", name="Flake8 Style Linter", category="Linting", description="Checks Python PEP8 style compliance with flake8.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Flake8 OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["isort-check"] = BenchmarkTemplate(id="isort-check", name="isort Import Sorter", category="Linting", description="Checks Python import sorting with isort --check.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo isort OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
