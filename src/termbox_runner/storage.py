@@ -1027,3 +1027,10 @@ async def query_runs_by_image(storage, image: str, limit: int = 50) -> list[str]
     async with conn.execute("SELECT run_id FROM runs WHERE image = ? ORDER BY created_at DESC LIMIT ?", (image, limit)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def run_exists(storage, run_id: str) -> bool:
+    """Check whether a run ID exists in the database."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT 1 FROM runs WHERE run_id = ? LIMIT 1", (run_id,)) as cur:
+        row = await cur.fetchone()
+        return row is not None
