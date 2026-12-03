@@ -456,3 +456,5 @@ TEMPLATES["isort-check"] = BenchmarkTemplate(id="isort-check", name="isort Impor
 TEMPLATES["pylint-check"] = BenchmarkTemplate(id="pylint-check", name="Pylint Static Analyzer", category="Linting", description="Runs Pylint code quality analysis.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Pylint OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["eslint-lint"] = BenchmarkTemplate(id="eslint-lint", name="ESLint JS/TS Linter", category="Linting", description="Runs ESLint static analysis on JS/TS files.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["prettier-check"] = BenchmarkTemplate(id="prettier-check", name="Prettier Format Check", category="Linting", description="Verifies code formatting with Prettier.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
