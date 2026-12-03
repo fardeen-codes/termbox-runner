@@ -368,3 +368,7 @@ def clamp_pids_limit(pids: int) -> int:
 def is_allowed_sysctl_key(key: str) -> bool:
     """Allow only safe namespaced sysctl keys."""
     return key.startswith("net.ipv4.") or key.startswith("net.core.")
+
+def is_valid_mount_mode(mode: str) -> bool:
+    """Validate Docker volume mount mode ('ro' or 'rw')."""
+    return mode.lower() in ("ro", "rw")
