@@ -145,3 +145,9 @@ def test_bandit_and_flake8_templates():
     from termbox_runner.templates_catalog import TEMPLATES
     assert "bandit-sec" in TEMPLATES
     assert "flake8-lint" in TEMPLATES
+
+
+def test_additional_linter_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    for tid in ("isort-check", "pylint-check", "eslint-lint", "prettier-check", "tsc-typecheck", "rustfmt-check"):
+        assert tid in TEMPLATES
