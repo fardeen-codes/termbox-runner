@@ -356,3 +356,7 @@ def parse_memory_limit_bytes(mem_str: str) -> int:
     if s.endswith("k"):
         return int(float(s[:-1]) * 1024)
     return int(s)
+
+def is_valid_nano_cpus(nano_cpus: int) -> bool:
+    """Validate nano_cpus is within safe bounds [10_000_000, 16_000_000_000]."""
+    return 10_000_000 <= nano_cpus <= 16_000_000_000
