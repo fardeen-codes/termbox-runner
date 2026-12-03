@@ -1140,3 +1140,16 @@ async def get_latency_distribution_endpoint(storage: RunStorage = Depends(get_st
         "kurtosis": calculate_duration_kurtosis(durs),
         "samples": len(durs),
     }
+
+@app.get("/stats/percentiles")
+async def get_percentiles_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import calculate_p50, calculate_p90, calculate_p95, calculate_p99
+    return {
+        "p50_ms": calculate_p50(durs),
+        "p90_ms": calculate_p90(durs),
+        "p95_ms": calculate_p95(durs),
+        "p99_ms": calculate_p99(durs),
+        "samples": len(durs),
+    }
