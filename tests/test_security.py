@@ -237,3 +237,25 @@ def test_cpu_quota_ro_mount_and_env_blocklist():
     assert is_valid_ro_mount_path("/workspace/../etc") is False
     assert is_blocked_env_var("LD_PRELOAD") is True
     assert is_blocked_env_var("APP_ENV") is False
+
+
+def test_memory_parser_nano_cpus_and_sysctl():
+    from termbox_runner.security import (
+        parse_memory_limit_bytes,
+        is_valid_nano_cpus,
+        clamp_pids_limit,
+        is_allowed_sysctl_key,
+        is_valid_mount_mode,
+        format_security_label,
+    )
+    assert parse_memory_limit_bytes("128m") == 128 * 1024 * 1024
+    assert parse_memory_limit_bytes("1g") == 1024 * 1024 * 1024
+    assert is_valid_nano_cpus(500_000_000) is True
+    assert is_valid_nano_cpus(100) is False
+    assert clamp_pids_limit(4) == 16
+    assert clamp_pids_limit(10000) == 4096
+    assert is_allowed_sysctl_key("net.ipv4.ip_forward") is True
+    assert is_allowed_sysctl_key("kernel.shmmax") is False
+    assert is_valid_mount_mode("ro") is True
+    assert is_valid_mount_mode("exec") is False
+    assert format_security_label("type", "spc_t") == "label=type:spc_t"
