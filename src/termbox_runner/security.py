@@ -364,3 +364,7 @@ def is_valid_nano_cpus(nano_cpus: int) -> bool:
 def clamp_pids_limit(pids: int) -> int:
     """Clamp PIDs limit between 16 and 4096."""
     return max(16, min(4096, pids))
+
+def is_allowed_sysctl_key(key: str) -> bool:
+    """Allow only safe namespaced sysctl keys."""
+    return key.startswith("net.ipv4.") or key.startswith("net.core.")
