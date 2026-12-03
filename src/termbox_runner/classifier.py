@@ -828,3 +828,8 @@ def detect_java_oom_error(output: str) -> bool:
 def detect_node_reference_error(output: str) -> bool:
     """Detect Node.js ReferenceError exception."""
     return "referenceerror:" in output.lower()
+
+def detect_node_type_error(output: str) -> bool:
+    """Detect Node.js TypeError exception."""
+    low = output.lower()
+    return "typeerror:" in low and ("is not a function" in low or "cannot read propert" in low or "cannot set propert" in low)
