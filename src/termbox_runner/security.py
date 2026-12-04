@@ -403,3 +403,7 @@ def is_valid_port_number(port: int) -> bool:
 def is_valid_uid_gid(uid: int, gid: int) -> bool:
     """Validate non-root container UID/GID within [1000, 65534]."""
     return 1000 <= uid <= 65534 and 1000 <= gid <= 65534
+
+def is_valid_log_driver(driver: str) -> bool:
+    """Validate allowed Docker logging driver."""
+    return driver.lower() in ("json-file", "local", "journald", "none")
