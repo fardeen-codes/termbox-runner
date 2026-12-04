@@ -391,3 +391,11 @@ def calculate_harmonic_mean(durations: list[float]) -> float:
     if not positives:
         return 0.0
     return len(positives) / sum(1.0 / d for d in positives)
+
+def calculate_geometric_mean(durations: list[float]) -> float:
+    """Calculate geometric mean of positive execution durations."""
+    import math
+    positives = [d for d in durations if d > 0]
+    if not positives:
+        return 0.0
+    return math.exp(sum(math.log(d) for d in positives) / len(positives))
