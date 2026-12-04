@@ -411,3 +411,7 @@ def is_valid_log_driver(driver: str) -> bool:
 def is_valid_restart_policy(policy: str) -> bool:
     """Validate container restart policy."""
     return policy.lower() in ("no", "on-failure", "always", "unless-stopped")
+
+def is_valid_workdir_path(workdir: str) -> bool:
+    """Ensure container working directory is an absolute path without traversal."""
+    return workdir.startswith("/") and ".." not in workdir.split("/")
