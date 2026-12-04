@@ -474,3 +474,5 @@ TEMPLATES["npm-audit"] = BenchmarkTemplate(id="npm-audit", name="NPM Security Au
 TEMPLATES["pnpm-test"] = BenchmarkTemplate(id="pnpm-test", name="PNPM Test Runner", category="JavaScript", description="Executes workspace tests using pnpm.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["golangci-lint"] = BenchmarkTemplate(id="golangci-lint", name="GolangCI Linter", category="Linting", description="Runs aggregated Go linters via golangci-lint.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["cargo-audit"] = BenchmarkTemplate(id="cargo-audit", name="Cargo Security Audit", category="Security", description="Audits Cargo.lock for RustSec advisories.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
