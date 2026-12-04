@@ -857,3 +857,7 @@ def detect_python_timeout_error(output: str) -> bool:
 def detect_java_class_not_found(output: str) -> bool:
     """Detect Java ClassNotFoundException."""
     return "java.lang.classnotfoundexception" in output.lower()
+
+def detect_java_illegal_argument(output: str) -> bool:
+    """Detect Java IllegalArgumentException."""
+    return "java.lang.illegalargumentexception" in output.lower()
