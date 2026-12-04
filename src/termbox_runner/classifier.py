@@ -869,3 +869,8 @@ def detect_go_nil_pointer(output: str) -> bool:
 def detect_go_deadlock(output: str) -> bool:
     """Detect Go runtime goroutine deadlock."""
     return "fatal error: all goroutines are asleep - deadlock!" in output.lower()
+
+def detect_node_syntax_error(output: str) -> bool:
+    """Detect Node.js V8 SyntaxError."""
+    low = output.lower()
+    return "syntaxerror:" in low and ("unexpected token" in low or "unexpected identifier" in low)
