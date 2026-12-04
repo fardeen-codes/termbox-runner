@@ -1034,3 +1034,10 @@ async def run_exists(storage, run_id: str) -> bool:
     async with conn.execute("SELECT 1 FROM runs WHERE run_id = ? LIMIT 1", (run_id,)) as cur:
         row = await cur.fetchone()
         return row is not None
+
+async def query_latest_run_ids(storage, limit: int = 10) -> list[str]:
+    """Fetch the most recent N run IDs ordered by creation time."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
