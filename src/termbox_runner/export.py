@@ -586,3 +586,8 @@ def format_yaml_frontmatter(manifest: RunManifest) -> str:
         f"duration_ms: {manifest.duration_ms:.2f}\n"
         "---\n"
     )
+
+def wrap_html_pre_block(text: str) -> str:
+    """Escape HTML characters and wrap log output in a <pre> block."""
+    escaped = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return f"<pre>{escaped}</pre>"
