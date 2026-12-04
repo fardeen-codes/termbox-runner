@@ -384,3 +384,9 @@ def format_cgroup_cpu_max(quota_us: int, period_us: int = 100000) -> str:
 def format_cgroup_memory_high(bytes_limit: int) -> str:
     """Format cgroup v2 memory.high threshold string."""
     return str(bytes_limit) if bytes_limit > 0 else "max"
+
+def validate_readonly_rootfs(ro: bool, tmpfs_paths: list[str]) -> bool:
+    """Validate that read-only rootfs containers provide writable tmpfs mounts."""
+    if not ro:
+        return True
+    return len(tmpfs_paths) > 0
