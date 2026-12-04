@@ -837,3 +837,7 @@ def detect_node_type_error(output: str) -> bool:
 def detect_rust_thread_panic(output: str) -> bool:
     """Detect Rust thread panicked runtime error."""
     return "thread '" in output.lower() and "panicked at" in output.lower()
+
+def detect_python_name_error(output: str) -> bool:
+    """Detect Python NameError exception."""
+    return "nameerror:" in output.lower()
