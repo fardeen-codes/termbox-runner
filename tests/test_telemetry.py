@@ -224,3 +224,28 @@ async def test_percentiles_harmonic_and_image_queries(tmp_path):
     assert await query_runs_by_image(storage, "alpine:3.19") == []
     assert await run_exists(storage, "missing-run") is False
     await storage.close()
+
+
+async def test_geomean_trimmed_sla_and_storage_aggs(tmp_path):
+    from termbox_runner.telemetry import (
+        calculate_geometric_mean,
+        calculate_trimmed_mean,
+        calculate_duration_range,
+        calculate_sla_compliance_pct,
+    )
+    from termbox_runner.storage import (
+        RunStorage,
+        query_latest_run_ids,
+        count_runs_by_image,
+        get_max_duration_ms,
+    )
+    assert abs(calculate_geometric_mean([2.0, 8.0]) - 4.0) < 1e-6
+    assert calculate_trimmed_mean([1.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 100.0], 0.1) == 10.0
+    assert calculate_duration_range([5.0, 25.0]) == 20.0
+    assert calculate_sla_compliance_pct([500.0, 1500.0], 1000.0) == 50.0
+    storage = RunStorage(str(tmp_path / "aggs_54.db"))
+    await storage.init_db()
+    assert await query_latest_run_ids(storage, 5) == []
+    assert await count_runs_by_image(storage) == {}
+    assert await get_max_duration_ms(storage) == 0.0
+    await storage.close()
