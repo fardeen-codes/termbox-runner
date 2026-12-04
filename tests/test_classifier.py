@@ -454,3 +454,28 @@ def test_index_syntax_java_oom_and_rust_panic():
     assert detect_node_reference_error("ReferenceError: x is not defined") is True
     assert detect_node_type_error("TypeError: foo is not a function") is True
     assert detect_rust_thread_panic("thread 'main' panicked at 'index out of bounds'") is True
+
+
+def test_batch_54_error_detectors():
+    from termbox_runner.classifier import (
+        detect_python_name_error,
+        detect_python_lookup_error,
+        detect_python_runtime_error,
+        detect_python_timeout_error,
+        detect_java_class_not_found,
+        detect_java_illegal_argument,
+        detect_go_nil_pointer,
+        detect_go_deadlock,
+        detect_node_syntax_error,
+        detect_docker_pull_denied,
+    )
+    assert detect_python_name_error("NameError: name 'x' is not defined") is True
+    assert detect_python_lookup_error("LookupError: unknown encoding") is True
+    assert detect_python_runtime_error("RuntimeError: event loop is closed") is True
+    assert detect_python_timeout_error("TimeoutError: operation timed out") is True
+    assert detect_java_class_not_found("java.lang.ClassNotFoundException: com.Main") is True
+    assert detect_java_illegal_argument("java.lang.IllegalArgumentException: bad arg") is True
+    assert detect_go_nil_pointer("panic: runtime error: invalid memory address or nil pointer dereference") is True
+    assert detect_go_deadlock("fatal error: all goroutines are asleep - deadlock!") is True
+    assert detect_node_syntax_error("SyntaxError: Unexpected token '}'") is True
+    assert detect_docker_pull_denied("Error response from daemon: pull access denied for secret/img") is True
