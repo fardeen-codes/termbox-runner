@@ -410,3 +410,9 @@ def calculate_trimmed_mean(durations: list[float], trim_ratio: float = 0.1) -> f
         return sum(s) / len(s)
     trimmed = s[k:len(s) - k]
     return sum(trimmed) / len(trimmed)
+
+def calculate_duration_range(durations: list[float]) -> float:
+    """Calculate max - min duration spread."""
+    if not durations:
+        return 0.0
+    return max(durations) - min(durations)
