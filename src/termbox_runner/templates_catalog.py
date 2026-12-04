@@ -476,3 +476,5 @@ TEMPLATES["pnpm-test"] = BenchmarkTemplate(id="pnpm-test", name="PNPM Test Runne
 TEMPLATES["golangci-lint"] = BenchmarkTemplate(id="golangci-lint", name="GolangCI Linter", category="Linting", description="Runs aggregated Go linters via golangci-lint.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
 
 TEMPLATES["cargo-audit"] = BenchmarkTemplate(id="cargo-audit", name="Cargo Security Audit", category="Security", description="Audits Cargo.lock for RustSec advisories.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["maven-test"] = BenchmarkTemplate(id="maven-test", name="Maven Test Suite", category="JVM", description="Runs Java unit tests with Apache Maven.", task=TaskSubmission(image="maven:3.9-eclipse-temurin-21", main_cmd="mvn --version", limits=ResourceLimits(mem_limit="1g", timeout_seconds=40.0)))
