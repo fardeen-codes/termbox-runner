@@ -480,3 +480,7 @@ def cmd_export_discord(server_url: str, run_id: str):
 def cmd_percentiles(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/percentiles").json())
+
+def cmd_sla_compliance(server_url: str, sla_ms: float = 1000.0):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get(f"/stats/sla-compliance?sla_ms={sla_ms}").json())
