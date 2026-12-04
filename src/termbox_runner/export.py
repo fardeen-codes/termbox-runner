@@ -591,3 +591,12 @@ def wrap_html_pre_block(text: str) -> str:
     """Escape HTML characters and wrap log output in a <pre> block."""
     escaped = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return f"<pre>{escaped}</pre>"
+
+def serialize_single_jsonl(manifest: RunManifest) -> str:
+    """Serialize a single RunManifest to a compact JSONL line."""
+    import json
+    return json.dumps({
+        "run_id": manifest.run_id,
+        "exit_code": manifest.exit_code,
+        "duration_ms": manifest.duration_ms,
+    }, separators=(",", ":"))
