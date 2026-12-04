@@ -390,3 +390,8 @@ def validate_readonly_rootfs(ro: bool, tmpfs_paths: list[str]) -> bool:
     if not ro:
         return True
     return len(tmpfs_paths) > 0
+
+def is_valid_mac_address(mac: str) -> bool:
+    """Validate IEEE 802 MAC-48 address format."""
+    import re
+    return bool(re.match(r"^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$", mac))
