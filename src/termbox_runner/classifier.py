@@ -874,3 +874,8 @@ def detect_node_syntax_error(output: str) -> bool:
     """Detect Node.js V8 SyntaxError."""
     low = output.lower()
     return "syntaxerror:" in low and ("unexpected token" in low or "unexpected identifier" in low)
+
+def detect_docker_pull_denied(output: str) -> bool:
+    """Detect Docker image pull access denied error."""
+    low = output.lower()
+    return "pull access denied" in low or "requested access to the resource is denied" in low
