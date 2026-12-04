@@ -853,3 +853,7 @@ def detect_python_runtime_error(output: str) -> bool:
 def detect_python_timeout_error(output: str) -> bool:
     """Detect Python TimeoutError exception."""
     return "timeouterror:" in output.lower()
+
+def detect_java_class_not_found(output: str) -> bool:
+    """Detect Java ClassNotFoundException."""
+    return "java.lang.classnotfoundexception" in output.lower()
