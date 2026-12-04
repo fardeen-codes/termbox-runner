@@ -576,3 +576,13 @@ def format_circleci_badge_url(vcs: str, org: str, repo: str, branch: str = "main
 def format_github_badge_url(owner: str, repo: str, workflow: str = "ci.yml") -> str:
     """Construct GitHub Actions workflow status badge URL."""
     return f"https://github.com/{owner}/{repo}/actions/workflows/{workflow}/badge.svg"
+
+def format_yaml_frontmatter(manifest: RunManifest) -> str:
+    """Format YAML frontmatter block for markdown run reports."""
+    return (
+        "---\n"
+        f"run_id: {manifest.run_id}\n"
+        f"exit_code: {manifest.exit_code}\n"
+        f"duration_ms: {manifest.duration_ms:.2f}\n"
+        "---\n"
+    )
