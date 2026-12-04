@@ -1160,3 +1160,10 @@ async def get_sla_compliance_endpoint(sla_ms: float = 1000.0, storage: RunStorag
     durs = [r.duration_ms for r in runs if r.duration_ms is not None]
     from termbox_runner.telemetry import calculate_sla_compliance_pct
     return {"sla_ms": sla_ms, "compliance_pct": calculate_sla_compliance_pct(durs, sla_ms), "samples": len(durs)}
+
+@app.get("/stats/images")
+async def get_image_stats_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import count_runs_by_image, calculate_average_duration_by_image
+    counts = await count_runs_by_image(storage)
+    avg_durs = await calculate_average_duration_by_image(storage)
+    return {"counts": counts, "avg_duration_ms": avg_durs}
