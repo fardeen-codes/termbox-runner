@@ -462,3 +462,5 @@ TEMPLATES["prettier-check"] = BenchmarkTemplate(id="prettier-check", name="Prett
 TEMPLATES["tsc-typecheck"] = BenchmarkTemplate(id="tsc-typecheck", name="TypeScript Compiler Check", category="Linting", description="Runs tsc --noEmit type verification.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
 
 TEMPLATES["rustfmt-check"] = BenchmarkTemplate(id="rustfmt-check", name="Rustfmt Check", category="Linting", description="Runs cargo fmt --check on Rust crate.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["coverage-py"] = BenchmarkTemplate(id="coverage-py", name="Python Coverage Report", category="Testing", description="Measures Python code coverage with coverage.py.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Coverage OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
