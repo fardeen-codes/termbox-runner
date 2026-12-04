@@ -151,3 +151,20 @@ def test_additional_linter_templates():
     from termbox_runner.templates_catalog import TEMPLATES
     for tid in ("isort-check", "pylint-check", "eslint-lint", "prettier-check", "tsc-typecheck", "rustfmt-check"):
         assert tid in TEMPLATES
+
+
+def test_batch_54_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    for tid in (
+        "coverage-py",
+        "tox-test",
+        "poetry-check",
+        "npm-audit",
+        "pnpm-test",
+        "golangci-lint",
+        "cargo-audit",
+        "maven-test",
+        "rubocop-lint",
+        "phpstan-check",
+    ):
+        assert tid in TEMPLATES
