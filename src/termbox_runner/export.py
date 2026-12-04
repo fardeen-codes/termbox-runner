@@ -572,3 +572,7 @@ def wrap_markdown_code_block(content: str, lang: str = "text") -> str:
 def format_circleci_badge_url(vcs: str, org: str, repo: str, branch: str = "main") -> str:
     """Construct CircleCI status badge SVG URL."""
     return f"https://circleci.com/{vcs}/{org}/{repo}.svg?style=shield&branch={branch}"
+
+def format_github_badge_url(owner: str, repo: str, workflow: str = "ci.yml") -> str:
+    """Construct GitHub Actions workflow status badge URL."""
+    return f"https://github.com/{owner}/{repo}/actions/workflows/{workflow}/badge.svg"
