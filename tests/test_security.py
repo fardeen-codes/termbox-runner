@@ -259,3 +259,34 @@ def test_memory_parser_nano_cpus_and_sysctl():
     assert is_valid_mount_mode("ro") is True
     assert is_valid_mount_mode("exec") is False
     assert format_security_label("type", "spc_t") == "label=type:spc_t"
+
+
+def test_cgroup_v2_mac_port_and_log_driver():
+    from termbox_runner.security import (
+        format_cgroup_cpu_max,
+        format_cgroup_memory_high,
+        validate_readonly_rootfs,
+        is_valid_mac_address,
+        is_valid_port_number,
+        is_valid_uid_gid,
+        is_valid_log_driver,
+        is_valid_restart_policy,
+        is_valid_workdir_path,
+        is_valid_label_value,
+    )
+    assert format_cgroup_cpu_max(50000, 100000) == "50000 100000"
+    assert format_cgroup_cpu_max(-1, 100000) == "max 100000"
+    assert format_cgroup_memory_high(1024) == "1024"
+    assert validate_readonly_rootfs(True, ["/tmp"]) is True
+    assert validate_readonly_rootfs(True, []) is False
+    assert is_valid_mac_address("02:42:ac:11:00:02") is True
+    assert is_valid_mac_address("invalid-mac") is False
+    assert is_valid_port_number(8000) is True
+    assert is_valid_port_number(70000) is False
+    assert is_valid_uid_gid(1000, 1000) is True
+    assert is_valid_uid_gid(0, 0) is False
+    assert is_valid_log_driver("json-file") is True
+    assert is_valid_restart_policy("no") is True
+    assert is_valid_workdir_path("/workspace") is True
+    assert is_valid_workdir_path("relative/path") is False
+    assert is_valid_label_value("ok") is True
