@@ -478,3 +478,5 @@ TEMPLATES["golangci-lint"] = BenchmarkTemplate(id="golangci-lint", name="GolangC
 TEMPLATES["cargo-audit"] = BenchmarkTemplate(id="cargo-audit", name="Cargo Security Audit", category="Security", description="Audits Cargo.lock for RustSec advisories.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["maven-test"] = BenchmarkTemplate(id="maven-test", name="Maven Test Suite", category="JVM", description="Runs Java unit tests with Apache Maven.", task=TaskSubmission(image="maven:3.9-eclipse-temurin-21", main_cmd="mvn --version", limits=ResourceLimits(mem_limit="1g", timeout_seconds=40.0)))
+
+TEMPLATES["rubocop-lint"] = BenchmarkTemplate(id="rubocop-lint", name="RuboCop Ruby Linter", category="Linting", description="Checks Ruby code style with RuboCop.", task=TaskSubmission(image="ruby:3.3-alpine", main_cmd="ruby -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
