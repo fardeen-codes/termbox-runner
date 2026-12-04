@@ -399,3 +399,7 @@ def is_valid_mac_address(mac: str) -> bool:
 def is_valid_port_number(port: int) -> bool:
     """Validate TCP/UDP port number is in valid range [1, 65535]."""
     return 1 <= port <= 65535
+
+def is_valid_uid_gid(uid: int, gid: int) -> bool:
+    """Validate non-root container UID/GID within [1000, 65534]."""
+    return 1000 <= uid <= 65534 and 1000 <= gid <= 65534
