@@ -1153,3 +1153,10 @@ async def get_percentiles_endpoint(storage: RunStorage = Depends(get_storage_dep
         "p99_ms": calculate_p99(durs),
         "samples": len(durs),
     }
+
+@app.get("/stats/sla-compliance")
+async def get_sla_compliance_endpoint(sla_ms: float = 1000.0, storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import calculate_sla_compliance_pct
+    return {"sla_ms": sla_ms, "compliance_pct": calculate_sla_compliance_pct(durs, sla_ms), "samples": len(durs)}
