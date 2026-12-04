@@ -861,3 +861,7 @@ def detect_java_class_not_found(output: str) -> bool:
 def detect_java_illegal_argument(output: str) -> bool:
     """Detect Java IllegalArgumentException."""
     return "java.lang.illegalargumentexception" in output.lower()
+
+def detect_go_nil_pointer(output: str) -> bool:
+    """Detect Go nil pointer dereference runtime panic."""
+    return "invalid memory address or nil pointer dereference" in output.lower()
