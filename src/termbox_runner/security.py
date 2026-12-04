@@ -395,3 +395,7 @@ def is_valid_mac_address(mac: str) -> bool:
     """Validate IEEE 802 MAC-48 address format."""
     import re
     return bool(re.match(r"^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$", mac))
+
+def is_valid_port_number(port: int) -> bool:
+    """Validate TCP/UDP port number is in valid range [1, 65535]."""
+    return 1 <= port <= 65535
