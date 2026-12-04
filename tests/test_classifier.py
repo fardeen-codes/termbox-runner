@@ -465,7 +465,7 @@ def test_batch_54_error_detectors():
         detect_java_class_not_found,
         detect_java_illegal_argument,
         detect_go_nil_pointer,
-        detect_go_deadlock,
+        is_go_deadlock_fatal_error,
         detect_node_syntax_error,
         detect_docker_pull_denied,
     )
@@ -476,6 +476,6 @@ def test_batch_54_error_detectors():
     assert detect_java_class_not_found("java.lang.ClassNotFoundException: com.Main") is True
     assert detect_java_illegal_argument("java.lang.IllegalArgumentException: bad arg") is True
     assert detect_go_nil_pointer("panic: runtime error: invalid memory address or nil pointer dereference") is True
-    assert detect_go_deadlock("fatal error: all goroutines are asleep - deadlock!") is True
+    assert is_go_deadlock_fatal_error("fatal error: all goroutines are asleep - deadlock!") is True
     assert detect_node_syntax_error("SyntaxError: Unexpected token '}'") is True
     assert detect_docker_pull_denied("Error response from daemon: pull access denied for secret/img") is True

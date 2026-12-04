@@ -125,3 +125,10 @@
 - Added linter templates for isort, pylint, eslint, prettier, tsc, and rustfmt.
 - Added Python, Java OOM, Node.js, and Rust thread panic classifiers.
 - Added memory limit parser, nano CPU validator, and sysctl validators.
+
+## [1.5.0] - 2026-12-04
+### Added
+- Added cgroup v2 cpu.max/memory.high formatters and MAC/port/UID/log-driver validators.
+- Added Python, Java, Go, Node.js, and Docker pull error classifiers.
+- Added templates for coverage.py, tox, poetry, npm-audit, pnpm, golangci-lint, cargo-audit, maven, rubocop, and phpstan.
+- Added `/stats/sla-compliance` and `/stats/images` endpoints and CLI subcommands.

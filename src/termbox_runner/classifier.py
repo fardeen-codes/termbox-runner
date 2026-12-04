@@ -866,7 +866,7 @@ def detect_go_nil_pointer(output: str) -> bool:
     """Detect Go nil pointer dereference runtime panic."""
     return "invalid memory address or nil pointer dereference" in output.lower()
 
-def detect_go_deadlock(output: str) -> bool:
+def is_go_deadlock_fatal_error(output: str) -> bool:
     """Detect Go runtime goroutine deadlock."""
     return "fatal error: all goroutines are asleep - deadlock!" in output.lower()
 
