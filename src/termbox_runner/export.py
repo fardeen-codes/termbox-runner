@@ -600,3 +600,7 @@ def serialize_single_jsonl(manifest: RunManifest) -> str:
         "exit_code": manifest.exit_code,
         "duration_ms": manifest.duration_ms,
     }, separators=(",", ":"))
+
+def format_iso_duration(duration_ms: float) -> str:
+    """Format millisecond duration as ISO-8601 duration string (e.g. PT1.250S)."""
+    return f"PT{duration_ms / 1000.0:.3f}S"
