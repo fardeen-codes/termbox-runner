@@ -415,3 +415,7 @@ def is_valid_restart_policy(policy: str) -> bool:
 def is_valid_workdir_path(workdir: str) -> bool:
     """Ensure container working directory is an absolute path without traversal."""
     return workdir.startswith("/") and ".." not in workdir.split("/")
+
+def is_valid_label_value(val: str) -> bool:
+    """Validate container label value length does not exceed 4096 chars."""
+    return len(val) <= 4096
