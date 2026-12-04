@@ -399,3 +399,14 @@ def calculate_geometric_mean(durations: list[float]) -> float:
     if not positives:
         return 0.0
     return math.exp(sum(math.log(d) for d in positives) / len(positives))
+
+def calculate_trimmed_mean(durations: list[float], trim_ratio: float = 0.1) -> float:
+    """Calculate trimmed mean excluding extreme tails."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    k = int(len(s) * trim_ratio)
+    if 2 * k >= len(s):
+        return sum(s) / len(s)
+    trimmed = s[k:len(s) - k]
+    return sum(trimmed) / len(trimmed)
