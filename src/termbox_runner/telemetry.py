@@ -416,3 +416,10 @@ def calculate_duration_range(durations: list[float]) -> float:
     if not durations:
         return 0.0
     return max(durations) - min(durations)
+
+def calculate_sla_compliance_pct(durations: list[float], sla_ms: float = 1000.0) -> float:
+    """Calculate percentage of runs completing within SLA threshold."""
+    if not durations:
+        return 100.0
+    compliant = sum(1 for d in durations if d <= sla_ms)
+    return (compliant / len(durations)) * 100.0
