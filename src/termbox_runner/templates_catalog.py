@@ -470,3 +470,5 @@ TEMPLATES["tox-test"] = BenchmarkTemplate(id="tox-test", name="Tox Test Matrix",
 TEMPLATES["poetry-check"] = BenchmarkTemplate(id="poetry-check", name="Poetry Lock Validator", category="Linting", description="Validates pyproject.toml and poetry.lock consistency.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Poetry OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["npm-audit"] = BenchmarkTemplate(id="npm-audit", name="NPM Security Audit", category="Security", description="Checks Node.js dependencies for vulnerabilities.", task=TaskSubmission(image="node:20-alpine", main_cmd="npm --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["pnpm-test"] = BenchmarkTemplate(id="pnpm-test", name="PNPM Test Runner", category="JavaScript", description="Executes workspace tests using pnpm.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
