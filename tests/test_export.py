@@ -263,3 +263,27 @@ def test_woodpecker_drone_xml_and_markdown():
     assert "org/repo" in format_drone_badge_url("org/repo", "main")
     assert escape_xml_text('<tag attr="1">') == "&lt;tag attr=&quot;1&quot;&gt;"
     assert wrap_markdown_code_block("print(1)", "python") == "```python\nprint(1)\n```"
+
+
+def test_badges_yaml_html_jsonl_and_iso():
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.export import (
+        format_circleci_badge_url,
+        format_github_badge_url,
+        format_yaml_frontmatter,
+        wrap_html_pre_block,
+        serialize_single_jsonl,
+        format_iso_duration,
+    )
+    m = RunManifest(
+        run_id="run-54-exp",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=0,
+        duration_ms=1250.0,
+    )
+    assert "circleci.com/gh/org/repo.svg" in format_circleci_badge_url("gh", "org", "repo")
+    assert "github.com/org/repo/actions/workflows/ci.yml/badge.svg" in format_github_badge_url("org", "repo")
+    assert "run_id: run-54-exp" in format_yaml_frontmatter(m)
+    assert wrap_html_pre_block("<ok>") == "<pre>&lt;ok&gt;</pre>"
+    assert '"run-54-exp"' in serialize_single_jsonl(m)
+    assert format_iso_duration(1250.0) == "PT1.250S"
