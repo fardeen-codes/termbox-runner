@@ -407,3 +407,7 @@ def is_valid_uid_gid(uid: int, gid: int) -> bool:
 def is_valid_log_driver(driver: str) -> bool:
     """Validate allowed Docker logging driver."""
     return driver.lower() in ("json-file", "local", "journald", "none")
+
+def is_valid_restart_policy(policy: str) -> bool:
+    """Validate container restart policy."""
+    return policy.lower() in ("no", "on-failure", "always", "unless-stopped")
