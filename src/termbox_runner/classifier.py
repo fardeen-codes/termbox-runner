@@ -849,3 +849,7 @@ def detect_python_lookup_error(output: str) -> bool:
 def detect_python_runtime_error(output: str) -> bool:
     """Detect Python RuntimeError exception."""
     return "runtimeerror:" in output.lower()
+
+def detect_python_timeout_error(output: str) -> bool:
+    """Detect Python TimeoutError exception."""
+    return "timeouterror:" in output.lower()
