@@ -472,3 +472,5 @@ TEMPLATES["poetry-check"] = BenchmarkTemplate(id="poetry-check", name="Poetry Lo
 TEMPLATES["npm-audit"] = BenchmarkTemplate(id="npm-audit", name="NPM Security Audit", category="Security", description="Checks Node.js dependencies for vulnerabilities.", task=TaskSubmission(image="node:20-alpine", main_cmd="npm --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["pnpm-test"] = BenchmarkTemplate(id="pnpm-test", name="PNPM Test Runner", category="JavaScript", description="Executes workspace tests using pnpm.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["golangci-lint"] = BenchmarkTemplate(id="golangci-lint", name="GolangCI Linter", category="Linting", description="Runs aggregated Go linters via golangci-lint.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
