@@ -1048,3 +1048,10 @@ async def count_runs_by_image(storage) -> dict[str, int]:
     async with conn.execute("SELECT image, COUNT(*) FROM runs GROUP BY image") as cur:
         rows = await cur.fetchall()
         return {r[0]: r[1] for r in rows if r[0]}
+
+async def get_max_duration_ms(storage) -> float:
+    """Return the maximum recorded execution duration in milliseconds."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT MAX(duration_ms) FROM runs") as cur:
+        row = await cur.fetchone()
+        return float(row[0]) if row and row[0] is not None else 0.0
