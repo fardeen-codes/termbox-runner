@@ -466,3 +466,5 @@ TEMPLATES["rustfmt-check"] = BenchmarkTemplate(id="rustfmt-check", name="Rustfmt
 TEMPLATES["coverage-py"] = BenchmarkTemplate(id="coverage-py", name="Python Coverage Report", category="Testing", description="Measures Python code coverage with coverage.py.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Coverage OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["tox-test"] = BenchmarkTemplate(id="tox-test", name="Tox Test Matrix", category="Testing", description="Runs isolated Python test environments via tox.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Tox OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["poetry-check"] = BenchmarkTemplate(id="poetry-check", name="Poetry Lock Validator", category="Linting", description="Validates pyproject.toml and poetry.lock consistency.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Poetry OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
