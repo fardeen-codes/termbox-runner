@@ -376,3 +376,7 @@ def is_valid_mount_mode(mode: str) -> bool:
 def format_security_label(key: str, value: str) -> str:
     """Format Docker --security-opt label=key:value flag."""
     return f"label={key}:{value}"
+
+def format_cgroup_cpu_max(quota_us: int, period_us: int = 100000) -> str:
+    """Format cgroup v2 cpu.max controller string."""
+    return f"{quota_us} {period_us}" if quota_us > 0 else f"max {period_us}"
