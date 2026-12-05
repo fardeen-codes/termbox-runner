@@ -677,3 +677,7 @@ def format_github_notice_command(message: str, file: str = "main.py", line: int 
 def format_github_group_block(title: str, body: str) -> str:
     """Wrap log output in GitHub Actions collapsible ::group:: markers."""
     return f"::group::{title}\n{body}\n::endgroup::"
+
+def format_azure_logging_issue(message: str, kind: str = "error") -> str:
+    """Format Azure Pipelines ##vso[task.logissue] command."""
+    return f"##vso[task.logissue type={kind}]{message}"
