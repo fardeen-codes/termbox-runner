@@ -967,3 +967,7 @@ def detect_sql_syntax_error(output: str) -> bool:
     """Detect SQL syntax error in database logs."""
     low = output.lower()
     return "syntax error at or near" in low or "you have an error in your sql syntax" in low
+
+def detect_sqlite_locked_error(output: str) -> bool:
+    """Detect SQLite database is locked error."""
+    return "database is locked" in output.lower()
