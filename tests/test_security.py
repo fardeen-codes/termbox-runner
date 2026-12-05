@@ -290,3 +290,30 @@ def test_cgroup_v2_mac_port_and_log_driver():
     assert is_valid_workdir_path("/workspace") is True
     assert is_valid_workdir_path("relative/path") is False
     assert is_valid_label_value("ok") is True
+
+
+def test_batch_154_security_cgroup_and_capabilities():
+    from termbox_runner.security import (
+        is_valid_cgroup_version,
+        format_blkio_read_bps,
+        format_blkio_write_bps,
+        is_valid_cpuset_cpus,
+        is_valid_cpuset_mems,
+        is_valid_ulimit_core,
+        get_disable_core_dump_flag,
+        is_valid_cap_name,
+        is_dangerous_capability,
+        get_no_new_privileges_opt,
+    )
+    assert is_valid_cgroup_version("v2") is True
+    assert format_blkio_read_bps("/dev/sda", 1048576) == "/dev/sda:1048576"
+    assert format_blkio_write_bps("/dev/sda", 1048576) == "/dev/sda:1048576"
+    assert is_valid_cpuset_cpus("0-3,5") is True
+    assert is_valid_cpuset_cpus("invalid") is False
+    assert is_valid_cpuset_mems("0,1") is True
+    assert is_valid_ulimit_core(0) is True
+    assert get_disable_core_dump_flag() == ["--ulimit", "core=0:0"]
+    assert is_valid_cap_name("CAP_NET_BIND_SERVICE") is True
+    assert is_dangerous_capability("CAP_SYS_ADMIN") is True
+    assert is_dangerous_capability("NET_BIND_SERVICE") is False
+    assert get_no_new_privileges_opt() == ["--security-opt", "no-new-privileges:true"]
