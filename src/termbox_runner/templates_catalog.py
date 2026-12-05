@@ -510,3 +510,5 @@ TEMPLATES["yarn-test"] = BenchmarkTemplate(id="yarn-test", name="Yarn Test Suite
 TEMPLATES["webpack-build"] = BenchmarkTemplate(id="webpack-build", name="Webpack Bundle Build", category="JavaScript", description="Builds production JS bundle with Webpack.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["vite-build"] = BenchmarkTemplate(id="vite-build", name="Vite Production Build", category="JavaScript", description="Runs fast frontend bundling with Vite.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["esbuild-bundle"] = BenchmarkTemplate(id="esbuild-bundle", name="esbuild Fast Bundler", category="JavaScript", description="Executes ultra-fast JS/TS bundling with esbuild.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
