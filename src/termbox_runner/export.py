@@ -604,3 +604,7 @@ def serialize_single_jsonl(manifest: RunManifest) -> str:
 def format_iso_duration(duration_ms: float) -> str:
     """Format millisecond duration as ISO-8601 duration string (e.g. PT1.250S)."""
     return f"PT{duration_ms / 1000.0:.3f}S"
+
+def format_gitlab_badge_url(namespace: str, project: str, branch: str = "main") -> str:
+    """Construct GitLab pipeline status badge SVG URL."""
+    return f"https://gitlab.com/{namespace}/{project}/badges/{branch}/pipeline.svg"
