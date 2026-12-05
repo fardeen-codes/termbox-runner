@@ -520,3 +520,5 @@ TEMPLATES["go-fuzz"] = BenchmarkTemplate(id="go-fuzz", name="Go Native Fuzzing",
 TEMPLATES["rust-miri"] = BenchmarkTemplate(id="rust-miri", name="Rust Miri UB Checker", category="Rust", description="Detects undefined behavior in unsafe Rust code.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["rust-tarpaulin"] = BenchmarkTemplate(id="rust-tarpaulin", name="Rust Tarpaulin Coverage", category="Rust", description="Generates code coverage reports for Rust crates.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["gradle-check"] = BenchmarkTemplate(id="gradle-check", name="Gradle Verification Suite", category="JVM", description="Runs gradle check verification tasks.", task=TaskSubmission(image="gradle:jdk17", main_cmd="gradle --version", limits=ResourceLimits(mem_limit="1g", timeout_seconds=45.0)))
