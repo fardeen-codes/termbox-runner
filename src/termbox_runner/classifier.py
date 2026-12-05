@@ -903,3 +903,7 @@ def detect_python_unicode_decode_error(output: str) -> bool:
 def detect_python_unicode_encode_error(output: str) -> bool:
     """Detect Python UnicodeEncodeError exception."""
     return "unicodeencodeerror:" in output.lower()
+
+def detect_python_not_implemented_error(output: str) -> bool:
+    """Detect Python NotImplementedError exception."""
+    return "notimplementederror" in output.lower()
