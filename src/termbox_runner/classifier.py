@@ -981,3 +981,8 @@ def detect_dns_resolution_failure(output: str) -> bool:
     """Detect DNS resolution failure (NXDOMAIN, EAI_AGAIN, NameResolutionError)."""
     low = output.lower()
     return "name or service not known" in low or "eai_again" in low or "temporary failure in name resolution" in low
+
+def detect_disk_space_exhausted(output: str) -> bool:
+    """Detect ENOSPC no space left on device error."""
+    low = output.lower()
+    return "no space left on device" in low or "enospc" in low
