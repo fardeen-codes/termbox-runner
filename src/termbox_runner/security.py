@@ -499,3 +499,7 @@ def sanitize_container_name(name: str) -> str:
     import re
     clean = re.sub(r"[^a-zA-Z0-9_.-]", "-", name)
     return clean.lstrip("_.-") or "termbox-sandbox"
+
+def is_valid_stop_timeout_sec(timeout_sec: int) -> bool:
+    """Validate container stop grace timeout [1, 300] seconds."""
+    return 1 <= timeout_sec <= 300
