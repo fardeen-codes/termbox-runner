@@ -486,3 +486,5 @@ TEMPLATES["phpstan-check"] = BenchmarkTemplate(id="phpstan-check", name="PHPStan
 TEMPLATES["pytest-cov"] = BenchmarkTemplate(id="pytest-cov", name="Pytest Coverage Suite", category="Testing", description="Runs pytest with branch coverage reporting.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo PytestCov OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["pytest-xdist"] = BenchmarkTemplate(id="pytest-xdist", name="Pytest Parallel Xdist", category="Testing", description="Runs parallel pytest workers using pytest-xdist.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Xdist OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["pytest-asyncio"] = BenchmarkTemplate(id="pytest-asyncio", name="Pytest Asyncio Suite", category="Testing", description="Runs async coroutines test suite with pytest-asyncio.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Asyncio OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
