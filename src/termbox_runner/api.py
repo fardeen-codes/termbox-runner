@@ -1190,3 +1190,8 @@ async def get_stats_summary_endpoint(storage: RunStorage = Depends(get_storage_d
     failed = await count_failed_runs(storage)
     replayed = await count_replayed_runs(storage)
     return {"total_runs": total, "passed": passed, "failed": failed, "replayed": replayed}
+
+@app.get("/stats/statuses")
+async def get_status_counts_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import count_runs_by_status_map
+    return await count_runs_by_status_map(storage)
