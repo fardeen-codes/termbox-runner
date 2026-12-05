@@ -482,3 +482,5 @@ TEMPLATES["maven-test"] = BenchmarkTemplate(id="maven-test", name="Maven Test Su
 TEMPLATES["rubocop-lint"] = BenchmarkTemplate(id="rubocop-lint", name="RuboCop Ruby Linter", category="Linting", description="Checks Ruby code style with RuboCop.", task=TaskSubmission(image="ruby:3.3-alpine", main_cmd="ruby -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["phpstan-check"] = BenchmarkTemplate(id="phpstan-check", name="PHPStan Static Analyzer", category="Linting", description="Performs static type analysis on PHP code.", task=TaskSubmission(image="php:8.3-cli-alpine", main_cmd="php -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["pytest-cov"] = BenchmarkTemplate(id="pytest-cov", name="Pytest Coverage Suite", category="Testing", description="Runs pytest with branch coverage reporting.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo PytestCov OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
