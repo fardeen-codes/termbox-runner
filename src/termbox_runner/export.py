@@ -669,3 +669,7 @@ def generate_opsgenie_alert(manifest: RunManifest) -> dict:
         "alias": f"termbox-{manifest.run_id}",
         "priority": "P2" if manifest.exit_code != 0 else "P5",
     }
+
+def format_github_notice_command(message: str, file: str = "main.py", line: int = 1) -> str:
+    """Generate GitHub Actions ::notice workflow command."""
+    return f"::notice file={file},line={line}::{message}"
