@@ -939,3 +939,8 @@ def detect_go_stack_overflow(output: str) -> bool:
 def detect_node_range_error(output: str) -> bool:
     """Detect Node.js RangeError (e.g. Maximum call stack size exceeded)."""
     return "rangeerror:" in output.lower()
+
+def detect_node_module_not_found(output: str) -> bool:
+    """Detect Node.js ERR_MODULE_NOT_FOUND or Cannot find module."""
+    low = output.lower()
+    return "cannot find module" in low or "err_module_not_found" in low
