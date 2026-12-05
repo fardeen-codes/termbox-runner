@@ -685,3 +685,9 @@ def format_azure_logging_issue(message: str, kind: str = "error") -> str:
 def format_gitlab_section_block(section_id: str, header: str, body: str) -> str:
     """Wrap log output in GitLab CI collapsible section markers."""
     return f"section_start:0:{section_id}\r\x1b[0K{header}\n{body}\nsection_end:0:{section_id}\r\x1b[0K"
+
+def sanitize_csv_cell(value: str) -> str:
+    """Prevent CSV formula injection by prefixing leading =, +, -, @."""
+    if value and value[0] in ("=", "+", "-", "@"):
+        return "'" + value
+    return value
