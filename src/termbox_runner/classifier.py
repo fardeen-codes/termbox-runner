@@ -891,3 +891,7 @@ def detect_python_io_error(output: str) -> bool:
 def detect_python_eof_error(output: str) -> bool:
     """Detect Python EOFError exception."""
     return "eoferror:" in output.lower()
+
+def detect_python_overflow_error(output: str) -> bool:
+    """Detect Python OverflowError exception."""
+    return "overflowerror:" in output.lower()
