@@ -512,3 +512,5 @@ TEMPLATES["webpack-build"] = BenchmarkTemplate(id="webpack-build", name="Webpack
 TEMPLATES["vite-build"] = BenchmarkTemplate(id="vite-build", name="Vite Production Build", category="JavaScript", description="Runs fast frontend bundling with Vite.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
 
 TEMPLATES["esbuild-bundle"] = BenchmarkTemplate(id="esbuild-bundle", name="esbuild Fast Bundler", category="JavaScript", description="Executes ultra-fast JS/TS bundling with esbuild.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["go-race"] = BenchmarkTemplate(id="go-race", name="Go Race Detector", category="Go", description="Runs go test -race to detect data races.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
