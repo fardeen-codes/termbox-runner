@@ -515,3 +515,8 @@ def is_valid_w3c_span_id(span_id: str) -> bool:
     """Validate 16-char lowercase hex W3C TraceContext span-id."""
     import re
     return bool(re.match(r"^[0-9a-f]{16}$", span_id)) and span_id != "0" * 16
+
+def format_w3c_traceparent(trace_id: str, span_id: str, sampled: bool = True) -> str:
+    """Format W3C traceparent header string."""
+    flags = "01" if sampled else "00"
+    return f"00-{trace_id}-{span_id}-{flags}"
