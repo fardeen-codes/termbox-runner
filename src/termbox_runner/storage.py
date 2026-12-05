@@ -1076,3 +1076,10 @@ async def count_successful_runs(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE exit_code = 0") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def count_failed_runs(storage) -> int:
+    """Count total runs that exited with non-zero code."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE exit_code != 0 AND exit_code IS NOT NULL") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
