@@ -681,3 +681,7 @@ def format_github_group_block(title: str, body: str) -> str:
 def format_azure_logging_issue(message: str, kind: str = "error") -> str:
     """Format Azure Pipelines ##vso[task.logissue] command."""
     return f"##vso[task.logissue type={kind}]{message}"
+
+def format_gitlab_section_block(section_id: str, header: str, body: str) -> str:
+    """Wrap log output in GitLab CI collapsible section markers."""
+    return f"section_start:0:{section_id}\r\x1b[0K{header}\n{body}\nsection_end:0:{section_id}\r\x1b[0K"
