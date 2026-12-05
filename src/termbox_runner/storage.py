@@ -1097,3 +1097,10 @@ async def query_replayed_run_ids(storage, limit: int = 50) -> list[str]:
     async with conn.execute("SELECT run_id FROM runs WHERE parent_run_id IS NOT NULL ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def list_distinct_images(storage) -> list[str]:
+    """Return sorted list of distinct container images used in runs."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT DISTINCT image FROM runs WHERE image IS NOT NULL ORDER BY image ASC") as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
