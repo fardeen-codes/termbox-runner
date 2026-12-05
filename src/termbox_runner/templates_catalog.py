@@ -508,3 +508,5 @@ TEMPLATES["gitleaks-scan"] = BenchmarkTemplate(id="gitleaks-scan", name="Gitleak
 TEMPLATES["yarn-test"] = BenchmarkTemplate(id="yarn-test", name="Yarn Test Suite", category="JavaScript", description="Runs JavaScript tests via Yarn.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["webpack-build"] = BenchmarkTemplate(id="webpack-build", name="Webpack Bundle Build", category="JavaScript", description="Builds production JS bundle with Webpack.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["vite-build"] = BenchmarkTemplate(id="vite-build", name="Vite Production Build", category="JavaScript", description="Runs fast frontend bundling with Vite.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
