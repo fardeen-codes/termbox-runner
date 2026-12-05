@@ -338,6 +338,12 @@ async def search_runs(q: str = Query(..., min_length=1), storage: RunStorage = D
     return {"query": q, "run_ids": run_ids, "count": len(run_ids)}
 
 
+@app.get("/runs/replayed")
+async def get_replayed_runs_endpoint(limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import query_replayed_run_ids
+    return {"replayed_run_ids": await query_replayed_run_ids(storage, limit)}
+
+
 @app.get("/runs/{run_id}", response_model=RunManifest)
 async def get_run(run_id: str, storage: RunStorage = Depends(get_storage_dependency)):
     """Fetch complete execution manifest, stdout/stderr, and failure classification."""
@@ -1195,8 +1201,3 @@ async def get_stats_summary_endpoint(storage: RunStorage = Depends(get_storage_d
 async def get_status_counts_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import count_runs_by_status_map
     return await count_runs_by_status_map(storage)
-
-@app.get("/runs/replayed")
-async def get_replayed_runs_endpoint(limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
-    from termbox_runner.storage import query_replayed_run_ids
-    return {"replayed_run_ids": await query_replayed_run_ids(storage, limit)}
