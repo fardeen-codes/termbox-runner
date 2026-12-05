@@ -265,3 +265,10 @@ async def test_stats_images_and_jitter_endpoints(async_client: AsyncClient):
     r2 = await async_client.get("/stats/latency-jitter")
     assert r2.status_code == 200
     assert "jitter_ms" in r2.json()
+
+
+@pytest.mark.asyncio
+async def test_apdex_histogram_summary_and_replayed_endpoints(async_client: AsyncClient):
+    for path in ("/stats/apdex", "/stats/histogram", "/stats/summary", "/stats/statuses", "/runs/replayed"):
+        res = await async_client.get(path)
+        assert res.status_code == 200
