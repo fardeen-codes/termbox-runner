@@ -1167,3 +1167,10 @@ async def get_image_stats_endpoint(storage: RunStorage = Depends(get_storage_dep
     counts = await count_runs_by_image(storage)
     avg_durs = await calculate_average_duration_by_image(storage)
     return {"counts": counts, "avg_duration_ms": avg_durs}
+
+@app.get("/stats/apdex")
+async def get_apdex_endpoint(target_ms: float = 500.0, storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import calculate_apdex_score
+    return {"target_ms": target_ms, "apdex": calculate_apdex_score(durs, target_ms), "samples": len(durs)}
