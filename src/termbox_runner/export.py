@@ -608,3 +608,7 @@ def format_iso_duration(duration_ms: float) -> str:
 def format_gitlab_badge_url(namespace: str, project: str, branch: str = "main") -> str:
     """Construct GitLab pipeline status badge SVG URL."""
     return f"https://gitlab.com/{namespace}/{project}/badges/{branch}/pipeline.svg"
+
+def format_bitbucket_badge_url(workspace: str, repo: str, branch: str = "main") -> str:
+    """Construct Bitbucket Pipelines status badge URL."""
+    return f"https://img.shields.io/bitbucket/pipelines/{workspace}/{repo}/{branch}"
