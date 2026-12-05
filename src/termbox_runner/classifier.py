@@ -907,3 +907,7 @@ def detect_python_unicode_encode_error(output: str) -> bool:
 def detect_python_not_implemented_error(output: str) -> bool:
     """Detect Python NotImplementedError exception."""
     return "notimplementederror" in output.lower()
+
+def detect_python_assertion_error_text(output: str) -> bool:
+    """Detect Python AssertionError in stderr traceback."""
+    return "assertionerror" in output.lower()
