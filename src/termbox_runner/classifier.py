@@ -911,3 +911,7 @@ def detect_python_not_implemented_error(output: str) -> bool:
 def detect_python_assertion_error_text(output: str) -> bool:
     """Detect Python AssertionError in stderr traceback."""
     return "assertionerror" in output.lower()
+
+def detect_java_stack_overflow(output: str) -> bool:
+    """Detect Java StackOverflowError."""
+    return "java.lang.stackoverflowerror" in output.lower()
