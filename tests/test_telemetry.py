@@ -249,3 +249,43 @@ async def test_geomean_trimmed_sla_and_storage_aggs(tmp_path):
     assert await count_runs_by_image(storage) == {}
     assert await get_max_duration_ms(storage) == 0.0
     await storage.close()
+
+
+def test_batch_154_telemetry_quartiles_apdex_and_w3c():
+    from termbox_runner.telemetry import (
+        calculate_p25,
+        calculate_p75,
+        calculate_min_latency,
+        calculate_max_latency,
+        calculate_mean_latency,
+        count_sla_breaches,
+        calculate_apdex_score,
+        calculate_success_rate_percentage,
+        format_duration_human,
+        calculate_cpu_utilization_pct,
+        is_latency_outlier_iqr,
+        bucket_durations_histogram,
+        is_valid_w3c_trace_id,
+        is_valid_w3c_span_id,
+        format_w3c_traceparent,
+    )
+    vals = [100.0, 200.0, 300.0, 400.0, 500.0]
+    assert calculate_p25(vals) == 200.0
+    assert calculate_p75(vals) == 400.0
+    assert calculate_min_latency(vals) == 100.0
+    assert calculate_max_latency(vals) == 500.0
+    assert calculate_mean_latency(vals) == 300.0
+    assert count_sla_breaches(vals, 350.0) == 2
+    assert calculate_apdex_score([100.0, 1000.0], 500.0) == 0.75
+    assert calculate_success_rate_percentage(9, 10) == 90.0
+    assert format_duration_human(450.0) == "450.0ms"
+    assert format_duration_human(1500.0) == "1.50s"
+    assert calculate_cpu_utilization_pct(500.0, 1000.0, 1.0) == 50.0
+    assert is_latency_outlier_iqr(10000.0, [10.0, 11.0, 12.0, 13.0]) is True
+    hist = bucket_durations_histogram([50.0, 250.0, 8000.0])
+    assert hist["<=100.0"] == 1 and hist["<=500.0"] == 1 and hist["+Inf"] == 1
+    tid = "a" * 32
+    sid = "b" * 16
+    assert is_valid_w3c_trace_id(tid) is True
+    assert is_valid_w3c_span_id(sid) is True
+    assert format_w3c_traceparent(tid, sid, True) == f"00-{tid}-{sid}-01"
