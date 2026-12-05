@@ -624,3 +624,7 @@ def format_markdown_link(label: str, url: str) -> str:
 def format_markdown_callout(kind: str, body: str) -> str:
     """Format GitHub Flavored Markdown alert callout block."""
     return f"> [!{kind.upper()}]\n> {body}"
+
+def format_tsv_run_row(manifest: RunManifest) -> str:
+    """Format tab-separated values (TSV) row for run manifest."""
+    return f"{manifest.run_id}\t{manifest.exit_code}\t{manifest.duration_ms:.2f}"
