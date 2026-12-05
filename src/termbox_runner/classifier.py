@@ -895,3 +895,7 @@ def detect_python_eof_error(output: str) -> bool:
 def detect_python_overflow_error(output: str) -> bool:
     """Detect Python OverflowError exception."""
     return "overflowerror:" in output.lower()
+
+def detect_python_unicode_decode_error(output: str) -> bool:
+    """Detect Python UnicodeDecodeError exception."""
+    return "unicodedecodeerror:" in output.lower()
