@@ -971,3 +971,8 @@ def detect_sql_syntax_error(output: str) -> bool:
 def detect_sqlite_locked_error(output: str) -> bool:
     """Detect SQLite database is locked error."""
     return "database is locked" in output.lower()
+
+def detect_network_connection_refused(output: str) -> bool:
+    """Detect ECONNREFUSED or ConnectionRefusedError in logs."""
+    low = output.lower()
+    return "connection refused" in low or "econnrefused" in low
