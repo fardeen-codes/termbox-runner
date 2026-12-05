@@ -506,3 +506,36 @@ def test_batch_154_python_and_java_detectors():
     assert detect_java_stack_overflow("java.lang.StackOverflowError") is True
     assert detect_java_index_out_of_bounds("java.lang.ArrayIndexOutOfBoundsException: 5") is True
     assert detect_java_concurrent_modification("java.util.ConcurrentModificationException") is True
+
+
+def test_batch_154_go_node_rust_cpp_and_infra_detectors():
+    from termbox_runner.classifier import (
+        detect_go_index_out_of_range,
+        detect_go_concurrent_map_write,
+        detect_go_stack_overflow,
+        detect_node_range_error,
+        detect_node_module_not_found,
+        detect_rust_unwrap_panic,
+        detect_rust_lifetime_error,
+        detect_cpp_std_bad_alloc,
+        detect_cpp_pure_virtual_call,
+        detect_sql_syntax_error,
+        detect_sqlite_locked_error,
+        detect_network_connection_refused,
+        detect_dns_resolution_failure,
+        detect_disk_space_exhausted,
+    )
+    assert detect_go_index_out_of_range("panic: runtime error: index out of range [3] with length 2") is True
+    assert detect_go_concurrent_map_write("fatal error: concurrent map writes") is True
+    assert detect_go_stack_overflow("runtime: goroutine stack exceeds 1000000000-byte limit") is True
+    assert detect_node_range_error("RangeError: Maximum call stack size exceeded") is True
+    assert detect_node_module_not_found("Error: Cannot find module 'express'") is True
+    assert detect_rust_unwrap_panic("called `Option::unwrap()` on a `None` value") is True
+    assert detect_rust_lifetime_error("`x` does not live long enough") is True
+    assert detect_cpp_std_bad_alloc("terminate called after throwing an instance of 'std::bad_alloc'") is True
+    assert detect_cpp_pure_virtual_call("pure virtual method called") is True
+    assert detect_sql_syntax_error("ERROR: syntax error at or near \"FROM\"") is True
+    assert detect_sqlite_locked_error("sqlite3.OperationalError: database is locked") is True
+    assert detect_network_connection_refused("ConnectionRefusedError: [Errno 111] Connection refused") is True
+    assert detect_dns_resolution_failure("Temporary failure in name resolution") is True
+    assert detect_disk_space_exhausted("OSError: [Errno 28] No space left on device") is True
