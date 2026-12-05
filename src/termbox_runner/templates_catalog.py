@@ -524,3 +524,5 @@ TEMPLATES["rust-tarpaulin"] = BenchmarkTemplate(id="rust-tarpaulin", name="Rust 
 TEMPLATES["gradle-check"] = BenchmarkTemplate(id="gradle-check", name="Gradle Verification Suite", category="JVM", description="Runs gradle check verification tasks.", task=TaskSubmission(image="gradle:jdk17", main_cmd="gradle --version", limits=ResourceLimits(mem_limit="1g", timeout_seconds=45.0)))
 
 TEMPLATES["spotbugs-java"] = BenchmarkTemplate(id="spotbugs-java", name="SpotBugs Java Analyzer", category="JVM", description="Runs SpotBugs static analysis on Java bytecode.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["clang-tidy"] = BenchmarkTemplate(id="clang-tidy", name="Clang-Tidy C++ Linter", category="Cpp", description="Runs clang-tidy diagnostics on C/C++ sources.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo ClangTidy OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
