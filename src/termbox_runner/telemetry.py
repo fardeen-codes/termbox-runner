@@ -423,3 +423,10 @@ def calculate_sla_compliance_pct(durations: list[float], sla_ms: float = 1000.0)
         return 100.0
     compliant = sum(1 for d in durations if d <= sla_ms)
     return (compliant / len(durations)) * 100.0
+
+def calculate_p25(durations: list[float]) -> float:
+    """Calculate 25th percentile (Q1) duration."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[len(s) // 4]
