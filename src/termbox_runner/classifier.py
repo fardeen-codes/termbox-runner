@@ -954,3 +954,7 @@ def detect_rust_lifetime_error(output: str) -> bool:
     """Detect Rust lifetime mismatch or borrowed value does not live long enough."""
     low = output.lower()
     return "does not live long enough" in low or "lifetime may not live long enough" in low
+
+def detect_cpp_std_bad_alloc(output: str) -> bool:
+    """Detect C++ std::bad_alloc exception."""
+    return "std::bad_alloc" in output.lower()
