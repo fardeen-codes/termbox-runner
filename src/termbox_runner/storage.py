@@ -1055,3 +1055,10 @@ async def get_max_duration_ms(storage) -> float:
     async with conn.execute("SELECT MAX(duration_ms) FROM runs") as cur:
         row = await cur.fetchone()
         return float(row[0]) if row and row[0] is not None else 0.0
+
+async def get_min_duration_ms(storage) -> float:
+    """Return the minimum recorded execution duration in milliseconds."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT MIN(duration_ms) FROM runs WHERE duration_ms > 0") as cur:
+        row = await cur.fetchone()
+        return float(row[0]) if row and row[0] is not None else 0.0
