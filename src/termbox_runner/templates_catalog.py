@@ -498,3 +498,5 @@ TEMPLATES["radon-complexity"] = BenchmarkTemplate(id="radon-complexity", name="R
 TEMPLATES["pip-audit"] = BenchmarkTemplate(id="pip-audit", name="Pip Security Audit", category="Security", description="Audits Python dependencies against PyPA advisory DB.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo PipAudit OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["safety-check"] = BenchmarkTemplate(id="safety-check", name="Safety Dependency Check", category="Security", description="Checks installed Python packages for known vulnerabilities.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Safety OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["semgrep-scan"] = BenchmarkTemplate(id="semgrep-scan", name="Semgrep SAST Scanner", category="Security", description="Runs Semgrep static application security testing rules.", task=TaskSubmission(image="returntocorp/semgrep:latest", main_cmd="semgrep --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
