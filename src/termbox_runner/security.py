@@ -464,3 +464,8 @@ def is_dangerous_capability(cap: str) -> bool:
 def get_no_new_privileges_opt() -> list[str]:
     """Return --security-opt no-new-privileges:true flag."""
     return ["--security-opt", "no-new-privileges:true"]
+
+def is_valid_image_digest(digest: str) -> bool:
+    """Validate SHA256 container image digest format."""
+    import re
+    return bool(re.match(r"^sha256:[a-f0-9]{64}$", digest.strip().lower()))
