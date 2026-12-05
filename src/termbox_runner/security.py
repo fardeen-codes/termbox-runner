@@ -508,3 +508,7 @@ def is_valid_log_max_size(size_str: str) -> bool:
     """Validate Docker json-file max-size option (e.g. '10m', '100k')."""
     import re
     return bool(re.match(r"^\d+[kmg]$", size_str.strip().lower()))
+
+def is_valid_log_max_file(max_file: int) -> bool:
+    """Validate Docker log rotation max-file count [1, 20]."""
+    return 1 <= max_file <= 20
