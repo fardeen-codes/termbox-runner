@@ -620,3 +620,7 @@ def format_shields_io_badge(label: str, message: str, color: str = "brightgreen"
 def format_markdown_link(label: str, url: str) -> str:
     """Format standard Markdown hyperlink."""
     return f"[{label}]({url})"
+
+def format_markdown_callout(kind: str, body: str) -> str:
+    """Format GitHub Flavored Markdown alert callout block."""
+    return f"> [!{kind.upper()}]\n> {body}"
