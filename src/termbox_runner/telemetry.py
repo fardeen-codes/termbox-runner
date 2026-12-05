@@ -479,3 +479,13 @@ def calculate_cpu_utilization_pct(cpu_time_ms: float, wall_time_ms: float, num_c
     if wall_time_ms <= 0 or num_cpus <= 0:
         return 0.0
     return min(100.0, (cpu_time_ms / (wall_time_ms * num_cpus)) * 100.0)
+
+def is_latency_outlier_iqr(value: float, durations: list[float], k: float = 1.5) -> bool:
+    """Check if a latency sample is an upper IQR outlier (> Q3 + k * IQR)."""
+    if len(durations) < 4:
+        return False
+    s = sorted(durations)
+    q1 = s[len(s) // 4]
+    q3 = s[(3 * len(s)) // 4]
+    iqr = q3 - q1
+    return value > (q3 + k * iqr)
