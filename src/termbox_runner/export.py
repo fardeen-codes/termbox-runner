@@ -673,3 +673,7 @@ def generate_opsgenie_alert(manifest: RunManifest) -> dict:
 def format_github_notice_command(message: str, file: str = "main.py", line: int = 1) -> str:
     """Generate GitHub Actions ::notice workflow command."""
     return f"::notice file={file},line={line}::{message}"
+
+def format_github_group_block(title: str, body: str) -> str:
+    """Wrap log output in GitHub Actions collapsible ::group:: markers."""
+    return f"::group::{title}\n{body}\n::endgroup::"
