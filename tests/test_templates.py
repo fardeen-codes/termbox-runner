@@ -168,3 +168,18 @@ def test_batch_54_templates():
         "phpstan-check",
     ):
         assert tid in TEMPLATES
+
+
+def test_batch_154_extended_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    expected = (
+        "pytest-cov", "pytest-xdist", "pytest-asyncio", "pyright-check",
+        "vulture-deadcode", "radon-complexity", "pip-audit", "safety-check",
+        "semgrep-scan", "trivy-fs", "gitleaks-scan", "yarn-test",
+        "webpack-build", "vite-build", "esbuild-bundle", "go-race",
+        "go-fuzz", "rust-miri", "rust-tarpaulin", "gradle-check",
+        "spotbugs-java", "clang-tidy", "cppcheck-lint", "cmake-ctest",
+        "meson-test", "yamllint-check", "sqlfluff-lint",
+    )
+    for tid in expected:
+        assert tid in TEMPLATES
