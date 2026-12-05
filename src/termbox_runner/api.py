@@ -1181,3 +1181,12 @@ async def get_histogram_endpoint(storage: RunStorage = Depends(get_storage_depen
     durs = [r.duration_ms for r in runs if r.duration_ms is not None]
     from termbox_runner.telemetry import bucket_durations_histogram
     return {"buckets": bucket_durations_histogram(durs), "samples": len(durs)}
+
+@app.get("/stats/summary")
+async def get_stats_summary_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import count_total_runs, count_successful_runs, count_failed_runs, count_replayed_runs
+    total = await count_total_runs(storage)
+    passed = await count_successful_runs(storage)
+    failed = await count_failed_runs(storage)
+    replayed = await count_replayed_runs(storage)
+    return {"total_runs": total, "passed": passed, "failed": failed, "replayed": replayed}
