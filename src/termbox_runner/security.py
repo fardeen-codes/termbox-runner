@@ -419,3 +419,7 @@ def is_valid_workdir_path(workdir: str) -> bool:
 def is_valid_label_value(val: str) -> bool:
     """Validate container label value length does not exceed 4096 chars."""
     return len(val) <= 4096
+
+def is_valid_cgroup_version(version: str) -> bool:
+    """Validate cgroup version identifier ('v1' or 'v2')."""
+    return version.lower() in ("v1", "v2")
