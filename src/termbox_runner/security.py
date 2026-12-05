@@ -481,3 +481,7 @@ def is_latest_image_tag(image_ref: str) -> bool:
     if ":" not in image_ref:
         return True
     return image_ref.rsplit(":", 1)[1].lower() == "latest"
+
+def is_valid_userns_mode(mode: str) -> bool:
+    """Validate Docker userns mode ('host' or '')."""
+    return mode in ("", "host")
