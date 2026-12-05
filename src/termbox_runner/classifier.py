@@ -915,3 +915,7 @@ def detect_python_assertion_error_text(output: str) -> bool:
 def detect_java_stack_overflow(output: str) -> bool:
     """Detect Java StackOverflowError."""
     return "java.lang.stackoverflowerror" in output.lower()
+
+def detect_java_index_out_of_bounds(output: str) -> bool:
+    """Detect Java IndexOutOfBoundsException or ArrayIndexOutOfBoundsException."""
+    return "indexoutofboundsexception" in output.lower()
