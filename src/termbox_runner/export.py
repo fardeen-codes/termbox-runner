@@ -628,3 +628,7 @@ def format_markdown_callout(kind: str, body: str) -> str:
 def format_tsv_run_row(manifest: RunManifest) -> str:
     """Format tab-separated values (TSV) row for run manifest."""
     return f"{manifest.run_id}\t{manifest.exit_code}\t{manifest.duration_ms:.2f}"
+
+def format_logfmt_line(manifest: RunManifest) -> str:
+    """Format structured logfmt line for log aggregators."""
+    return f"run_id={manifest.run_id} exit_code={manifest.exit_code} duration_ms={manifest.duration_ms:.2f}"
