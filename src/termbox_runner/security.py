@@ -529,3 +529,8 @@ def is_valid_oom_kill_disable(oom_disable: bool, mem_limit_bytes: int) -> bool:
     if not oom_disable:
         return True
     return mem_limit_bytes > 0
+
+def is_valid_network_alias(alias: str) -> bool:
+    """Validate Docker network alias string."""
+    import re
+    return bool(re.match(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$", alias))
