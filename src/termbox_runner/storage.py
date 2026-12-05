@@ -1104,3 +1104,10 @@ async def list_distinct_images(storage) -> list[str]:
     async with conn.execute("SELECT DISTINCT image FROM runs WHERE image IS NOT NULL ORDER BY image ASC") as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def list_distinct_failure_modes(storage) -> list[str]:
+    """Return sorted list of distinct failure modes observed."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT DISTINCT failure_mode FROM runs WHERE failure_mode IS NOT NULL ORDER BY failure_mode ASC") as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
