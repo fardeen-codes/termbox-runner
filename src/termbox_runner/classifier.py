@@ -919,3 +919,7 @@ def detect_java_stack_overflow(output: str) -> bool:
 def detect_java_index_out_of_bounds(output: str) -> bool:
     """Detect Java IndexOutOfBoundsException or ArrayIndexOutOfBoundsException."""
     return "indexoutofboundsexception" in output.lower()
+
+def detect_java_concurrent_modification(output: str) -> bool:
+    """Detect Java ConcurrentModificationException."""
+    return "concurrentmodificationexception" in output.lower()
