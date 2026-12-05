@@ -927,3 +927,7 @@ def detect_java_concurrent_modification(output: str) -> bool:
 def detect_go_index_out_of_range(output: str) -> bool:
     """Detect Go runtime index out of range panic."""
     return "runtime error: index out of range" in output.lower()
+
+def detect_go_concurrent_map_write(output: str) -> bool:
+    """Detect Go fatal concurrent map writes error."""
+    return "fatal error: concurrent map writes" in output.lower()
