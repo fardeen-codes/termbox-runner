@@ -427,3 +427,7 @@ def is_valid_cgroup_version(version: str) -> bool:
 def format_blkio_read_bps(device: str, bps: int) -> str:
     """Format Docker --device-read-bps flag."""
     return f"{device}:{bps}"
+
+def format_blkio_write_bps(device: str, bps: int) -> str:
+    """Format Docker --device-write-bps flag."""
+    return f"{device}:{bps}"
