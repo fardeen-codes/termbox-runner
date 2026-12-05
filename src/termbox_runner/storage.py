@@ -1118,3 +1118,8 @@ async def count_runs_by_status_map(storage) -> dict[str, int]:
     async with conn.execute("SELECT status, COUNT(*) FROM runs GROUP BY status") as cur:
         rows = await cur.fetchall()
         return {r[0]: r[1] for r in rows if r[0]}
+
+async def get_run_stdout_length(storage, run_id: str) -> int:
+    """Return character length of combined stdout for a run."""
+    manifest = await storage.get_run(run_id)
+    return len(manifest.combined_stdout) if manifest else 0
