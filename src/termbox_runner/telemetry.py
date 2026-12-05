@@ -430,3 +430,10 @@ def calculate_p25(durations: list[float]) -> float:
         return 0.0
     s = sorted(durations)
     return s[len(s) // 4]
+
+def calculate_p75(durations: list[float]) -> float:
+    """Calculate 75th percentile (Q3) duration."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[(3 * len(s)) // 4]
