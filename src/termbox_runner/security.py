@@ -436,3 +436,8 @@ def is_valid_cpuset_cpus(cpuset: str) -> bool:
     """Validate cpuset-cpus format (e.g. '0', '0-3', '0,2')."""
     import re
     return bool(re.match(r"^\d+(-\d+)?(,\d+(-\d+)?)*$", cpuset.strip()))
+
+def is_valid_cpuset_mems(mems: str) -> bool:
+    """Validate cpuset-mems NUMA node format."""
+    import re
+    return bool(re.match(r"^\d+(-\d+)?(,\d+(-\d+)?)*$", mems.strip()))
