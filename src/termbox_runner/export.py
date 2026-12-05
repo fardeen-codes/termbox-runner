@@ -644,3 +644,20 @@ def generate_mattermost_attachment(manifest: RunManifest) -> dict:
             "text": f"Exit Code: {manifest.exit_code} | Duration: {manifest.duration_ms:.1f}ms",
         }]
     }
+
+def generate_msteams_card_payload(manifest: RunManifest) -> dict:
+    """Construct Microsoft Teams MessageCard payload."""
+    theme = "00FF00" if manifest.exit_code == 0 else "FF0000"
+    return {
+        "@type": "MessageCard",
+        "@context": "http://schema.org/extensions",
+        "themeColor": theme,
+        "summary": f"Termbox Run {manifest.run_id}",
+        "sections": [{
+            "activityTitle": f"Termbox Run `{manifest.run_id}`",
+            "facts": [
+                {"name": "Exit Code", "value": str(manifest.exit_code)},
+                {"name": "Duration", "value": f"{manifest.duration_ms:.1f}ms"},
+            ],
+        }],
+    }
