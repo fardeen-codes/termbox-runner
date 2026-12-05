@@ -496,3 +496,5 @@ TEMPLATES["vulture-deadcode"] = BenchmarkTemplate(id="vulture-deadcode", name="V
 TEMPLATES["radon-complexity"] = BenchmarkTemplate(id="radon-complexity", name="Radon Cyclomatic Complexity", category="Linting", description="Computes cyclomatic complexity metrics with radon.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Radon OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["pip-audit"] = BenchmarkTemplate(id="pip-audit", name="Pip Security Audit", category="Security", description="Audits Python dependencies against PyPA advisory DB.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo PipAudit OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["safety-check"] = BenchmarkTemplate(id="safety-check", name="Safety Dependency Check", category="Security", description="Checks installed Python packages for known vulnerabilities.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Safety OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
