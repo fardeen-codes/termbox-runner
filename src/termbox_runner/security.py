@@ -431,3 +431,8 @@ def format_blkio_read_bps(device: str, bps: int) -> str:
 def format_blkio_write_bps(device: str, bps: int) -> str:
     """Format Docker --device-write-bps flag."""
     return f"{device}:{bps}"
+
+def is_valid_cpuset_cpus(cpuset: str) -> bool:
+    """Validate cpuset-cpus format (e.g. '0', '0-3', '0,2')."""
+    import re
+    return bool(re.match(r"^\d+(-\d+)?(,\d+(-\d+)?)*$", cpuset.strip()))
