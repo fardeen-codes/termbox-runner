@@ -976,3 +976,8 @@ def detect_network_connection_refused(output: str) -> bool:
     """Detect ECONNREFUSED or ConnectionRefusedError in logs."""
     low = output.lower()
     return "connection refused" in low or "econnrefused" in low
+
+def detect_dns_resolution_failure(output: str) -> bool:
+    """Detect DNS resolution failure (NXDOMAIN, EAI_AGAIN, NameResolutionError)."""
+    low = output.lower()
+    return "name or service not known" in low or "eai_again" in low or "temporary failure in name resolution" in low
