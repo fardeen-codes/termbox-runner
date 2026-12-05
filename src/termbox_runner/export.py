@@ -661,3 +661,11 @@ def generate_msteams_card_payload(manifest: RunManifest) -> dict:
             ],
         }],
     }
+
+def generate_opsgenie_alert(manifest: RunManifest) -> dict:
+    """Construct Opsgenie Alert API payload for failed executions."""
+    return {
+        "message": f"Termbox run {manifest.run_id} exited with {manifest.exit_code}",
+        "alias": f"termbox-{manifest.run_id}",
+        "priority": "P2" if manifest.exit_code != 0 else "P5",
+    }
