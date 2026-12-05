@@ -944,3 +944,8 @@ def detect_node_module_not_found(output: str) -> bool:
     """Detect Node.js ERR_MODULE_NOT_FOUND or Cannot find module."""
     low = output.lower()
     return "cannot find module" in low or "err_module_not_found" in low
+
+def detect_rust_unwrap_panic(output: str) -> bool:
+    """Detect Rust unwrap() on None or Err panic."""
+    low = output.lower()
+    return "called `option::unwrap()` on a `none` value" in low or "called `result::unwrap()` on an `err` value" in low
