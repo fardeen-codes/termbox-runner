@@ -244,3 +244,42 @@ async def test_storage_range_and_bucket_queries(tmp_path):
     avg_img = await calculate_average_duration_by_image(storage)
     assert isinstance(avg_img, dict)
     await storage.close()
+
+
+async def test_batch_154_storage_aggregates_and_lineage(tmp_path):
+    from termbox_runner.storage import (
+        RunStorage,
+        get_min_duration_ms,
+        get_avg_duration_ms,
+        count_successful_runs,
+        count_failed_runs,
+        count_replayed_runs,
+        query_replayed_run_ids,
+        list_distinct_images,
+        list_distinct_failure_modes,
+        count_runs_by_status_map,
+        get_run_stdout_length,
+        get_run_stderr_length,
+        query_runs_with_nonzero_duration,
+        get_oldest_run_timestamp,
+        get_newest_run_timestamp,
+        count_runs_since,
+    )
+    storage = RunStorage(str(tmp_path / "agg_154.db"))
+    await storage.init_db()
+    assert await get_min_duration_ms(storage) == 0.0
+    assert await get_avg_duration_ms(storage) == 0.0
+    assert await count_successful_runs(storage) == 0
+    assert await count_failed_runs(storage) == 0
+    assert await count_replayed_runs(storage) == 0
+    assert await query_replayed_run_ids(storage) == []
+    assert await list_distinct_images(storage) == []
+    assert await list_distinct_failure_modes(storage) == []
+    assert await count_runs_by_status_map(storage) == {}
+    assert await get_run_stdout_length(storage, "none") == 0
+    assert await get_run_stderr_length(storage, "none") == 0
+    assert await query_runs_with_nonzero_duration(storage) == []
+    assert await get_oldest_run_timestamp(storage) is None
+    assert await get_newest_run_timestamp(storage) is None
+    assert await count_runs_since(storage, "2020-01-01") == 0
+    await storage.close()
