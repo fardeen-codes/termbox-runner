@@ -492,3 +492,5 @@ TEMPLATES["pytest-asyncio"] = BenchmarkTemplate(id="pytest-asyncio", name="Pytes
 TEMPLATES["pyright-check"] = BenchmarkTemplate(id="pyright-check", name="Pyright Static Typecheck", category="Linting", description="Runs Pyright fast Python type checker.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Pyright OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=20.0)))
 
 TEMPLATES["vulture-deadcode"] = BenchmarkTemplate(id="vulture-deadcode", name="Vulture Dead Code Finder", category="Linting", description="Scans Python codebase for unused code.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Vulture OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["radon-complexity"] = BenchmarkTemplate(id="radon-complexity", name="Radon Cyclomatic Complexity", category="Linting", description="Computes cyclomatic complexity metrics with radon.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Radon OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
