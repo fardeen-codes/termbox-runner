@@ -488,3 +488,7 @@ def cmd_sla_compliance(server_url: str, sla_ms: float = 1000.0):
 def cmd_image_stats(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/images").json())
+
+def cmd_apdex(server_url: str, target_ms: float = 500.0):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get(f"/stats/apdex?target_ms={target_ms}").json())
