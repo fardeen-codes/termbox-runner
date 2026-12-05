@@ -461,3 +461,9 @@ def calculate_apdex_score(durations: list[float], target_ms: float = 500.0) -> f
     satisfied = sum(1 for d in durations if d <= target_ms)
     tolerating = sum(1 for d in durations if target_ms < d <= 4.0 * target_ms)
     return (satisfied + 0.5 * tolerating) / len(durations)
+
+def calculate_success_rate_percentage(successes: int, total: int) -> float:
+    """Calculate percentage of passing runs."""
+    if total <= 0:
+        return 100.0
+    return (successes / total) * 100.0
