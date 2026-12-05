@@ -1090,3 +1090,10 @@ async def count_replayed_runs(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE parent_run_id IS NOT NULL") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def query_replayed_run_ids(storage, limit: int = 50) -> list[str]:
+    """Fetch run IDs that have a parent_run_id lineage pointer."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE parent_run_id IS NOT NULL ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
