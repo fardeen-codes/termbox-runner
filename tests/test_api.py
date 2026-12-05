@@ -245,3 +245,13 @@ async def test_api_part2_endpoints(async_client):
     res_metrics = await async_client.get("/metrics")
     assert res_metrics.status_code == 200
     assert "termbox_active_runs" in res_metrics.text
+
+
+@pytest.mark.asyncio
+async def test_stats_percentiles_and_sla_endpoints(async_client: AsyncClient):
+    r1 = await async_client.get("/stats/percentiles")
+    assert r1.status_code == 200
+    assert "p50_ms" in r1.json()
+    r2 = await async_client.get("/stats/sla-compliance")
+    assert r2.status_code == 200
+    assert "compliance_pct" in r2.json()
