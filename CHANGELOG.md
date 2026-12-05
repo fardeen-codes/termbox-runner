@@ -132,3 +132,10 @@
 - Added Python, Java, Go, Node.js, and Docker pull error classifiers.
 - Added templates for coverage.py, tox, poetry, npm-audit, pnpm, golangci-lint, cargo-audit, maven, rubocop, and phpstan.
 - Added `/stats/sla-compliance` and `/stats/images` endpoints and CLI subcommands.
+
+## [1.6.0] - 2026-12-05
+### Added
+- Added 25 container security validators (cpuset, blkio, capabilities, image digest pinning, secret masking).
+- Added 25 runtime/infra failure classifiers (Python OS/IO/Unicode, Java, Go, Node, Rust, C++, SQL, DNS, ENOSPC).
+- Added 27 benchmark, SAST, and linter templates (Semgrep, Trivy, Gitleaks, Miri, Clang-Tidy, CMake).
+- Added Mattermost, MS Teams, Opsgenie, GitLab/Azure CI exporters, Apdex/histogram telemetry, and 5 new API/CLI endpoints.
