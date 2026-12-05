@@ -1135,3 +1135,10 @@ async def query_runs_with_nonzero_duration(storage, limit: int = 50) -> list[str
     async with conn.execute("SELECT run_id FROM runs WHERE duration_ms > 0 ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def get_oldest_run_timestamp(storage) -> str | None:
+    """Return ISO timestamp of the oldest stored run."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT MIN(created_at) FROM runs") as cur:
+        row = await cur.fetchone()
+        return row[0] if row else None
