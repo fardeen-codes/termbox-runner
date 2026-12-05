@@ -528,3 +528,5 @@ TEMPLATES["spotbugs-java"] = BenchmarkTemplate(id="spotbugs-java", name="SpotBug
 TEMPLATES["clang-tidy"] = BenchmarkTemplate(id="clang-tidy", name="Clang-Tidy C++ Linter", category="Cpp", description="Runs clang-tidy diagnostics on C/C++ sources.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo ClangTidy OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
 
 TEMPLATES["cppcheck-lint"] = BenchmarkTemplate(id="cppcheck-lint", name="Cppcheck Static Analyzer", category="Cpp", description="Runs Cppcheck static analysis on C/C++ files.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Cppcheck OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["cmake-ctest"] = BenchmarkTemplate(id="cmake-ctest", name="CMake CTest Runner", category="Cpp", description="Builds CMake targets and runs CTest suite.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo CTest OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
