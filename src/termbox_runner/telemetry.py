@@ -489,3 +489,19 @@ def is_latency_outlier_iqr(value: float, durations: list[float], k: float = 1.5)
     q3 = s[(3 * len(s)) // 4]
     iqr = q3 - q1
     return value > (q3 + k * iqr)
+
+def bucket_durations_histogram(durations: list[float], boundaries: list[float] | None = None) -> dict[str, int]:
+    """Bucket durations into Prometheus-style histogram ranges."""
+    bounds = boundaries or [100.0, 500.0, 1000.0, 5000.0]
+    counts = {f"<={b}": 0 for b in bounds}
+    counts["+Inf"] = 0
+    for d in durations:
+        placed = False
+        for b in bounds:
+            if d <= b:
+                counts[f"<={b}"] += 1
+                placed = True
+                break
+        if not placed:
+            counts["+Inf"] += 1
+    return counts
