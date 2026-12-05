@@ -423,3 +423,7 @@ def is_valid_label_value(val: str) -> bool:
 def is_valid_cgroup_version(version: str) -> bool:
     """Validate cgroup version identifier ('v1' or 'v2')."""
     return version.lower() in ("v1", "v2")
+
+def format_blkio_read_bps(device: str, bps: int) -> str:
+    """Format Docker --device-read-bps flag."""
+    return f"{device}:{bps}"
