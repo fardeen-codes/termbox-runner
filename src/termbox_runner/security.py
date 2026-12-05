@@ -445,3 +445,7 @@ def is_valid_cpuset_mems(mems: str) -> bool:
 def is_valid_ulimit_core(core_bytes: int) -> bool:
     """Ensure core dump ulimit is 0 (disabled) or positive."""
     return core_bytes >= 0
+
+def get_disable_core_dump_flag() -> list[str]:
+    """Return Docker ulimit flag disabling core dumps."""
+    return ["--ulimit", "core=0:0"]
