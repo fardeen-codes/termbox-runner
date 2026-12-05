@@ -479,3 +479,30 @@ def test_batch_54_error_detectors():
     assert is_go_deadlock_fatal_error("fatal error: all goroutines are asleep - deadlock!") is True
     assert detect_node_syntax_error("SyntaxError: Unexpected token '}'") is True
     assert detect_docker_pull_denied("Error response from daemon: pull access denied for secret/img") is True
+
+
+def test_batch_154_python_and_java_detectors():
+    from termbox_runner.classifier import (
+        detect_python_os_error,
+        detect_python_io_error,
+        detect_python_eof_error,
+        detect_python_overflow_error,
+        detect_python_unicode_decode_error,
+        detect_python_unicode_encode_error,
+        detect_python_not_implemented_error,
+        detect_python_assertion_error_text,
+        detect_java_stack_overflow,
+        detect_java_index_out_of_bounds,
+        detect_java_concurrent_modification,
+    )
+    assert detect_python_os_error("OSError: [Errno 22] Invalid argument") is True
+    assert detect_python_io_error("IOError: stream closed") is True
+    assert detect_python_eof_error("EOFError: EOF when reading a line") is True
+    assert detect_python_overflow_error("OverflowError: math range error") is True
+    assert detect_python_unicode_decode_error("UnicodeDecodeError: 'utf-8' codec") is True
+    assert detect_python_unicode_encode_error("UnicodeEncodeError: 'ascii' codec") is True
+    assert detect_python_not_implemented_error("NotImplementedError") is True
+    assert detect_python_assertion_error_text("AssertionError: mismatch") is True
+    assert detect_java_stack_overflow("java.lang.StackOverflowError") is True
+    assert detect_java_index_out_of_bounds("java.lang.ArrayIndexOutOfBoundsException: 5") is True
+    assert detect_java_concurrent_modification("java.util.ConcurrentModificationException") is True
