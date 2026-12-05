@@ -317,3 +317,43 @@ def test_batch_154_security_cgroup_and_capabilities():
     assert is_dangerous_capability("CAP_SYS_ADMIN") is True
     assert is_dangerous_capability("NET_BIND_SERVICE") is False
     assert get_no_new_privileges_opt() == ["--security-opt", "no-new-privileges:true"]
+
+
+def test_batch_154_security_images_and_mounts():
+    from termbox_runner.security import (
+        is_valid_image_digest,
+        is_pinned_image_reference,
+        is_latest_image_tag,
+        is_valid_userns_mode,
+        is_valid_pid_mode,
+        is_valid_uts_mode,
+        sanitize_container_name,
+        is_valid_stop_timeout_sec,
+        is_valid_log_max_size,
+        is_valid_log_max_file,
+        is_safe_bind_source,
+        format_bind_mount_spec,
+        is_valid_oom_kill_disable,
+        is_valid_network_alias,
+        mask_secret_env_values,
+    )
+    assert is_valid_image_digest("sha256:" + "a" * 64) is True
+    assert is_pinned_image_reference("python:3.12-slim") is True
+    assert is_latest_image_tag("alpine:latest") is True
+    assert is_latest_image_tag("alpine:3.19") is False
+    assert is_valid_userns_mode("") is True
+    assert is_valid_pid_mode("host") is False
+    assert is_valid_uts_mode("host") is False
+    assert sanitize_container_name("___bad name!") == "bad-name-"
+    assert is_valid_stop_timeout_sec(10) is True
+    assert is_valid_log_max_size("10m") is True
+    assert is_valid_log_max_file(5) is True
+    assert is_safe_bind_source("/var/run") is False
+    assert is_safe_bind_source("/home/user/work") is True
+    assert format_bind_mount_spec("/src", "/dst", True) == "/src:/dst:ro"
+    assert is_valid_oom_kill_disable(True, 1024) is True
+    assert is_valid_oom_kill_disable(True, 0) is False
+    assert is_valid_network_alias("worker-1") is True
+    masked = mask_secret_env_values({"API_TOKEN": "secret123", "ENV": "prod"})
+    assert masked["API_TOKEN"] == "***REDACTED***"
+    assert masked["ENV"] == "prod"
