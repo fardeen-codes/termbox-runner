@@ -516,3 +516,5 @@ TEMPLATES["esbuild-bundle"] = BenchmarkTemplate(id="esbuild-bundle", name="esbui
 TEMPLATES["go-race"] = BenchmarkTemplate(id="go-race", name="Go Race Detector", category="Go", description="Runs go test -race to detect data races.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
 
 TEMPLATES["go-fuzz"] = BenchmarkTemplate(id="go-fuzz", name="Go Native Fuzzing", category="Go", description="Executes Go 1.18+ native fuzz tests.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["rust-miri"] = BenchmarkTemplate(id="rust-miri", name="Rust Miri UB Checker", category="Rust", description="Detects undefined behavior in unsafe Rust code.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
