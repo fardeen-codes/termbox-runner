@@ -473,3 +473,11 @@ def is_valid_image_digest(digest: str) -> bool:
 def is_pinned_image_reference(image_ref: str) -> bool:
     """Check whether image reference includes a tag or sha256 digest."""
     return ":" in image_ref or "@sha256:" in image_ref
+
+def is_latest_image_tag(image_ref: str) -> bool:
+    """Detect implicit or explicit :latest image tag usage."""
+    if "@sha256:" in image_ref:
+        return False
+    if ":" not in image_ref:
+        return True
+    return image_ref.rsplit(":", 1)[1].lower() == "latest"
