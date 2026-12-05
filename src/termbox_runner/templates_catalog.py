@@ -506,3 +506,5 @@ TEMPLATES["trivy-fs"] = BenchmarkTemplate(id="trivy-fs", name="Trivy Filesystem 
 TEMPLATES["gitleaks-scan"] = BenchmarkTemplate(id="gitleaks-scan", name="Gitleaks Secret Scanner", category="Security", description="Detects hardcoded secrets and API keys in repos.", task=TaskSubmission(image="zricethezav/gitleaks:latest", main_cmd="gitleaks version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["yarn-test"] = BenchmarkTemplate(id="yarn-test", name="Yarn Test Suite", category="JavaScript", description="Runs JavaScript tests via Yarn.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["webpack-build"] = BenchmarkTemplate(id="webpack-build", name="Webpack Bundle Build", category="JavaScript", description="Builds production JS bundle with Webpack.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
