@@ -287,3 +287,46 @@ def test_badges_yaml_html_jsonl_and_iso():
     assert wrap_html_pre_block("<ok>") == "<pre>&lt;ok&gt;</pre>"
     assert '"run-54-exp"' in serialize_single_jsonl(m)
     assert format_iso_duration(1250.0) == "PT1.250S"
+
+
+def test_batch_154_badges_chatops_and_ci_formatters():
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.export import (
+        format_gitlab_badge_url,
+        format_bitbucket_badge_url,
+        format_shields_io_badge,
+        format_markdown_link,
+        format_markdown_callout,
+        format_tsv_run_row,
+        format_logfmt_line,
+        generate_mattermost_attachment,
+        generate_msteams_card_payload,
+        generate_opsgenie_alert,
+        format_github_notice_command,
+        format_github_group_block,
+        format_azure_logging_issue,
+        format_gitlab_section_block,
+        sanitize_csv_cell,
+    )
+    m = RunManifest(
+        run_id="run-154-exp",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=0,
+        duration_ms=88.5,
+    )
+    assert "gitlab.com/ns/proj/badges/main/pipeline.svg" in format_gitlab_badge_url("ns", "proj")
+    assert "bitbucket/pipelines/ws/repo/main" in format_bitbucket_badge_url("ws", "repo")
+    assert "img.shields.io/badge/build-passing-brightgreen" in format_shields_io_badge("build", "passing")
+    assert format_markdown_link("Docs", "https://example.com") == "[Docs](https://example.com)"
+    assert "[!NOTE]" in format_markdown_callout("note", "Details")
+    assert format_tsv_run_row(m) == "run-154-exp\t0\t88.50"
+    assert "run_id=run-154-exp" in format_logfmt_line(m)
+    assert generate_mattermost_attachment(m)["attachments"][0]["color"] == "#2eb886"
+    assert generate_msteams_card_payload(m)["@type"] == "MessageCard"
+    assert generate_opsgenie_alert(m)["priority"] == "P5"
+    assert "::notice file=main.py,line=1::Done" == format_github_notice_command("Done")
+    assert "::group::Logs" in format_github_group_block("Logs", "ok")
+    assert "##vso[task.logissue type=error]boom" == format_azure_logging_issue("boom")
+    assert "section_start:0:sec1" in format_gitlab_section_block("sec1", "Title", "Body")
+    assert sanitize_csv_cell("=CMD()") == "'=CMD()"
+    assert sanitize_csv_cell("safe") == "safe"
