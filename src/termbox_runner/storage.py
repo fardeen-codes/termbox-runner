@@ -1123,3 +1123,8 @@ async def get_run_stdout_length(storage, run_id: str) -> int:
     """Return character length of combined stdout for a run."""
     manifest = await storage.get_run(run_id)
     return len(manifest.combined_stdout) if manifest else 0
+
+async def get_run_stderr_length(storage, run_id: str) -> int:
+    """Return character length of combined stderr for a run."""
+    manifest = await storage.get_run(run_id)
+    return len(manifest.combined_stderr) if manifest else 0
