@@ -80,3 +80,9 @@ def test_cli_bright_colors():
     assert "\033[91m" in terminal_bright_red("ERR")
     assert "\033[92m" in terminal_bright_green("OK")
     assert "\033[94m" in terminal_bright_blue("INFO")
+
+
+def test_cli_stats_helpers_exist():
+    from termbox_runner import cli
+    for fn in ("cmd_percentiles", "cmd_sla_compliance", "cmd_image_stats", "cmd_latency_jitter", "cmd_tps", "cmd_error_rate"):
+        assert callable(getattr(cli, fn))
