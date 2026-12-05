@@ -449,3 +449,7 @@ def calculate_max_latency(durations: list[float]) -> float:
 def calculate_mean_latency(durations: list[float]) -> float:
     """Return arithmetic mean latency in milliseconds."""
     return sum(durations) / len(durations) if durations else 0.0
+
+def count_sla_breaches(durations: list[float], sla_ms: float = 1000.0) -> int:
+    """Count number of executions exceeding sla_ms."""
+    return sum(1 for d in durations if d > sla_ms)
