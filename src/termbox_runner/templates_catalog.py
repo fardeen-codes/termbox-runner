@@ -532,3 +532,5 @@ TEMPLATES["cppcheck-lint"] = BenchmarkTemplate(id="cppcheck-lint", name="Cppchec
 TEMPLATES["cmake-ctest"] = BenchmarkTemplate(id="cmake-ctest", name="CMake CTest Runner", category="Cpp", description="Builds CMake targets and runs CTest suite.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo CTest OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["meson-test"] = BenchmarkTemplate(id="meson-test", name="Meson Build & Test", category="Cpp", description="Runs Meson build system and test suite.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Meson OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["yamllint-check"] = BenchmarkTemplate(id="yamllint-check", name="YAML Linter", category="Linting", description="Validates YAML syntax and formatting with yamllint.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Yamllint OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
