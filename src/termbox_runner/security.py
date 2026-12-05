@@ -454,3 +454,9 @@ def is_valid_cap_name(cap: str) -> bool:
     """Validate Linux POSIX capability name format."""
     import re
     return bool(re.match(r"^(CAP_)?[A-Z0-9_]+$", cap.upper()))
+
+def is_dangerous_capability(cap: str) -> bool:
+    """Check if capability is high-risk (e.g. SYS_ADMIN, SYS_PTRACE, NET_ADMIN)."""
+    dangerous = {"SYS_ADMIN", "SYS_PTRACE", "SYS_MODULE", "NET_ADMIN", "DAC_OVERRIDE"}
+    norm = cap.upper().removeprefix("CAP_")
+    return norm in dangerous
