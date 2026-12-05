@@ -441,3 +441,7 @@ def is_valid_cpuset_mems(mems: str) -> bool:
     """Validate cpuset-mems NUMA node format."""
     import re
     return bool(re.match(r"^\d+(-\d+)?(,\d+(-\d+)?)*$", mems.strip()))
+
+def is_valid_ulimit_core(core_bytes: int) -> bool:
+    """Ensure core dump ulimit is 0 (disabled) or positive."""
+    return core_bytes >= 0
