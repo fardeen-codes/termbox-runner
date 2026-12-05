@@ -492,3 +492,7 @@ def cmd_image_stats(server_url: str):
 def cmd_apdex(server_url: str, target_ms: float = 500.0):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get(f"/stats/apdex?target_ms={target_ms}").json())
+
+def cmd_histogram(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/histogram").json())
