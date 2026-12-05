@@ -490,3 +490,5 @@ TEMPLATES["pytest-xdist"] = BenchmarkTemplate(id="pytest-xdist", name="Pytest Pa
 TEMPLATES["pytest-asyncio"] = BenchmarkTemplate(id="pytest-asyncio", name="Pytest Asyncio Suite", category="Testing", description="Runs async coroutines test suite with pytest-asyncio.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Asyncio OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["pyright-check"] = BenchmarkTemplate(id="pyright-check", name="Pyright Static Typecheck", category="Linting", description="Runs Pyright fast Python type checker.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Pyright OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=20.0)))
+
+TEMPLATES["vulture-deadcode"] = BenchmarkTemplate(id="vulture-deadcode", name="Vulture Dead Code Finder", category="Linting", description="Scans Python codebase for unused code.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Vulture OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
