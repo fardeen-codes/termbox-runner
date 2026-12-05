@@ -883,3 +883,7 @@ def detect_docker_pull_denied(output: str) -> bool:
 def detect_python_os_error(output: str) -> bool:
     """Detect Python OSError exception."""
     return "oserror:" in output.lower()
+
+def detect_python_io_error(output: str) -> bool:
+    """Detect Python IOError exception."""
+    return "ioerror:" in output.lower()
