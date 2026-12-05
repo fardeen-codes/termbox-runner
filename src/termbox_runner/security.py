@@ -518,3 +518,8 @@ def is_safe_bind_source(host_path: str) -> bool:
     forbidden = ("/", "/etc", "/proc", "/sys", "/dev", "/boot", "/root", "/var/run")
     norm = host_path.rstrip("/") or "/"
     return norm not in forbidden and not norm.startswith("/proc/") and not norm.startswith("/sys/")
+
+def format_bind_mount_spec(src: str, dst: str, readonly: bool = True) -> str:
+    """Format Docker bind mount spec string."""
+    mode = "ro" if readonly else "rw"
+    return f"{src}:{dst}:{mode}"
