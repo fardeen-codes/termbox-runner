@@ -523,3 +523,9 @@ def format_bind_mount_spec(src: str, dst: str, readonly: bool = True) -> str:
     """Format Docker bind mount spec string."""
     mode = "ro" if readonly else "rw"
     return f"{src}:{dst}:{mode}"
+
+def is_valid_oom_kill_disable(oom_disable: bool, mem_limit_bytes: int) -> bool:
+    """Only allow oom-kill-disable if a hard memory limit is set."""
+    if not oom_disable:
+        return True
+    return mem_limit_bytes > 0
