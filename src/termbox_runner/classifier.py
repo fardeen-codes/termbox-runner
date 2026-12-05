@@ -887,3 +887,7 @@ def detect_python_os_error(output: str) -> bool:
 def detect_python_io_error(output: str) -> bool:
     """Detect Python IOError exception."""
     return "ioerror:" in output.lower()
+
+def detect_python_eof_error(output: str) -> bool:
+    """Detect Python EOFError exception."""
+    return "eoferror:" in output.lower()
