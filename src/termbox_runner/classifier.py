@@ -949,3 +949,8 @@ def detect_rust_unwrap_panic(output: str) -> bool:
     """Detect Rust unwrap() on None or Err panic."""
     low = output.lower()
     return "called `option::unwrap()` on a `none` value" in low or "called `result::unwrap()` on an `err` value" in low
+
+def detect_rust_lifetime_error(output: str) -> bool:
+    """Detect Rust lifetime mismatch or borrowed value does not live long enough."""
+    low = output.lower()
+    return "does not live long enough" in low or "lifetime may not live long enough" in low
