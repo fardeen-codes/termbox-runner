@@ -616,3 +616,7 @@ def format_bitbucket_badge_url(workspace: str, repo: str, branch: str = "main") 
 def format_shields_io_badge(label: str, message: str, color: str = "brightgreen") -> str:
     """Construct shields.io static badge URL."""
     return f"https://img.shields.io/badge/{label}-{message}-{color}"
+
+def format_markdown_link(label: str, url: str) -> str:
+    """Format standard Markdown hyperlink."""
+    return f"[{label}]({url})"
