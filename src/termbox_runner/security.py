@@ -460,3 +460,7 @@ def is_dangerous_capability(cap: str) -> bool:
     dangerous = {"SYS_ADMIN", "SYS_PTRACE", "SYS_MODULE", "NET_ADMIN", "DAC_OVERRIDE"}
     norm = cap.upper().removeprefix("CAP_")
     return norm in dangerous
+
+def get_no_new_privileges_opt() -> list[str]:
+    """Return --security-opt no-new-privileges:true flag."""
+    return ["--security-opt", "no-new-privileges:true"]
