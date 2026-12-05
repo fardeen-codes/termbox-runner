@@ -473,3 +473,9 @@ def format_duration_human(duration_ms: float) -> str:
     if duration_ms < 1000.0:
         return f"{duration_ms:.1f}ms"
     return f"{duration_ms / 1000.0:.2f}s"
+
+def calculate_cpu_utilization_pct(cpu_time_ms: float, wall_time_ms: float, num_cpus: float = 1.0) -> float:
+    """Calculate CPU utilization percentage relative to allocated cores."""
+    if wall_time_ms <= 0 or num_cpus <= 0:
+        return 0.0
+    return min(100.0, (cpu_time_ms / (wall_time_ms * num_cpus)) * 100.0)
