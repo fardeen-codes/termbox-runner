@@ -1128,3 +1128,10 @@ async def get_run_stderr_length(storage, run_id: str) -> int:
     """Return character length of combined stderr for a run."""
     manifest = await storage.get_run(run_id)
     return len(manifest.combined_stderr) if manifest else 0
+
+async def query_runs_with_nonzero_duration(storage, limit: int = 50) -> list[str]:
+    """Fetch run IDs with positive recorded execution duration."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE duration_ms > 0 ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
