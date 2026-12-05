@@ -530,3 +530,5 @@ TEMPLATES["clang-tidy"] = BenchmarkTemplate(id="clang-tidy", name="Clang-Tidy C+
 TEMPLATES["cppcheck-lint"] = BenchmarkTemplate(id="cppcheck-lint", name="Cppcheck Static Analyzer", category="Cpp", description="Runs Cppcheck static analysis on C/C++ files.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Cppcheck OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["cmake-ctest"] = BenchmarkTemplate(id="cmake-ctest", name="CMake CTest Runner", category="Cpp", description="Builds CMake targets and runs CTest suite.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo CTest OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["meson-test"] = BenchmarkTemplate(id="meson-test", name="Meson Build & Test", category="Cpp", description="Runs Meson build system and test suite.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Meson OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
