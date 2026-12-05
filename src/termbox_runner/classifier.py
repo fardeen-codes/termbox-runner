@@ -962,3 +962,8 @@ def detect_cpp_std_bad_alloc(output: str) -> bool:
 def detect_cpp_pure_virtual_call(output: str) -> bool:
     """Detect C++ pure virtual method called abort."""
     return "pure virtual method called" in output.lower()
+
+def detect_sql_syntax_error(output: str) -> bool:
+    """Detect SQL syntax error in database logs."""
+    low = output.lower()
+    return "syntax error at or near" in low or "you have an error in your sql syntax" in low
