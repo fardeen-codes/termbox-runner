@@ -493,3 +493,9 @@ def is_valid_pid_mode(mode: str) -> bool:
 def is_valid_uts_mode(mode: str) -> bool:
     """Ensure container UTS namespace is isolated (not 'host')."""
     return mode.lower() != "host"
+
+def sanitize_container_name(name: str) -> str:
+    """Sanitize container name to match Docker [a-zA-Z0-9][a-zA-Z0-9_.-] rules."""
+    import re
+    clean = re.sub(r"[^a-zA-Z0-9_.-]", "-", name)
+    return clean.lstrip("_.-") or "termbox-sandbox"
