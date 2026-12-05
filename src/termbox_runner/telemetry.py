@@ -445,3 +445,7 @@ def calculate_min_latency(durations: list[float]) -> float:
 def calculate_max_latency(durations: list[float]) -> float:
     """Return maximum latency in milliseconds."""
     return max(durations) if durations else 0.0
+
+def calculate_mean_latency(durations: list[float]) -> float:
+    """Return arithmetic mean latency in milliseconds."""
+    return sum(durations) / len(durations) if durations else 0.0
