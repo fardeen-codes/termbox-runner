@@ -612,3 +612,7 @@ def format_gitlab_badge_url(namespace: str, project: str, branch: str = "main") 
 def format_bitbucket_badge_url(workspace: str, repo: str, branch: str = "main") -> str:
     """Construct Bitbucket Pipelines status badge URL."""
     return f"https://img.shields.io/bitbucket/pipelines/{workspace}/{repo}/{branch}"
+
+def format_shields_io_badge(label: str, message: str, color: str = "brightgreen") -> str:
+    """Construct shields.io static badge URL."""
+    return f"https://img.shields.io/badge/{label}-{message}-{color}"
