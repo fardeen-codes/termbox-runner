@@ -879,3 +879,7 @@ def detect_docker_pull_denied(output: str) -> bool:
     """Detect Docker image pull access denied error."""
     low = output.lower()
     return "pull access denied" in low or "requested access to the resource is denied" in low
+
+def detect_python_os_error(output: str) -> bool:
+    """Detect Python OSError exception."""
+    return "oserror:" in output.lower()
