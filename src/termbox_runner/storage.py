@@ -1149,3 +1149,10 @@ async def get_newest_run_timestamp(storage) -> str | None:
     async with conn.execute("SELECT MAX(created_at) FROM runs") as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def count_runs_since(storage, iso_timestamp: str) -> int:
+    """Count runs created on or after iso_timestamp."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE created_at >= ?", (iso_timestamp,)) as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
