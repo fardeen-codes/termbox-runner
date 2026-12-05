@@ -469,3 +469,7 @@ def is_valid_image_digest(digest: str) -> bool:
     """Validate SHA256 container image digest format."""
     import re
     return bool(re.match(r"^sha256:[a-f0-9]{64}$", digest.strip().lower()))
+
+def is_pinned_image_reference(image_ref: str) -> bool:
+    """Check whether image reference includes a tag or sha256 digest."""
+    return ":" in image_ref or "@sha256:" in image_ref
