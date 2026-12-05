@@ -1174,3 +1174,10 @@ async def get_apdex_endpoint(target_ms: float = 500.0, storage: RunStorage = Dep
     durs = [r.duration_ms for r in runs if r.duration_ms is not None]
     from termbox_runner.telemetry import calculate_apdex_score
     return {"target_ms": target_ms, "apdex": calculate_apdex_score(durs, target_ms), "samples": len(durs)}
+
+@app.get("/stats/histogram")
+async def get_histogram_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import bucket_durations_histogram
+    return {"buckets": bucket_durations_histogram(durs), "samples": len(durs)}
