@@ -1111,3 +1111,10 @@ async def list_distinct_failure_modes(storage) -> list[str]:
     async with conn.execute("SELECT DISTINCT failure_mode FROM runs WHERE failure_mode IS NOT NULL ORDER BY failure_mode ASC") as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def count_runs_by_status_map(storage) -> dict[str, int]:
+    """Count runs grouped by RunStatus string."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT status, COUNT(*) FROM runs GROUP BY status") as cur:
+        rows = await cur.fetchall()
+        return {r[0]: r[1] for r in rows if r[0]}
