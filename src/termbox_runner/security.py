@@ -534,3 +534,14 @@ def is_valid_network_alias(alias: str) -> bool:
     """Validate Docker network alias string."""
     import re
     return bool(re.match(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$", alias))
+
+def mask_secret_env_values(env: dict[str, str]) -> dict[str, str]:
+    """Mask values for sensitive environment keys in logs."""
+    secret_tokens = ("KEY", "SECRET", "TOKEN", "PASSWORD", "PASS", "AUTH")
+    masked = {}
+    for k, v in env.items():
+        if any(tok in k.upper() for tok in secret_tokens):
+            masked[k] = "***REDACTED***"
+        else:
+            masked[k] = v
+    return masked
