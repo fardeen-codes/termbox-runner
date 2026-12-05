@@ -502,3 +502,5 @@ TEMPLATES["safety-check"] = BenchmarkTemplate(id="safety-check", name="Safety De
 TEMPLATES["semgrep-scan"] = BenchmarkTemplate(id="semgrep-scan", name="Semgrep SAST Scanner", category="Security", description="Runs Semgrep static application security testing rules.", task=TaskSubmission(image="returntocorp/semgrep:latest", main_cmd="semgrep --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["trivy-fs"] = BenchmarkTemplate(id="trivy-fs", name="Trivy Filesystem Scan", category="Security", description="Scans project files for CVEs and misconfigurations.", task=TaskSubmission(image="aquasec/trivy:latest", main_cmd="trivy --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["gitleaks-scan"] = BenchmarkTemplate(id="gitleaks-scan", name="Gitleaks Secret Scanner", category="Security", description="Detects hardcoded secrets and API keys in repos.", task=TaskSubmission(image="zricethezav/gitleaks:latest", main_cmd="gitleaks version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
