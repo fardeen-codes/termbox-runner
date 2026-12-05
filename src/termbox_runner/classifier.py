@@ -923,3 +923,7 @@ def detect_java_index_out_of_bounds(output: str) -> bool:
 def detect_java_concurrent_modification(output: str) -> bool:
     """Detect Java ConcurrentModificationException."""
     return "concurrentmodificationexception" in output.lower()
+
+def detect_go_index_out_of_range(output: str) -> bool:
+    """Detect Go runtime index out of range panic."""
+    return "runtime error: index out of range" in output.lower()
