@@ -449,3 +449,8 @@ def is_valid_ulimit_core(core_bytes: int) -> bool:
 def get_disable_core_dump_flag() -> list[str]:
     """Return Docker ulimit flag disabling core dumps."""
     return ["--ulimit", "core=0:0"]
+
+def is_valid_cap_name(cap: str) -> bool:
+    """Validate Linux POSIX capability name format."""
+    import re
+    return bool(re.match(r"^(CAP_)?[A-Z0-9_]+$", cap.upper()))
