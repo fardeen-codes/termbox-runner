@@ -632,3 +632,15 @@ def format_tsv_run_row(manifest: RunManifest) -> str:
 def format_logfmt_line(manifest: RunManifest) -> str:
     """Format structured logfmt line for log aggregators."""
     return f"run_id={manifest.run_id} exit_code={manifest.exit_code} duration_ms={manifest.duration_ms:.2f}"
+
+def generate_mattermost_attachment(manifest: RunManifest) -> dict:
+    """Construct Mattermost webhook attachment payload."""
+    color = "#2eb886" if manifest.exit_code == 0 else "#a30200"
+    return {
+        "attachments": [{
+            "fallback": f"Termbox Run {manifest.run_id}",
+            "color": color,
+            "title": f"Run {manifest.run_id}",
+            "text": f"Exit Code: {manifest.exit_code} | Duration: {manifest.duration_ms:.1f}ms",
+        }]
+    }
