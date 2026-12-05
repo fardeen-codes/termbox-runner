@@ -522,3 +522,5 @@ TEMPLATES["rust-miri"] = BenchmarkTemplate(id="rust-miri", name="Rust Miri UB Ch
 TEMPLATES["rust-tarpaulin"] = BenchmarkTemplate(id="rust-tarpaulin", name="Rust Tarpaulin Coverage", category="Rust", description="Generates code coverage reports for Rust crates.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["gradle-check"] = BenchmarkTemplate(id="gradle-check", name="Gradle Verification Suite", category="JVM", description="Runs gradle check verification tasks.", task=TaskSubmission(image="gradle:jdk17", main_cmd="gradle --version", limits=ResourceLimits(mem_limit="1g", timeout_seconds=45.0)))
+
+TEMPLATES["spotbugs-java"] = BenchmarkTemplate(id="spotbugs-java", name="SpotBugs Java Analyzer", category="JVM", description="Runs SpotBugs static analysis on Java bytecode.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
