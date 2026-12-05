@@ -512,3 +512,9 @@ def is_valid_log_max_size(size_str: str) -> bool:
 def is_valid_log_max_file(max_file: int) -> bool:
     """Validate Docker log rotation max-file count [1, 20]."""
     return 1 <= max_file <= 20
+
+def is_safe_bind_source(host_path: str) -> bool:
+    """Reject dangerous host paths like /, /etc, /proc, /sys, /dev, /var/run."""
+    forbidden = ("/", "/etc", "/proc", "/sys", "/dev", "/boot", "/root", "/var/run")
+    norm = host_path.rstrip("/") or "/"
+    return norm not in forbidden and not norm.startswith("/proc/") and not norm.startswith("/sys/")
