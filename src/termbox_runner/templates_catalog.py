@@ -500,3 +500,5 @@ TEMPLATES["pip-audit"] = BenchmarkTemplate(id="pip-audit", name="Pip Security Au
 TEMPLATES["safety-check"] = BenchmarkTemplate(id="safety-check", name="Safety Dependency Check", category="Security", description="Checks installed Python packages for known vulnerabilities.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Safety OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["semgrep-scan"] = BenchmarkTemplate(id="semgrep-scan", name="Semgrep SAST Scanner", category="Security", description="Runs Semgrep static application security testing rules.", task=TaskSubmission(image="returntocorp/semgrep:latest", main_cmd="semgrep --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["trivy-fs"] = BenchmarkTemplate(id="trivy-fs", name="Trivy Filesystem Scan", category="Security", description="Scans project files for CVEs and misconfigurations.", task=TaskSubmission(image="aquasec/trivy:latest", main_cmd="trivy --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
