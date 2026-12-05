@@ -467,3 +467,9 @@ def calculate_success_rate_percentage(successes: int, total: int) -> float:
     if total <= 0:
         return 100.0
     return (successes / total) * 100.0
+
+def format_duration_human(duration_ms: float) -> str:
+    """Format millisecond duration into readable string (ms or s)."""
+    if duration_ms < 1000.0:
+        return f"{duration_ms:.1f}ms"
+    return f"{duration_ms / 1000.0:.2f}s"
