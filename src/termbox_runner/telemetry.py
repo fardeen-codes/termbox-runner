@@ -441,3 +441,7 @@ def calculate_p75(durations: list[float]) -> float:
 def calculate_min_latency(durations: list[float]) -> float:
     """Return minimum latency in milliseconds."""
     return min(durations) if durations else 0.0
+
+def calculate_max_latency(durations: list[float]) -> float:
+    """Return maximum latency in milliseconds."""
+    return max(durations) if durations else 0.0
