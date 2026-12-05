@@ -931,3 +931,7 @@ def detect_go_index_out_of_range(output: str) -> bool:
 def detect_go_concurrent_map_write(output: str) -> bool:
     """Detect Go fatal concurrent map writes error."""
     return "fatal error: concurrent map writes" in output.lower()
+
+def detect_go_stack_overflow(output: str) -> bool:
+    """Detect Go runtime stack overflow."""
+    return "runtime: goroutine stack exceeds" in output.lower() or "fatal error: stack overflow" in output.lower()
