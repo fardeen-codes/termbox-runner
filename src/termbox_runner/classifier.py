@@ -935,3 +935,7 @@ def detect_go_concurrent_map_write(output: str) -> bool:
 def detect_go_stack_overflow(output: str) -> bool:
     """Detect Go runtime stack overflow."""
     return "runtime: goroutine stack exceeds" in output.lower() or "fatal error: stack overflow" in output.lower()
+
+def detect_node_range_error(output: str) -> bool:
+    """Detect Node.js RangeError (e.g. Maximum call stack size exceeded)."""
+    return "rangeerror:" in output.lower()
