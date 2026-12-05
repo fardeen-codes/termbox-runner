@@ -500,3 +500,7 @@ def cmd_histogram(server_url: str):
 def cmd_stats_summary(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/summary").json())
+
+def cmd_status_counts(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/statuses").json())
