@@ -510,3 +510,8 @@ def is_valid_w3c_trace_id(trace_id: str) -> bool:
     """Validate 32-char lowercase hex W3C TraceContext trace-id."""
     import re
     return bool(re.match(r"^[0-9a-f]{32}$", trace_id)) and trace_id != "0" * 32
+
+def is_valid_w3c_span_id(span_id: str) -> bool:
+    """Validate 16-char lowercase hex W3C TraceContext span-id."""
+    import re
+    return bool(re.match(r"^[0-9a-f]{16}$", span_id)) and span_id != "0" * 16
