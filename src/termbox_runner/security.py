@@ -489,3 +489,7 @@ def is_valid_userns_mode(mode: str) -> bool:
 def is_valid_pid_mode(mode: str) -> bool:
     """Ensure container PID namespace is isolated (not 'host')."""
     return mode.lower() != "host"
+
+def is_valid_uts_mode(mode: str) -> bool:
+    """Ensure container UTS namespace is isolated (not 'host')."""
+    return mode.lower() != "host"
