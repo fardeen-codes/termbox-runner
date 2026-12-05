@@ -1069,3 +1069,10 @@ async def get_avg_duration_ms(storage) -> float:
     async with conn.execute("SELECT AVG(duration_ms) FROM runs WHERE duration_ms IS NOT NULL") as cur:
         row = await cur.fetchone()
         return float(row[0]) if row and row[0] is not None else 0.0
+
+async def count_successful_runs(storage) -> int:
+    """Count total runs that exited with code 0."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE exit_code = 0") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
