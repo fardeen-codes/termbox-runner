@@ -958,3 +958,7 @@ def detect_rust_lifetime_error(output: str) -> bool:
 def detect_cpp_std_bad_alloc(output: str) -> bool:
     """Detect C++ std::bad_alloc exception."""
     return "std::bad_alloc" in output.lower()
+
+def detect_cpp_pure_virtual_call(output: str) -> bool:
+    """Detect C++ pure virtual method called abort."""
+    return "pure virtual method called" in output.lower()
