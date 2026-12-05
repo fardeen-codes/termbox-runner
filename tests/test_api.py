@@ -255,3 +255,13 @@ async def test_stats_percentiles_and_sla_endpoints(async_client: AsyncClient):
     r2 = await async_client.get("/stats/sla-compliance")
     assert r2.status_code == 200
     assert "compliance_pct" in r2.json()
+
+
+@pytest.mark.asyncio
+async def test_stats_images_and_jitter_endpoints(async_client: AsyncClient):
+    r1 = await async_client.get("/stats/images")
+    assert r1.status_code == 200
+    assert "counts" in r1.json()
+    r2 = await async_client.get("/stats/latency-jitter")
+    assert r2.status_code == 200
+    assert "jitter_ms" in r2.json()
