@@ -485,3 +485,7 @@ def is_latest_image_tag(image_ref: str) -> bool:
 def is_valid_userns_mode(mode: str) -> bool:
     """Validate Docker userns mode ('host' or '')."""
     return mode in ("", "host")
+
+def is_valid_pid_mode(mode: str) -> bool:
+    """Ensure container PID namespace is isolated (not 'host')."""
+    return mode.lower() != "host"
