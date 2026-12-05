@@ -453,3 +453,11 @@ def calculate_mean_latency(durations: list[float]) -> float:
 def count_sla_breaches(durations: list[float], sla_ms: float = 1000.0) -> int:
     """Count number of executions exceeding sla_ms."""
     return sum(1 for d in durations if d > sla_ms)
+
+def calculate_apdex_score(durations: list[float], target_ms: float = 500.0) -> float:
+    """Calculate Apdex score (Satisfied <= T, Tolerating <= 4T)."""
+    if not durations:
+        return 1.0
+    satisfied = sum(1 for d in durations if d <= target_ms)
+    tolerating = sum(1 for d in durations if target_ms < d <= 4.0 * target_ms)
+    return (satisfied + 0.5 * tolerating) / len(durations)
