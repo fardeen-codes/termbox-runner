@@ -1142,3 +1142,10 @@ async def get_oldest_run_timestamp(storage) -> str | None:
     async with conn.execute("SELECT MIN(created_at) FROM runs") as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def get_newest_run_timestamp(storage) -> str | None:
+    """Return ISO timestamp of the newest stored run."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT MAX(created_at) FROM runs") as cur:
+        row = await cur.fetchone()
+        return row[0] if row else None
