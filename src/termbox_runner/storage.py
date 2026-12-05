@@ -1083,3 +1083,10 @@ async def count_failed_runs(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE exit_code != 0 AND exit_code IS NOT NULL") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def count_replayed_runs(storage) -> int:
+    """Count total runs spawned from a parent run."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE parent_run_id IS NOT NULL") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
