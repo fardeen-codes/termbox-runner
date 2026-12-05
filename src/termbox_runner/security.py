@@ -503,3 +503,8 @@ def sanitize_container_name(name: str) -> str:
 def is_valid_stop_timeout_sec(timeout_sec: int) -> bool:
     """Validate container stop grace timeout [1, 300] seconds."""
     return 1 <= timeout_sec <= 300
+
+def is_valid_log_max_size(size_str: str) -> bool:
+    """Validate Docker json-file max-size option (e.g. '10m', '100k')."""
+    import re
+    return bool(re.match(r"^\d+[kmg]$", size_str.strip().lower()))
