@@ -691,3 +691,11 @@ def sanitize_csv_cell(value: str) -> str:
     if value and value[0] in ("=", "+", "-", "@"):
         return "'" + value
     return value
+
+def format_render_deploy_payload(manifest: RunManifest) -> dict:
+    """Format webhook payload for Render deploy notifications."""
+    return {
+        "run_id": manifest.run_id,
+        "status": "succeeded" if manifest.exit_code == 0 else "failed",
+        "duration_ms": manifest.duration_ms,
+    }
