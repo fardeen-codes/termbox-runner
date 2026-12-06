@@ -550,3 +550,7 @@ def is_valid_apparmor_profile(profile: str) -> bool:
     """Validate Docker AppArmor profile name."""
     import re
     return bool(re.match(r"^[a-zA-Z0-9._-]+$", profile.strip()))
+
+def is_valid_selinux_opt(opt: str) -> bool:
+    """Validate Docker SELinux label security option."""
+    return opt.startswith("label=") and ":" in opt
