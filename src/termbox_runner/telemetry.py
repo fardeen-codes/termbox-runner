@@ -520,3 +520,10 @@ def format_w3c_traceparent(trace_id: str, span_id: str, sampled: bool = True) ->
     """Format W3C traceparent header string."""
     flags = "01" if sampled else "00"
     return f"00-{trace_id}-{span_id}-{flags}"
+
+def calculate_p10(durations: list[float]) -> float:
+    """Calculate 10th percentile fast-path latency."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[len(s) // 10]
