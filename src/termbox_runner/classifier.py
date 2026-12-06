@@ -1002,3 +1002,7 @@ def detect_python_blocking_io_error(output: str) -> bool:
 def detect_rust_index_out_of_bounds(output: str) -> bool:
     """Detect Rust slice/Vec index out of bounds panic."""
     return "index out of bounds: the len is" in output.lower()
+
+def detect_go_context_deadline_exceeded(output: str) -> bool:
+    """Detect Go context.DeadlineExceeded error."""
+    return "context deadline exceeded" in output.lower()
