@@ -554,3 +554,7 @@ def is_valid_apparmor_profile(profile: str) -> bool:
 def is_valid_selinux_opt(opt: str) -> bool:
     """Validate Docker SELinux label security option."""
     return opt.startswith("label=") and ":" in opt
+
+def clamp_memory_swappiness(val: int) -> int:
+    """Clamp memory swappiness value to [0, 100]."""
+    return max(0, min(100, val))
