@@ -1163,3 +1163,10 @@ async def query_children_of_run(storage, parent_run_id: str) -> list[str]:
     async with conn.execute("SELECT run_id FROM runs WHERE parent_run_id = ? ORDER BY created_at DESC", (parent_run_id,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def count_distinct_images(storage) -> int:
+    """Count distinct container images stored in the runs table."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(DISTINCT image) FROM runs") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
