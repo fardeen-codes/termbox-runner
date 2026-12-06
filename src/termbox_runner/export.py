@@ -699,3 +699,7 @@ def format_render_deploy_payload(manifest: RunManifest) -> dict:
         "status": "succeeded" if manifest.exit_code == 0 else "failed",
         "duration_ms": manifest.duration_ms,
     }
+
+def format_linear_issue_markdown(manifest: RunManifest) -> str:
+    """Format Linear issue markdown body for a failed run."""
+    return f"## Termbox Failure: `{manifest.run_id}`\n\n- **Exit Code:** `{manifest.exit_code}`\n- **Duration:** `{manifest.duration_ms:.1f}ms`"
