@@ -357,3 +357,21 @@ def test_batch_154_security_images_and_mounts():
     masked = mask_secret_env_values({"API_TOKEN": "secret123", "ENV": "prod"})
     assert masked["API_TOKEN"] == "***REDACTED***"
     assert masked["ENV"] == "prod"
+
+
+def test_batch_33_security_profiles_and_cgroups():
+    from termbox_runner.security import (
+        is_valid_apparmor_profile,
+        is_valid_selinux_opt,
+        clamp_memory_swappiness,
+        is_valid_shm_size_format,
+        is_valid_device_cgroup_rule,
+        truncate_container_hostname,
+    )
+    assert is_valid_apparmor_profile("docker-default") is True
+    assert is_valid_selinux_opt("label=type:container_t") is True
+    assert clamp_memory_swappiness(-5) == 0
+    assert clamp_memory_swappiness(120) == 100
+    assert is_valid_shm_size_format("64m") is True
+    assert is_valid_device_cgroup_rule("c 1:3 rwm") is True
+    assert truncate_container_hostname("a" * 70) == "a" * 63
