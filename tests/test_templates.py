@@ -183,3 +183,9 @@ def test_batch_154_extended_templates():
     )
     for tid in expected:
         assert tid in TEMPLATES
+
+
+def test_batch_33_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    for tid in ("hypothesis-fuzz", "doctest-py", "tsx-runner", "go-bench-allocs", "rust-clippy-pedantic"):
+        assert tid in TEMPLATES
