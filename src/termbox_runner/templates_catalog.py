@@ -536,3 +536,5 @@ TEMPLATES["meson-test"] = BenchmarkTemplate(id="meson-test", name="Meson Build &
 TEMPLATES["yamllint-check"] = BenchmarkTemplate(id="yamllint-check", name="YAML Linter", category="Linting", description="Validates YAML syntax and formatting with yamllint.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Yamllint OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["sqlfluff-lint"] = BenchmarkTemplate(id="sqlfluff-lint", name="SQLFluff SQL Linter", category="Linting", description="Lints and formats SQL queries with SQLFluff.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo SQLFluff OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["hypothesis-fuzz"] = BenchmarkTemplate(id="hypothesis-fuzz", name="Hypothesis Fuzz Suite", category="Testing", description="Runs property-based fuzz tests with Hypothesis.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Hypothesis OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=25.0)))
