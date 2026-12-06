@@ -990,3 +990,7 @@ def detect_disk_space_exhausted(output: str) -> bool:
 def detect_python_broken_pipe_error(output: str) -> bool:
     """Detect Python BrokenPipeError exception."""
     return "brokenpipeerror:" in output.lower()
+
+def detect_python_is_a_directory_error(output: str) -> bool:
+    """Detect Python IsADirectoryError exception."""
+    return "isadirectoryerror:" in output.lower()
