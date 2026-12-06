@@ -558,3 +558,8 @@ def is_valid_selinux_opt(opt: str) -> bool:
 def clamp_memory_swappiness(val: int) -> int:
     """Clamp memory swappiness value to [0, 100]."""
     return max(0, min(100, val))
+
+def is_valid_shm_size_format(shm_str: str) -> bool:
+    """Validate shm-size string (e.g. '64m', '1g')."""
+    import re
+    return bool(re.match(r"^\d+[kmg]?$", shm_str.strip().lower()))
