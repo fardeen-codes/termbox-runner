@@ -545,3 +545,8 @@ def mask_secret_env_values(env: dict[str, str]) -> dict[str, str]:
         else:
             masked[k] = v
     return masked
+
+def is_valid_apparmor_profile(profile: str) -> bool:
+    """Validate Docker AppArmor profile name."""
+    import re
+    return bool(re.match(r"^[a-zA-Z0-9._-]+$", profile.strip()))
