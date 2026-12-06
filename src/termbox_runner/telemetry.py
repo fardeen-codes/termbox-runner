@@ -536,3 +536,9 @@ def calculate_iqm_latency(durations: list[float]) -> float:
     q = len(s) // 4
     middle = s[q:len(s) - q]
     return sum(middle) / len(middle)
+
+def calculate_failure_ratio(failures: int, total: int) -> float:
+    """Return failure ratio in [0.0, 1.0]."""
+    if total <= 0:
+        return 0.0
+    return min(1.0, max(0.0, failures / total))
