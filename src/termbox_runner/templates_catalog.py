@@ -542,3 +542,5 @@ TEMPLATES["hypothesis-fuzz"] = BenchmarkTemplate(id="hypothesis-fuzz", name="Hyp
 TEMPLATES["doctest-py"] = BenchmarkTemplate(id="doctest-py", name="Python Doctest Runner", category="Testing", description="Executes embedded Python docstring tests.", task=TaskSubmission(image="python:3.12-slim", main_cmd="python -m doctest --help >/dev/null && echo Doctest OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["tsx-runner"] = BenchmarkTemplate(id="tsx-runner", name="TSX TypeScript Runner", category="JavaScript", description="Executes TypeScript scripts directly using tsx.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["go-bench-allocs"] = BenchmarkTemplate(id="go-bench-allocs", name="Go Benchmark Allocs", category="Performance", description="Profiles Go heap allocations with -benchmem.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
