@@ -1201,3 +1201,8 @@ async def get_stats_summary_endpoint(storage: RunStorage = Depends(get_storage_d
 async def get_status_counts_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import count_runs_by_status_map
     return await count_runs_by_status_map(storage)
+
+@app.get("/runs/{run_id}/children")
+async def get_run_children_endpoint(run_id: str, storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import query_children_of_run
+    return {"parent_run_id": run_id, "children": await query_children_of_run(storage, run_id)}
