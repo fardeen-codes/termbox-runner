@@ -563,3 +563,8 @@ def is_valid_shm_size_format(shm_str: str) -> bool:
     """Validate shm-size string (e.g. '64m', '1g')."""
     import re
     return bool(re.match(r"^\d+[kmg]?$", shm_str.strip().lower()))
+
+def is_valid_device_cgroup_rule(rule: str) -> bool:
+    """Validate cgroup device rule format (e.g. 'c 1:3 rwm')."""
+    import re
+    return bool(re.match(r"^[abc]\s+(\d+|\*):(\d+|\*)\s+[rwm]+$", rule.strip()))
