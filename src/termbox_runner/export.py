@@ -707,3 +707,7 @@ def format_linear_issue_markdown(manifest: RunManifest) -> str:
 def format_jira_wiki_summary(manifest: RunManifest) -> str:
     """Format Jira wiki markup summary block for a run."""
     return f"h3. Termbox Run {manifest.run_id}\n* Exit Code: {{{{ {manifest.exit_code} }}}}\n* Duration: {manifest.duration_ms:.1f}ms"
+
+def wrap_ansi_bold(text: str) -> str:
+    """Wrap string in ANSI bold escape codes."""
+    return f"\033[1m{text}\033[0m"
