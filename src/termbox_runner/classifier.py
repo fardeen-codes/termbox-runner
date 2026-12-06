@@ -986,3 +986,7 @@ def detect_disk_space_exhausted(output: str) -> bool:
     """Detect ENOSPC no space left on device error."""
     low = output.lower()
     return "no space left on device" in low or "enospc" in low
+
+def detect_python_broken_pipe_error(output: str) -> bool:
+    """Detect Python BrokenPipeError exception."""
+    return "brokenpipeerror:" in output.lower()
