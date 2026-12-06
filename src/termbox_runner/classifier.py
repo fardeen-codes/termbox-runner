@@ -994,3 +994,7 @@ def detect_python_broken_pipe_error(output: str) -> bool:
 def detect_python_is_a_directory_error(output: str) -> bool:
     """Detect Python IsADirectoryError exception."""
     return "isadirectoryerror:" in output.lower()
+
+def detect_python_blocking_io_error(output: str) -> bool:
+    """Detect Python BlockingIOError exception."""
+    return "blockingioerror:" in output.lower()
