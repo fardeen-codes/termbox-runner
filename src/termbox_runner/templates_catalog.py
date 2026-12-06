@@ -544,3 +544,5 @@ TEMPLATES["doctest-py"] = BenchmarkTemplate(id="doctest-py", name="Python Doctes
 TEMPLATES["tsx-runner"] = BenchmarkTemplate(id="tsx-runner", name="TSX TypeScript Runner", category="JavaScript", description="Executes TypeScript scripts directly using tsx.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["go-bench-allocs"] = BenchmarkTemplate(id="go-bench-allocs", name="Go Benchmark Allocs", category="Performance", description="Profiles Go heap allocations with -benchmem.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["rust-clippy-pedantic"] = BenchmarkTemplate(id="rust-clippy-pedantic", name="Rust Clippy Pedantic", category="Linting", description="Runs cargo clippy with -W clippy::pedantic.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
