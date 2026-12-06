@@ -1156,3 +1156,10 @@ async def count_runs_since(storage, iso_timestamp: str) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE created_at >= ?", (iso_timestamp,)) as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def query_children_of_run(storage, parent_run_id: str) -> list[str]:
+    """Fetch child run IDs spawned from parent_run_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE parent_run_id = ? ORDER BY created_at DESC", (parent_run_id,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
