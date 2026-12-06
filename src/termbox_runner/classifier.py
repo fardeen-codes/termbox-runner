@@ -1006,3 +1006,7 @@ def detect_rust_index_out_of_bounds(output: str) -> bool:
 def detect_go_context_deadline_exceeded(output: str) -> bool:
     """Detect Go context.DeadlineExceeded error."""
     return "context deadline exceeded" in output.lower()
+
+def detect_node_heap_oom(output: str) -> bool:
+    """Detect Node.js V8 JavaScript heap out of memory."""
+    return "javascript heap out of memory" in output.lower()
