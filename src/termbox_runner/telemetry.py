@@ -527,3 +527,12 @@ def calculate_p10(durations: list[float]) -> float:
         return 0.0
     s = sorted(durations)
     return s[len(s) // 10]
+
+def calculate_iqm_latency(durations: list[float]) -> float:
+    """Calculate interquartile mean (IQM) excluding top and bottom 25%."""
+    if len(durations) < 4:
+        return sum(durations) / len(durations) if durations else 0.0
+    s = sorted(durations)
+    q = len(s) // 4
+    middle = s[q:len(s) - q]
+    return sum(middle) / len(middle)
