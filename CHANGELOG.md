@@ -139,3 +139,10 @@
 - Added 25 runtime/infra failure classifiers (Python OS/IO/Unicode, Java, Go, Node, Rust, C++, SQL, DNS, ENOSPC).
 - Added 27 benchmark, SAST, and linter templates (Semgrep, Trivy, Gitleaks, Miri, Clang-Tidy, CMake).
 - Added Mattermost, MS Teams, Opsgenie, GitLab/Azure CI exporters, Apdex/histogram telemetry, and 5 new API/CLI endpoints.
+
+## [1.7.0] - 2026-12-06
+### Added
+- Added AppArmor, SELinux, shm-size, and device cgroup rule security validators.
+- Added BrokenPipeError, IsADirectoryError, Rust slice bounds, Go deadline, and Node heap OOM detectors.
+- Added templates for Hypothesis fuzzing, Python doctest, tsx, go-bench-allocs, and clippy pedantic.
+- Added `GET /runs/{run_id}/children` lineage endpoint, p10/IQM telemetry, and Render/Linear/Jira exporters.
