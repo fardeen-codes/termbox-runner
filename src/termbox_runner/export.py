@@ -703,3 +703,7 @@ def format_render_deploy_payload(manifest: RunManifest) -> dict:
 def format_linear_issue_markdown(manifest: RunManifest) -> str:
     """Format Linear issue markdown body for a failed run."""
     return f"## Termbox Failure: `{manifest.run_id}`\n\n- **Exit Code:** `{manifest.exit_code}`\n- **Duration:** `{manifest.duration_ms:.1f}ms`"
+
+def format_jira_wiki_summary(manifest: RunManifest) -> str:
+    """Format Jira wiki markup summary block for a run."""
+    return f"h3. Termbox Run {manifest.run_id}\n* Exit Code: {{{{ {manifest.exit_code} }}}}\n* Duration: {manifest.duration_ms:.1f}ms"
