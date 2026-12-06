@@ -998,3 +998,7 @@ def detect_python_is_a_directory_error(output: str) -> bool:
 def detect_python_blocking_io_error(output: str) -> bool:
     """Detect Python BlockingIOError exception."""
     return "blockingioerror:" in output.lower()
+
+def detect_rust_index_out_of_bounds(output: str) -> bool:
+    """Detect Rust slice/Vec index out of bounds panic."""
+    return "index out of bounds: the len is" in output.lower()
