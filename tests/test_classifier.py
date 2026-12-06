@@ -539,3 +539,20 @@ def test_batch_154_go_node_rust_cpp_and_infra_detectors():
     assert detect_network_connection_refused("ConnectionRefusedError: [Errno 111] Connection refused") is True
     assert detect_dns_resolution_failure("Temporary failure in name resolution") is True
     assert detect_disk_space_exhausted("OSError: [Errno 28] No space left on device") is True
+
+
+def test_batch_33_error_detectors():
+    from termbox_runner.classifier import (
+        detect_python_broken_pipe_error,
+        detect_python_is_a_directory_error,
+        detect_python_blocking_io_error,
+        detect_rust_index_out_of_bounds,
+        detect_go_context_deadline_exceeded,
+        detect_node_heap_oom,
+    )
+    assert detect_python_broken_pipe_error("BrokenPipeError: [Errno 32] Broken pipe") is True
+    assert detect_python_is_a_directory_error("IsADirectoryError: [Errno 21] Is a directory") is True
+    assert detect_python_blocking_io_error("BlockingIOError: [Errno 11] Resource temporarily unavailable") is True
+    assert detect_rust_index_out_of_bounds("index out of bounds: the len is 3 but the index is 5") is True
+    assert detect_go_context_deadline_exceeded("Get http://localhost: context deadline exceeded") is True
+    assert detect_node_heap_oom("FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory") is True
