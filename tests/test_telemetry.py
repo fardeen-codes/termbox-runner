@@ -289,3 +289,28 @@ def test_batch_154_telemetry_quartiles_apdex_and_w3c():
     assert is_valid_w3c_trace_id(tid) is True
     assert is_valid_w3c_span_id(sid) is True
     assert format_w3c_traceparent(tid, sid, True) == f"00-{tid}-{sid}-01"
+
+
+async def test_batch_33_telemetry_export_and_storage(tmp_path):
+    from termbox_runner.telemetry import calculate_p10, calculate_iqm_latency, calculate_failure_ratio
+    from termbox_runner.export import format_render_deploy_payload, format_linear_issue_markdown, format_jira_wiki_summary, wrap_ansi_bold
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.storage import RunStorage, query_children_of_run, count_distinct_images
+    assert calculate_p10([10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0]) == 20.0
+    assert calculate_iqm_latency([1.0, 10.0, 10.0, 100.0]) == 10.0
+    assert calculate_failure_ratio(1, 4) == 0.25
+    m = RunManifest(
+        run_id="run-33-test",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=1,
+        duration_ms=55.0,
+    )
+    assert format_render_deploy_payload(m)["status"] == "failed"
+    assert "Termbox Failure" in format_linear_issue_markdown(m)
+    assert "h3. Termbox Run" in format_jira_wiki_summary(m)
+    assert wrap_ansi_bold("hi") == "\033[1mhi\033[0m"
+    storage = RunStorage(str(tmp_path / "children_33.db"))
+    await storage.init_db()
+    assert await query_children_of_run(storage, "root-1") == []
+    assert await count_distinct_images(storage) == 0
+    await storage.close()
