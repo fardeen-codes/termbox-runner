@@ -568,3 +568,7 @@ def is_valid_device_cgroup_rule(rule: str) -> bool:
     """Validate cgroup device rule format (e.g. 'c 1:3 rwm')."""
     import re
     return bool(re.match(r"^[abc]\s+(\d+|\*):(\d+|\*)\s+[rwm]+$", rule.strip()))
+
+def truncate_container_hostname(hostname: str, max_len: int = 63) -> str:
+    """Truncate container hostname to RFC 1123 label limit."""
+    return hostname[:max_len].rstrip("-")
