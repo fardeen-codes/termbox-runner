@@ -867,3 +867,7 @@ def format_ini_run_metadata(manifest: RunManifest) -> str:
 def format_dotenv_run_vars(manifest: RunManifest) -> str:
     """Format .env key-value pairs for run result."""
     return f"TERMBOX_RUN_ID={manifest.run_id}\nTERMBOX_EXIT_CODE={manifest.exit_code}\nTERMBOX_DURATION_MS={manifest.duration_ms:.2f}"
+
+def format_github_output_vars(manifest: RunManifest) -> str:
+    """Format key=value lines for $GITHUB_OUTPUT."""
+    return f"run_id={manifest.run_id}\nexit_code={manifest.exit_code}\nduration_ms={manifest.duration_ms:.2f}"
