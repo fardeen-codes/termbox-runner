@@ -1088,3 +1088,7 @@ def detect_ssl_cert_verify_failed(output: str) -> bool:
     """Detect SSL: CERTIFICATE_VERIFY_FAILED error."""
     low = output.lower()
     return "certificate_verify_failed" in low or "unable to verify the first certificate" in low
+
+def detect_tls_handshake_timeout(output: str) -> bool:
+    """Detect TLS handshake timeout."""
+    return "tls handshake timeout" in output.lower()
