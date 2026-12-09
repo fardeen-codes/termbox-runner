@@ -671,3 +671,7 @@ def is_latency_regression(baseline_ms: float, current_ms: float, max_increase_pc
 def build_otel_resource_attrs(service_name: str = "termbox-runner", version: str = "1.8.0") -> dict[str, str]:
     """Build standard OpenTelemetry resource attributes dict."""
     return {"service.name": service_name, "service.version": version}
+
+def map_exit_code_to_otel_status(exit_code: int) -> str:
+    """Map container exit code to OTEL StatusCode ('OK' or 'ERROR')."""
+    return "OK" if exit_code == 0 else "ERROR"
