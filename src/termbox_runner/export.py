@@ -787,3 +787,8 @@ def generate_splunk_hec_event(manifest: RunManifest, sourcetype: str = "termbox:
             "duration_ms": manifest.duration_ms,
         },
     }
+
+def format_es_bulk_index_action(index_name: str, doc_id: str) -> str:
+    """Format Elasticsearch _bulk index metadata line."""
+    import json
+    return json.dumps({"index": {"_index": index_name, "_id": doc_id}}, separators=(",", ":"))
