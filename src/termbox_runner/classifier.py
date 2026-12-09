@@ -1035,3 +1035,7 @@ def detect_python_broken_resource_error(output: str) -> bool:
 def detect_python_cancelled_error(output: str) -> bool:
     """Detect asyncio.CancelledError in output."""
     return "cancellederror" in output.lower()
+
+def detect_python_deprecation_warning(output: str) -> bool:
+    """Detect Python DeprecationWarning."""
+    return "deprecationwarning:" in output.lower()
