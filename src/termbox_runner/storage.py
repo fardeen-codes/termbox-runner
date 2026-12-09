@@ -1240,3 +1240,10 @@ async def query_run_ids_by_command_prefix(storage, prefix: str, limit: int = 50)
     async with conn.execute("SELECT run_id FROM runs WHERE main_cmd LIKE ? ORDER BY created_at DESC LIMIT ?", (f"{prefix}%", limit)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def count_runs_with_replays(storage) -> int:
+    """Count root runs that have been replayed at least once."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE replay_count > 0") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
