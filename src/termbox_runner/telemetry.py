@@ -663,3 +663,7 @@ def calculate_latency_delta_pct(baseline_ms: float, current_ms: float) -> float:
     if baseline_ms <= 0:
         return 0.0
     return ((current_ms - baseline_ms) / baseline_ms) * 100.0
+
+def is_latency_regression(baseline_ms: float, current_ms: float, max_increase_pct: float = 20.0) -> bool:
+    """Detect whether current_ms regressed beyond max_increase_pct."""
+    return calculate_latency_delta_pct(baseline_ms, current_ms) > max_increase_pct
