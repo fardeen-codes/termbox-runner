@@ -810,3 +810,12 @@ def generate_newrelic_event(manifest: RunManifest) -> dict:
         "exitCode": manifest.exit_code,
         "durationMs": manifest.duration_ms,
     }
+
+def generate_honeycomb_event(manifest: RunManifest) -> dict:
+    """Construct Honeycomb structured telemetry event dictionary."""
+    return {
+        "name": "termbox.run",
+        "run_id": manifest.run_id,
+        "exit_code": manifest.exit_code,
+        "duration_ms": manifest.duration_ms,
+    }
