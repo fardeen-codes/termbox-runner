@@ -1221,3 +1221,9 @@ async def get_failing_avg_endpoint(storage: RunStorage = Depends(get_storage_dep
 async def get_top_images_endpoint(limit: int = 10, storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import query_top_images_by_count
     return {"top_images": [{"image": img, "count": cnt} for img, cnt in await query_top_images_by_count(storage, limit)]}
+
+@app.get("/stats/distinct-images")
+async def get_distinct_images_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import list_distinct_images
+    imgs = await list_distinct_images(storage)
+    return {"images": imgs, "count": len(imgs)}
