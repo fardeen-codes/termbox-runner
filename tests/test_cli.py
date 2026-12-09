@@ -86,3 +86,14 @@ def test_cli_stats_helpers_exist():
     from termbox_runner import cli
     for fn in ("cmd_percentiles", "cmd_sla_compliance", "cmd_image_stats", "cmd_latency_jitter", "cmd_tps", "cmd_error_rate"):
         assert callable(getattr(cli, fn))
+
+
+def test_batch_253_cli_commands_exist():
+    from termbox_runner import cli
+    for fn in (
+        "cmd_passing_avg", "cmd_failing_avg", "cmd_top_images",
+        "cmd_distinct_images", "cmd_distinct_failure_modes",
+        "cmd_replay_stats", "cmd_output_bytes",
+        "cmd_slower_than", "cmd_faster_than", "cmd_burn_rate",
+    ):
+        assert callable(getattr(cli, fn))
