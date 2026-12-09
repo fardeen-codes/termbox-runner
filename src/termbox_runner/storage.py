@@ -1268,3 +1268,10 @@ async def count_runs_with_container_id(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE container_id IS NOT NULL") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def count_runs_without_container_id(storage) -> int:
+    """Count runs without a recorded Docker container_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE container_id IS NULL") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
