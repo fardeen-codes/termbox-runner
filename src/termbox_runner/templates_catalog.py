@@ -574,3 +574,5 @@ TEMPLATES["node-oxlint"] = BenchmarkTemplate(id="node-oxlint", name="Oxlint Rust
 TEMPLATES["node-knip"] = BenchmarkTemplate(id="node-knip", name="Knip Unused Exports", category="JavaScript", description="Finds unused files, dependencies, and exports.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["node-depcheck"] = BenchmarkTemplate(id="node-depcheck", name="Depcheck Dependency Audit", category="JavaScript", description="Analyzes package.json for unused dependencies.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["node-swc-build"] = BenchmarkTemplate(id="node-swc-build", name="SWC TypeScript Transpiler", category="JavaScript", description="Compiles TypeScript using Rust-based SWC.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
