@@ -584,3 +584,5 @@ TEMPLATES["go-govulncheck"] = BenchmarkTemplate(id="go-govulncheck", name="Go Vu
 TEMPLATES["go-gosec"] = BenchmarkTemplate(id="go-gosec", name="Gosec Go Security Scanner", category="Security", description="Inspects Go AST for security vulnerabilities.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["go-errcheck"] = BenchmarkTemplate(id="go-errcheck", name="Go Errcheck Linter", category="Go", description="Verifies all Go error return values are checked.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["go-gofumpt"] = BenchmarkTemplate(id="go-gofumpt", name="Gofumpt Strict Formatter", category="Linting", description="Checks strict Go formatting with gofumpt.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
