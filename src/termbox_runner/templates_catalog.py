@@ -550,3 +550,5 @@ TEMPLATES["rust-clippy-pedantic"] = BenchmarkTemplate(id="rust-clippy-pedantic",
 TEMPLATES["pytest-randomly"] = BenchmarkTemplate(id="pytest-randomly", name="Pytest Randomly Order", category="Testing", description="Runs pytest with randomized test execution order.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Randomly OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["pytest-timeout"] = BenchmarkTemplate(id="pytest-timeout", name="Pytest Timeout Guard", category="Testing", description="Enforces strict per-test timeout limits.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Timeout OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["pytest-mock"] = BenchmarkTemplate(id="pytest-mock", name="Pytest Mock Harness", category="Testing", description="Runs unit tests using pytest-mock mocker fixture.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Mock OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
