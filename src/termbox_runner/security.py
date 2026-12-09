@@ -580,3 +580,7 @@ def is_valid_ulimit_fsize(fsize_bytes: int) -> bool:
 def is_valid_ulimit_stack(stack_bytes: int) -> bool:
     """Validate stack ulimit in bytes [65536, 67108864]."""
     return 65536 <= stack_bytes <= 67108864
+
+def is_valid_ulimit_cpu(cpu_seconds: int) -> bool:
+    """Validate RLIMIT_CPU in seconds [1, 3600]."""
+    return 1 <= cpu_seconds <= 3600
