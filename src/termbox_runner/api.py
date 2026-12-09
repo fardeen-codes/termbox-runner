@@ -1242,3 +1242,11 @@ async def get_replay_stats_endpoint(storage: RunStorage = Depends(get_storage_de
         "max_replay_count": await get_max_replay_count(storage),
         "total_replays": await get_total_replay_count(storage),
     }
+
+@app.get("/stats/output-bytes")
+async def get_output_bytes_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import get_total_stdout_bytes, get_total_stderr_bytes
+    return {
+        "stdout_bytes": await get_total_stdout_bytes(storage),
+        "stderr_bytes": await get_total_stderr_bytes(storage),
+    }
