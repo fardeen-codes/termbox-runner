@@ -1043,3 +1043,7 @@ def detect_python_deprecation_warning(output: str) -> bool:
 def detect_python_resource_warning(output: str) -> bool:
     """Detect Python ResourceWarning (e.g. unclosed file or socket)."""
     return "resourcewarning:" in output.lower()
+
+def detect_python_json_decode_error(output: str) -> bool:
+    """Detect Python json.decoder.JSONDecodeError."""
+    return "jsondecodeerror:" in output.lower()
