@@ -752,3 +752,7 @@ def clamp_memory_mb(mem_mb: int, min_mb: int = 16, max_mb: int = 16384) -> int:
 def clamp_cpu_count(cpus: float, min_cpus: float = 0.1, max_cpus: float = 16.0) -> float:
     """Clamp fractional CPU allocation within [min_cpus, max_cpus]."""
     return max(min_cpus, min(max_cpus, cpus))
+
+def is_valid_label_count(labels: dict[str, str], max_labels: int = 64) -> bool:
+    """Ensure container label count does not exceed max_labels."""
+    return len(labels) <= max_labels
