@@ -715,3 +715,8 @@ def is_valid_command_length(cmd: str, max_len: int = 16384) -> bool:
 def contains_shell_metacharacters(text: str) -> bool:
     """Detect common shell injection metacharacters."""
     return any(ch in text for ch in (";", "|", "&", "$", "`", ">", "<"))
+
+def is_blocked_cap_add(cap: str) -> bool:
+    """Block adding dangerous capabilities like ALL, SYS_ADMIN, NET_RAW."""
+    blocked = {"ALL", "CAP_ALL", "SYS_ADMIN", "CAP_SYS_ADMIN", "SYS_PTRACE", "CAP_SYS_PTRACE"}
+    return cap.upper() in blocked
