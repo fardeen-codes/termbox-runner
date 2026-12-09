@@ -1031,3 +1031,7 @@ def detect_python_connection_error(output: str) -> bool:
 def detect_python_broken_resource_error(output: str) -> bool:
     """Detect anyio BrokenResourceError."""
     return "brokenresourceerror" in output.lower()
+
+def detect_python_cancelled_error(output: str) -> bool:
+    """Detect asyncio.CancelledError in output."""
+    return "cancellederror" in output.lower()
