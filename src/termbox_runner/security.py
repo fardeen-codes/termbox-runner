@@ -612,3 +612,7 @@ def is_valid_unprivileged_port_start(port: int) -> bool:
 def format_cgroup_pids_max(pids: int) -> str:
     """Format cgroup v2 pids.max value."""
     return str(pids) if pids > 0 else "max"
+
+def format_cgroup_memory_max(mem_bytes: int) -> str:
+    """Format cgroup v2 memory.max value."""
+    return str(mem_bytes) if mem_bytes > 0 else "max"
