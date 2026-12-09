@@ -588,3 +588,7 @@ def is_valid_ulimit_cpu(cpu_seconds: int) -> bool:
 def is_valid_ulimit_msgqueue(bytes_val: int) -> bool:
     """Validate POSIX message queue bytes ulimit >= 0."""
     return bytes_val >= 0
+
+def is_valid_ulimit_nice(nice_val: int) -> bool:
+    """Validate nice priority bound [0, 40]."""
+    return 0 <= nice_val <= 40
