@@ -556,3 +556,52 @@ def test_batch_33_error_detectors():
     assert detect_rust_index_out_of_bounds("index out of bounds: the len is 3 but the index is 5") is True
     assert detect_go_context_deadline_exceeded("Get http://localhost: context deadline exceeded") is True
     assert detect_node_heap_oom("FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory") is True
+
+
+def test_batch_253_python_http_and_docker_detectors():
+    from termbox_runner.classifier import (
+        extract_python_missing_module,
+        extract_python_missing_file,
+        detect_python_connection_error,
+        detect_python_broken_resource_error,
+        detect_python_cancelled_error,
+        detect_python_deprecation_warning,
+        detect_python_resource_warning,
+        detect_python_json_decode_error,
+        detect_pydantic_validation_error,
+        detect_fastapi_http_exception,
+        detect_sqlalchemy_operational_error,
+        detect_sqlalchemy_integrity_error,
+        detect_http_429_rate_limit,
+        detect_http_502_bad_gateway,
+        detect_http_503_unavailable,
+        detect_http_504_gateway_timeout,
+        detect_ssl_cert_verify_failed,
+        detect_tls_handshake_timeout,
+        detect_docker_daemon_unreachable,
+        detect_docker_oom_killed_flag,
+        detect_docker_no_such_image,
+        detect_docker_port_allocated,
+    )
+    assert extract_python_missing_module("ModuleNotFoundError: No module named 'pydantic'") == "pydantic"
+    assert extract_python_missing_file("FileNotFoundError: [Errno 2] No such file or directory: 'cfg.yaml'") == "cfg.yaml"
+    assert detect_python_connection_error("ConnectionResetError: [Errno 104]") is True
+    assert detect_python_broken_resource_error("anyio.BrokenResourceError") is True
+    assert detect_python_cancelled_error("asyncio.exceptions.CancelledError") is True
+    assert detect_python_deprecation_warning("DeprecationWarning: deprecated") is True
+    assert detect_python_resource_warning("ResourceWarning: unclosed file") is True
+    assert detect_python_json_decode_error("json.decoder.JSONDecodeError: Expecting value") is True
+    assert detect_pydantic_validation_error("1 validation error for TaskSubmission") is True
+    assert detect_fastapi_http_exception("fastapi.exceptions.HTTPException: 404") is True
+    assert detect_sqlalchemy_operational_error("sqlalchemy.exc.OperationalError: no such table") is True
+    assert detect_sqlalchemy_integrity_error("sqlalchemy.exc.IntegrityError: UNIQUE constraint") is True
+    assert detect_http_429_rate_limit("HTTP 429 Too Many Requests") is True
+    assert detect_http_502_bad_gateway("502 Bad Gateway") is True
+    assert detect_http_503_unavailable("503 Service Unavailable") is True
+    assert detect_http_504_gateway_timeout("504 Gateway Timeout") is True
+    assert detect_ssl_cert_verify_failed("[SSL: CERTIFICATE_VERIFY_FAILED]") is True
+    assert detect_tls_handshake_timeout("net/http: TLS handshake timeout") is True
+    assert detect_docker_daemon_unreachable("Cannot connect to the Docker daemon at unix:///var/run/docker.sock") is True
+    assert detect_docker_oom_killed_flag("State: OOMKilled=true") is True
+    assert detect_docker_no_such_image("Error: No such image: missing:1.0") is True
+    assert detect_docker_port_allocated("Bind for 0.0.0.0:8000 failed: port is already allocated") is True
