@@ -1143,3 +1143,7 @@ def detect_go_undefined_symbol(output: str) -> bool:
     """Detect Go compiler undefined: symbol error."""
     import re
     return bool(re.search(r"\.go:\d+:\d+: undefined:", output))
+
+def detect_go_unused_import(output: str) -> bool:
+    """Detect Go compiler imported and not used error."""
+    return "imported and not used:" in output.lower()
