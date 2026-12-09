@@ -577,3 +577,9 @@ def calculate_p80(durations: list[float]) -> float:
         return 0.0
     s = sorted(durations)
     return s[min(int(len(s) * 0.80), len(s) - 1)]
+
+def calculate_midrange_latency(durations: list[float]) -> float:
+    """Calculate midrange (min + max) / 2."""
+    if not durations:
+        return 0.0
+    return (min(durations) + max(durations)) / 2.0
