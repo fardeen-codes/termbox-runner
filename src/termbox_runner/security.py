@@ -651,3 +651,8 @@ def is_valid_image_repo(repo: str) -> bool:
 def is_syscall_in_seccomp_allowlist(syscall: str, allowlist: set[str]) -> bool:
     """Check if syscall name is present in allowlist."""
     return syscall.lower() in {s.lower() for s in allowlist}
+
+def is_high_risk_syscall(syscall: str) -> bool:
+    """Identify high-risk syscalls like ptrace, kexec_load, mount, reboot."""
+    risky = {"ptrace", "kexec_load", "mount", "umount2", "reboot", "swapon", "swapoff", "init_module"}
+    return syscall.lower() in risky
