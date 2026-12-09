@@ -686,3 +686,9 @@ def calculate_error_budget_remaining_pct(error_rate_pct: float, max_error_budget
         return 0.0
     consumed = (error_rate_pct / max_error_budget_pct) * 100.0
     return max(0.0, 100.0 - consumed)
+
+def calculate_slo_burn_rate(error_rate_pct: float, slo_error_budget_pct: float = 1.0) -> float:
+    """Calculate SLO error budget burn rate multiplier."""
+    if slo_error_budget_pct <= 0:
+        return 0.0
+    return error_rate_pct / slo_error_budget_pct
