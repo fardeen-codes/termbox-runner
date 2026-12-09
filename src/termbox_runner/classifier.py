@@ -1126,3 +1126,7 @@ def detect_npm_missing_package_json(output: str) -> bool:
     """Detect npm ENOENT missing package.json."""
     low = output.lower()
     return "enoent" in low and "package.json" in low
+
+def detect_pip_resolution_impossible(output: str) -> bool:
+    """Detect pip ResolutionImpossible dependency conflict."""
+    return "resolutionimpossible" in output.lower() or "conflicting dependencies" in output.lower()
