@@ -146,3 +146,11 @@
 - Added BrokenPipeError, IsADirectoryError, Rust slice bounds, Go deadline, and Node heap OOM detectors.
 - Added templates for Hypothesis fuzzing, Python doctest, tsx, go-bench-allocs, and clippy pedantic.
 - Added `GET /runs/{run_id}/children` lineage endpoint, p10/IQM telemetry, and Render/Linear/Jira exporters.
+
+## [1.8.0] - 2026-12-09
+### Added
+- Added 40 container security validators (ulimits, cgroups v2, registry allowlist, IPv6/CIDR, clamps).
+- Added 41 failure classifiers (Python, SQLAlchemy, HTTP 4xx/5xx, TLS, Docker, Git, npm/pip/Cargo, Go/TS/Java/POSIX).
+- Added 42 benchmark, linter, SAST, and IaC templates.
+- Added 39 observability/CI exporters (CloudWatch EMF, Loki, Splunk, InfluxDB, StatsD, Teams/PR comments).
+- Added 25 telemetry metrics, 25 SQLite analytics queries, 10 API endpoints, and 10 CLI subcommands.
