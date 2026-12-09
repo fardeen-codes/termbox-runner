@@ -1303,3 +1303,10 @@ async def get_avg_failing_duration_ms(storage) -> float:
     async with conn.execute("SELECT AVG(duration_ms) FROM runs WHERE exit_code != 0 AND duration_ms IS NOT NULL") as cur:
         row = await cur.fetchone()
         return float(row[0]) if row and row[0] is not None else 0.0
+
+async def query_runs_slower_than(storage, threshold_ms: float, limit: int = 50) -> list[str]:
+    """Fetch run IDs whose duration_ms exceeds threshold_ms."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE duration_ms > ? ORDER BY duration_ms DESC LIMIT ?", (threshold_ms, limit)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
