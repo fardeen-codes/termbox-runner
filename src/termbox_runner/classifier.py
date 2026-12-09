@@ -1167,3 +1167,8 @@ def detect_java_no_such_method(output: str) -> bool:
 def detect_java_no_class_def_found(output: str) -> bool:
     """Detect Java NoClassDefFoundError."""
     return "java.lang.noclassdeffounderror" in output.lower()
+
+def detect_sigbus_error(output: str) -> bool:
+    """Detect SIGBUS bus error in native execution."""
+    low = output.lower()
+    return "bus error" in low or "sigbus" in low
