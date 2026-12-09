@@ -598,3 +598,5 @@ TEMPLATES["rust-llvm-cov"] = BenchmarkTemplate(id="rust-llvm-cov", name="Cargo L
 TEMPLATES["rust-semver-checks"] = BenchmarkTemplate(id="rust-semver-checks", name="Cargo Semver Checks", category="Linting", description="Validates Rust crate SemVer compatibility.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
 
 TEMPLATES["java-checkstyle"] = BenchmarkTemplate(id="java-checkstyle", name="Checkstyle Java Linter", category="JVM", description="Enforces Java coding standards with Checkstyle.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=20.0)))
+
+TEMPLATES["java-pmd"] = BenchmarkTemplate(id="java-pmd", name="PMD Java Static Analyzer", category="JVM", description="Finds common Java programming flaws with PMD.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
