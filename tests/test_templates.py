@@ -200,3 +200,15 @@ def test_batch_253_python_node_go_templates():
         "go-staticcheck", "go-govulncheck", "go-gosec", "go-errcheck", "go-gofumpt",
     ):
         assert tid in TEMPLATES
+
+
+def test_batch_253_rust_jvm_ruby_php_and_infra_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    for tid in (
+        "rust-deny", "rust-udeps", "rust-nextest", "rust-llvm-cov", "rust-semver-checks",
+        "java-checkstyle", "java-pmd", "java-jacoco", "kotlin-ktlint", "kotlin-detekt",
+        "ruby-brakeman", "ruby-bundler-audit", "php-psalm", "php-pint",
+        "tf-fmt", "tf-validate", "tflint-check", "checkov-iac", "kubeconform-check", "helm-lint",
+        "jsonlint-check", "toml-sort-check",
+    ):
+        assert tid in TEMPLATES
