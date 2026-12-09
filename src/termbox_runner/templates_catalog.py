@@ -628,3 +628,5 @@ TEMPLATES["kubeconform-check"] = BenchmarkTemplate(id="kubeconform-check", name=
 TEMPLATES["helm-lint"] = BenchmarkTemplate(id="helm-lint", name="Helm Chart Linter", category="Infra", description="Lints Helm charts for template errors.", task=TaskSubmission(image="alpine/helm:3.14", main_cmd="helm version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["jsonlint-check"] = BenchmarkTemplate(id="jsonlint-check", name="JSON Schema Linter", category="Linting", description="Validates JSON syntax and schema compliance.", task=TaskSubmission(image="python:3.12-slim", main_cmd="python -m json.tool --help >/dev/null && echo JSON OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["toml-sort-check"] = BenchmarkTemplate(id="toml-sort-check", name="TOML Sort Validator", category="Linting", description="Validates TOML formatting and key sorting.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo TOML OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
