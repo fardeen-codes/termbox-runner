@@ -910,3 +910,7 @@ def format_semaphore_artifact_push(file_path: str) -> str:
 def format_travis_ansi_green(text: str) -> str:
     """Wrap text in ANSI green for Travis CI logs."""
     return f"\033[32m{text}\033[0m"
+
+def format_ansi_red(text: str) -> str:
+    """Wrap text in ANSI red escape codes."""
+    return f"\033[31m{text}\033[0m"
