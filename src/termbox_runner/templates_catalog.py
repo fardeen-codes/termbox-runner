@@ -548,3 +548,5 @@ TEMPLATES["go-bench-allocs"] = BenchmarkTemplate(id="go-bench-allocs", name="Go 
 TEMPLATES["rust-clippy-pedantic"] = BenchmarkTemplate(id="rust-clippy-pedantic", name="Rust Clippy Pedantic", category="Linting", description="Runs cargo clippy with -W clippy::pedantic.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["pytest-randomly"] = BenchmarkTemplate(id="pytest-randomly", name="Pytest Randomly Order", category="Testing", description="Runs pytest with randomized test execution order.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Randomly OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["pytest-timeout"] = BenchmarkTemplate(id="pytest-timeout", name="Pytest Timeout Guard", category="Testing", description="Enforces strict per-test timeout limits.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Timeout OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
