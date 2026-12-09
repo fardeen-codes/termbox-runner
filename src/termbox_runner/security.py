@@ -728,3 +728,7 @@ def is_valid_device_path(dev_path: str) -> bool:
 def get_readonly_paths_defaults() -> list[str]:
     """Return standard Linux kernel paths masked as read-only."""
     return ["/proc/bus", "/proc/fs", "/proc/irq", "/proc/sys", "/proc/sysrq-trigger"]
+
+def get_masked_paths_defaults() -> list[str]:
+    """Return standard Linux kernel paths masked in sandboxed containers."""
+    return ["/proc/acpi", "/proc/kcore", "/proc/keys", "/proc/timer_list", "/sys/firmware"]
