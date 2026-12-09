@@ -1172,3 +1172,8 @@ def detect_sigbus_error(output: str) -> bool:
     """Detect SIGBUS bus error in native execution."""
     low = output.lower()
     return "bus error" in low or "sigbus" in low
+
+def detect_sigfpe_error(output: str) -> bool:
+    """Detect SIGFPE floating point exception."""
+    low = output.lower()
+    return "floating point exception" in low or "sigfpe" in low
