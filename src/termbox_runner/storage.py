@@ -1338,3 +1338,10 @@ async def get_run_image(storage, run_id: str) -> str | None:
     async with conn.execute("SELECT image FROM runs WHERE run_id = ?", (run_id,)) as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def query_top_images_by_count(storage, limit: int = 10) -> list[tuple[str, int]]:
+    """Return top container images ordered by run count descending."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT image, COUNT(*) as cnt FROM runs WHERE image IS NOT NULL GROUP BY image ORDER BY cnt DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [(r[0], int(r[1])) for r in rows]
