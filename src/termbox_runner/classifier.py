@@ -1177,3 +1177,8 @@ def detect_sigfpe_error(output: str) -> bool:
     """Detect SIGFPE floating point exception."""
     low = output.lower()
     return "floating point exception" in low or "sigfpe" in low
+
+def detect_eacces_error(output: str) -> bool:
+    """Detect POSIX EACCES permission denied."""
+    low = output.lower()
+    return "eacces" in low or "permission denied" in low
