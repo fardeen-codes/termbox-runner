@@ -604,3 +604,5 @@ TEMPLATES["java-pmd"] = BenchmarkTemplate(id="java-pmd", name="PMD Java Static A
 TEMPLATES["java-jacoco"] = BenchmarkTemplate(id="java-jacoco", name="JaCoCo Java Coverage", category="JVM", description="Measures Java bytecode test coverage.", task=TaskSubmission(image="maven:3.9-eclipse-temurin-21", main_cmd="mvn --version", limits=ResourceLimits(mem_limit="1g", timeout_seconds=35.0)))
 
 TEMPLATES["kotlin-ktlint"] = BenchmarkTemplate(id="kotlin-ktlint", name="Ktlint Kotlin Formatter", category="JVM", description="Checks Kotlin code style with ktlint.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=20.0)))
+
+TEMPLATES["kotlin-detekt"] = BenchmarkTemplate(id="kotlin-detekt", name="Detekt Kotlin Analyzer", category="JVM", description="Runs static code analysis on Kotlin sources.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
