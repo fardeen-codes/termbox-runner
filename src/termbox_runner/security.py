@@ -691,3 +691,11 @@ def is_loopback_ip(ip: str) -> bool:
         return ipaddress.ip_address(ip).is_loopback
     except ValueError:
         return False
+
+def is_private_ip(ip: str) -> bool:
+    """Check if IP address is RFC 1918 / private."""
+    import ipaddress
+    try:
+        return ipaddress.ip_address(ip).is_private
+    except ValueError:
+        return False
