@@ -1170,3 +1170,10 @@ async def count_distinct_images(storage) -> int:
     async with conn.execute("SELECT COUNT(DISTINCT image) FROM runs") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def get_total_stdout_bytes(storage) -> int:
+    """Return total character/byte length of stored stdout across all runs."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COALESCE(SUM(LENGTH(combined_stdout)), 0) FROM runs") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
