@@ -421,3 +421,48 @@ def test_batch_253_ulimits_cgroups_and_syscalls():
     assert is_syscall_in_seccomp_allowlist("read", {"read", "write"}) is True
     assert is_high_risk_syscall("ptrace") is True
     assert is_valid_octal_mode("1777") is True
+
+
+def test_batch_253_network_paths_and_clamps():
+    from termbox_runner.security import (
+        has_path_traversal,
+        is_valid_ipv6_dns,
+        is_valid_cidr_subnet,
+        is_loopback_ip,
+        is_private_ip,
+        is_valid_env_value_size,
+        is_valid_env_count,
+        is_valid_command_length,
+        contains_shell_metacharacters,
+        is_blocked_cap_add,
+        is_valid_device_path,
+        get_readonly_paths_defaults,
+        get_masked_paths_defaults,
+        is_rootless_uid,
+        is_rootless_gid,
+        clamp_timeout_seconds,
+        clamp_memory_mb,
+        clamp_cpu_count,
+        is_valid_label_count,
+        is_valid_annotation_key,
+    )
+    assert has_path_traversal("/tmp/../etc") is True
+    assert is_valid_ipv6_dns("2001:4860:4860::8888") is True
+    assert is_valid_cidr_subnet("10.0.0.0/8") is True
+    assert is_loopback_ip("127.0.0.1") is True
+    assert is_private_ip("192.168.1.10") is True
+    assert is_valid_env_value_size("abc") is True
+    assert is_valid_env_count({"A": "1"}) is True
+    assert is_valid_command_length("echo hi") is True
+    assert contains_shell_metacharacters("echo hi; rm -rf /") is True
+    assert is_blocked_cap_add("SYS_ADMIN") is True
+    assert is_valid_device_path("/dev/null") is True
+    assert "/proc/sys" in get_readonly_paths_defaults()
+    assert "/proc/kcore" in get_masked_paths_defaults()
+    assert is_rootless_uid(1000) is True
+    assert is_rootless_gid(1000) is True
+    assert clamp_timeout_seconds(0.1) == 1.0
+    assert clamp_memory_mb(4) == 16
+    assert clamp_cpu_count(0.01) == 0.1
+    assert is_valid_label_count({"a": "b"}) is True
+    assert is_valid_annotation_key("io.termbox.run/id") is True
