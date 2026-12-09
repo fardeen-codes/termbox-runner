@@ -642,3 +642,8 @@ def is_valid_image_tag(tag: str) -> bool:
     """Validate OCI image tag format."""
     import re
     return bool(re.match(r"^[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}$", tag))
+
+def is_valid_image_repo(repo: str) -> bool:
+    """Validate OCI repository path format."""
+    import re
+    return bool(re.match(r"^[a-z0-9]+([._-][a-z0-9]+)*(/[a-z0-9]+([._-][a-z0-9]+)*)*$", repo))
