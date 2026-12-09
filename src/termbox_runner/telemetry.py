@@ -621,3 +621,14 @@ def calculate_decay_weight(age_seconds: float, half_life_seconds: float = 3600.0
     if half_life_seconds <= 0:
         return 1.0
     return math.exp(-math.log(2.0) * max(0.0, age_seconds) / half_life_seconds)
+
+def calculate_rolling_average(durations: list[float], window: int = 5) -> list[float]:
+    """Compute simple moving average over a sliding window."""
+    if not durations or window <= 0:
+        return []
+    out = []
+    for i in range(len(durations)):
+        start = max(0, i - window + 1)
+        seg = durations[start:i + 1]
+        out.append(sum(seg) / len(seg))
+    return out
