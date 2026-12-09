@@ -721,3 +721,7 @@ def format_gitlab_mr_note(manifest: RunManifest) -> str:
     """Format GitLab Merge Request note markdown body."""
     state = "passed" if manifest.exit_code == 0 else "failed"
     return f"**Termbox Runner** `{manifest.run_id}` {state} in `{manifest.duration_ms:.1f}ms`."
+
+def format_bitbucket_pr_comment(manifest: RunManifest) -> str:
+    """Format Bitbucket Pull Request comment text."""
+    return f"Termbox Run {manifest.run_id}: exit={manifest.exit_code}, duration={manifest.duration_ms:.1f}ms"
