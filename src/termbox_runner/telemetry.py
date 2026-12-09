@@ -667,3 +667,7 @@ def calculate_latency_delta_pct(baseline_ms: float, current_ms: float) -> float:
 def is_latency_regression(baseline_ms: float, current_ms: float, max_increase_pct: float = 20.0) -> bool:
     """Detect whether current_ms regressed beyond max_increase_pct."""
     return calculate_latency_delta_pct(baseline_ms, current_ms) > max_increase_pct
+
+def build_otel_resource_attrs(service_name: str = "termbox-runner", version: str = "1.8.0") -> dict[str, str]:
+    """Build standard OpenTelemetry resource attributes dict."""
+    return {"service.name": service_name, "service.version": version}
