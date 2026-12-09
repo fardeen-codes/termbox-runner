@@ -344,3 +344,35 @@ def test_batch_253_percentiles_and_means():
     assert calculate_contraharmonic_mean([2.0, 4.0]) == 20.0 / 6.0
     assert calculate_z_score(55.0, vals) == 0.0
     assert is_z_score_outlier(1000.0, vals, 2.0) is True
+
+
+def test_batch_253_rolling_slo_and_otel():
+    from termbox_runner.telemetry import (
+        calculate_decay_weight,
+        calculate_rolling_average,
+        calculate_cumulative_durations,
+        calculate_bytes_per_second,
+        format_bytes_mb,
+        calculate_memory_headroom_pct,
+        calculate_latency_delta_pct,
+        is_latency_regression,
+        build_otel_resource_attrs,
+        map_exit_code_to_otel_status,
+        format_prometheus_summary_totals,
+        calculate_error_budget_remaining_pct,
+        calculate_slo_burn_rate,
+    )
+    assert calculate_decay_weight(0.0, 3600.0) == 1.0
+    assert calculate_rolling_average([10.0, 20.0, 30.0], 2) == [10.0, 15.0, 25.0]
+    assert calculate_cumulative_durations([1.0, 2.0, 3.0]) == [1.0, 3.0, 6.0]
+    assert calculate_bytes_per_second(1024, 1000.0) == 1024.0
+    assert format_bytes_mb(1048576) == "1.00MB"
+    assert calculate_memory_headroom_pct(256, 1024) == 75.0
+    assert calculate_latency_delta_pct(100.0, 125.0) == 25.0
+    assert is_latency_regression(100.0, 125.0, 20.0) is True
+    assert build_otel_resource_attrs()["service.name"] == "termbox-runner"
+    assert map_exit_code_to_otel_status(0) == "OK"
+    assert map_exit_code_to_otel_status(1) == "ERROR"
+    assert "dur_count 2" in format_prometheus_summary_totals("dur", [1.0, 2.0])
+    assert calculate_error_budget_remaining_pct(0.5, 1.0) == 50.0
+    assert calculate_slo_burn_rate(2.0, 1.0) == 2.0
