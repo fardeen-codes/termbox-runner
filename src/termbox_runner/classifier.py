@@ -1097,3 +1097,7 @@ def detect_docker_daemon_unreachable(output: str) -> bool:
     """Detect unreachable Docker daemon socket error."""
     low = output.lower()
     return "cannot connect to the docker daemon" in low or "is the docker daemon running" in low
+
+def detect_docker_oom_killed_flag(output: str) -> bool:
+    """Detect OOMKilled=true in container inspection logs."""
+    return "oomkilled=true" in output.lower() or "oomkilled: true" in output.lower()
