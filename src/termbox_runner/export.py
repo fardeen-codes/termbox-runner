@@ -819,3 +819,8 @@ def generate_honeycomb_event(manifest: RunManifest) -> dict:
         "exit_code": manifest.exit_code,
         "duration_ms": manifest.duration_ms,
     }
+
+def format_victoriametrics_json_line(metric_name: str, value: float, run_id: str) -> str:
+    """Format VictoriaMetrics /api/v1/import JSON line."""
+    import json
+    return json.dumps({"metric": {"__name__": metric_name, "run_id": run_id}, "values": [value]})
