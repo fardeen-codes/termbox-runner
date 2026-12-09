@@ -1331,3 +1331,10 @@ async def get_run_duration_ms(storage, run_id: str) -> float | None:
     async with conn.execute("SELECT duration_ms FROM runs WHERE run_id = ?", (run_id,)) as cur:
         row = await cur.fetchone()
         return float(row[0]) if row and row[0] is not None else None
+
+async def get_run_image(storage, run_id: str) -> str | None:
+    """Fetch stored container image for run_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT image FROM runs WHERE run_id = ?", (run_id,)) as cur:
+        row = await cur.fetchone()
+        return row[0] if row else None
