@@ -740,3 +740,7 @@ def append_openmetrics_eof(body: str) -> str:
 def format_influxdb_line_protocol(manifest: RunManifest, measurement: str = "termbox_runs") -> str:
     """Format run manifest as InfluxDB line protocol point."""
     return f"{measurement},run_id={manifest.run_id} exit_code={manifest.exit_code}i,duration_ms={manifest.duration_ms:.2f}"
+
+def format_graphite_metric(metric_path: str, value: float, timestamp_s: int) -> str:
+    """Format Graphite plaintext protocol line."""
+    return f"{metric_path} {value} {timestamp_s}"
