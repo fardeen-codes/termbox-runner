@@ -661,3 +661,7 @@ def is_valid_octal_mode(mode: str) -> bool:
     """Validate POSIX octal file mode string (e.g. '1777', '0755')."""
     import re
     return bool(re.match(r"^[0-7]{3,4}$", mode.strip()))
+
+def has_path_traversal(path: str) -> bool:
+    """Detect '..' traversal components in mount or workdir paths."""
+    return ".." in path.replace("\\", "/").split("/")
