@@ -855,3 +855,7 @@ def format_asciidoc_bullet(manifest: RunManifest) -> str:
 def format_org_table_row(manifest: RunManifest) -> str:
     """Format Emacs Org-mode table row."""
     return f"| {manifest.run_id} | {manifest.exit_code} | {manifest.duration_ms:.1f}ms |"
+
+def format_toml_run_metadata(manifest: RunManifest) -> str:
+    """Format TOML section representing run metadata."""
+    return f'[run]\nid = "{manifest.run_id}"\nexit_code = {manifest.exit_code}\nduration_ms = {manifest.duration_ms:.2f}\n'
