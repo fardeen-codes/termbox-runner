@@ -592,3 +592,7 @@ def is_valid_ulimit_msgqueue(bytes_val: int) -> bool:
 def is_valid_ulimit_nice(nice_val: int) -> bool:
     """Validate nice priority bound [0, 40]."""
     return 0 <= nice_val <= 40
+
+def is_valid_ulimit_rtprio(rtprio: int) -> bool:
+    """Validate real-time scheduling priority [0, 99]."""
+    return 0 <= rtprio <= 99
