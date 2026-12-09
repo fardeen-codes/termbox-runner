@@ -725,3 +725,10 @@ def format_gitlab_mr_note(manifest: RunManifest) -> str:
 def format_bitbucket_pr_comment(manifest: RunManifest) -> str:
     """Format Bitbucket Pull Request comment text."""
     return f"Termbox Run {manifest.run_id}: exit={manifest.exit_code}, duration={manifest.duration_ms:.1f}ms"
+
+def format_prometheus_gauge_line(metric_name: str, value: float, labels: dict[str, str] | None = None) -> str:
+    """Format a single Prometheus text exposition gauge line."""
+    if not labels:
+        return f"{metric_name} {value}"
+    label_str = ",".join(f'{k}="{v}"' for k, v in sorted(labels.items()))
+    return f"{metric_name}{{{label_str}}} {value}"
