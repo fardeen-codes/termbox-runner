@@ -736,3 +736,7 @@ def get_masked_paths_defaults() -> list[str]:
 def is_rootless_uid(uid: int) -> bool:
     """Ensure container UID is non-zero (rootless)."""
     return uid > 0
+
+def is_rootless_gid(gid: int) -> bool:
+    """Ensure container GID is non-zero (rootless)."""
+    return gid > 0
