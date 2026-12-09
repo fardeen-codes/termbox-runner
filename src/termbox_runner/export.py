@@ -859,3 +859,7 @@ def format_org_table_row(manifest: RunManifest) -> str:
 def format_toml_run_metadata(manifest: RunManifest) -> str:
     """Format TOML section representing run metadata."""
     return f'[run]\nid = "{manifest.run_id}"\nexit_code = {manifest.exit_code}\nduration_ms = {manifest.duration_ms:.2f}\n'
+
+def format_ini_run_metadata(manifest: RunManifest) -> str:
+    """Format INI section representing run metadata."""
+    return f"[{manifest.run_id}]\nexit_code = {manifest.exit_code}\nduration_ms = {manifest.duration_ms:.2f}\n"
