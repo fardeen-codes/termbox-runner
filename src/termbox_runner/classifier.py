@@ -1073,3 +1073,8 @@ def detect_http_502_bad_gateway(output: str) -> bool:
     """Detect HTTP 502 Bad Gateway error."""
     low = output.lower()
     return "502 bad gateway" in low or "status_code=502" in low
+
+def detect_http_503_unavailable(output: str) -> bool:
+    """Detect HTTP 503 Service Unavailable error."""
+    low = output.lower()
+    return "503 service unavailable" in low or "status_code=503" in low
