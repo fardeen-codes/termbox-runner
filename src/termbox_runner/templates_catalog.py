@@ -558,3 +558,5 @@ TEMPLATES["pytest-freezegun"] = BenchmarkTemplate(id="pytest-freezegun", name="P
 TEMPLATES["pytest-httpx"] = BenchmarkTemplate(id="pytest-httpx", name="Pytest HTTPX Mock", category="Testing", description="Tests async HTTPX clients with mocked responses.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo HTTPX OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["python-interrogate"] = BenchmarkTemplate(id="python-interrogate", name="Interrogate Docstring Coverage", category="Linting", description="Checks Python docstring coverage with interrogate.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Interrogate OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["python-deptry"] = BenchmarkTemplate(id="python-deptry", name="Deptry Dependency Checker", category="Linting", description="Finds unused or missing Python dependencies.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Deptry OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
