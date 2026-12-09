@@ -520,3 +520,7 @@ def cmd_failing_avg(server_url: str):
 def cmd_top_images(server_url: str, limit: int = 10):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get(f"/stats/top-images?limit={limit}").json())
+
+def cmd_distinct_images(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/distinct-images").json())
