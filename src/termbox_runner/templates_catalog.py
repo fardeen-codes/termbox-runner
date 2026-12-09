@@ -554,3 +554,5 @@ TEMPLATES["pytest-timeout"] = BenchmarkTemplate(id="pytest-timeout", name="Pytes
 TEMPLATES["pytest-mock"] = BenchmarkTemplate(id="pytest-mock", name="Pytest Mock Harness", category="Testing", description="Runs unit tests using pytest-mock mocker fixture.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Mock OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["pytest-freezegun"] = BenchmarkTemplate(id="pytest-freezegun", name="Pytest FreezeGun Time", category="Testing", description="Runs deterministic time-travel tests with freezegun.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo FreezeGun OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["pytest-httpx"] = BenchmarkTemplate(id="pytest-httpx", name="Pytest HTTPX Mock", category="Testing", description="Tests async HTTPX clients with mocked responses.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo HTTPX OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
