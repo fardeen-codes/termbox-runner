@@ -875,3 +875,7 @@ def format_github_output_vars(manifest: RunManifest) -> str:
 def format_gitlab_dotenv_artifact(manifest: RunManifest) -> str:
     """Format GitLab CI reports:dotenv key-value pairs."""
     return f"RUN_ID={manifest.run_id}\nEXIT_CODE={manifest.exit_code}\nDURATION_MS={manifest.duration_ms:.2f}"
+
+def format_buildbot_log_header(step_name: str, run_id: str) -> str:
+    """Format Buildbot log header banner."""
+    return f"=== [Buildbot] {step_name} ({run_id}) ==="
