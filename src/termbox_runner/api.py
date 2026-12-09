@@ -1206,3 +1206,8 @@ async def get_status_counts_endpoint(storage: RunStorage = Depends(get_storage_d
 async def get_run_children_endpoint(run_id: str, storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import query_children_of_run
     return {"parent_run_id": run_id, "children": await query_children_of_run(storage, run_id)}
+
+@app.get("/stats/passing-avg")
+async def get_passing_avg_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import get_avg_passing_duration_ms
+    return {"avg_passing_ms": await get_avg_passing_duration_ms(storage)}
