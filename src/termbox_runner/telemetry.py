@@ -583,3 +583,7 @@ def calculate_midrange_latency(durations: list[float]) -> float:
     if not durations:
         return 0.0
     return (min(durations) + max(durations)) / 2.0
+
+def calculate_total_duration_ms(durations: list[float]) -> float:
+    """Return total cumulative duration in milliseconds."""
+    return sum(durations)
