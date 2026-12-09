@@ -1092,3 +1092,8 @@ def detect_ssl_cert_verify_failed(output: str) -> bool:
 def detect_tls_handshake_timeout(output: str) -> bool:
     """Detect TLS handshake timeout."""
     return "tls handshake timeout" in output.lower()
+
+def detect_docker_daemon_unreachable(output: str) -> bool:
+    """Detect unreachable Docker daemon socket error."""
+    low = output.lower()
+    return "cannot connect to the docker daemon" in low or "is the docker daemon running" in low
