@@ -600,3 +600,7 @@ def is_valid_ulimit_rtprio(rtprio: int) -> bool:
 def get_tcp_syncookies_sysctl() -> tuple[str, str]:
     """Return safe TCP syncookies sysctl key-value pair."""
     return "net.ipv4.tcp_syncookies", "1"
+
+def is_valid_somaxconn(val: int) -> bool:
+    """Validate net.core.somaxconn value [128, 65535]."""
+    return 128 <= val <= 65535
