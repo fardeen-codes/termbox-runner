@@ -918,3 +918,7 @@ def format_ansi_red(text: str) -> str:
 def format_ansi_yellow(text: str) -> str:
     """Wrap text in ANSI yellow escape codes."""
     return f"\033[33m{text}\033[0m"
+
+def format_ansi_cyan(text: str) -> str:
+    """Wrap text in ANSI cyan escape codes."""
+    return f"\033[36m{text}\033[0m"
