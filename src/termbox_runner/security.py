@@ -740,3 +740,7 @@ def is_rootless_uid(uid: int) -> bool:
 def is_rootless_gid(gid: int) -> bool:
     """Ensure container GID is non-zero (rootless)."""
     return gid > 0
+
+def clamp_timeout_seconds(timeout_s: float, min_s: float = 1.0, max_s: float = 600.0) -> float:
+    """Clamp container execution timeout within [min_s, max_s]."""
+    return max(min_s, min(max_s, timeout_s))
