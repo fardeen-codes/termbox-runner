@@ -1105,3 +1105,7 @@ def detect_docker_oom_killed_flag(output: str) -> bool:
 def detect_docker_no_such_image(output: str) -> bool:
     """Detect Docker No such image error."""
     return "no such image:" in output.lower()
+
+def detect_docker_port_allocated(output: str) -> bool:
+    """Detect Docker port is already allocated error."""
+    return "port is already allocated" in output.lower()
