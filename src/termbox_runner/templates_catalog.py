@@ -592,3 +592,5 @@ TEMPLATES["rust-deny"] = BenchmarkTemplate(id="rust-deny", name="Cargo Deny Supp
 TEMPLATES["rust-udeps"] = BenchmarkTemplate(id="rust-udeps", name="Cargo Udeps Unused Deps", category="Linting", description="Finds unused dependencies in Cargo.toml.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["rust-nextest"] = BenchmarkTemplate(id="rust-nextest", name="Cargo Nextest Runner", category="Testing", description="Runs Rust tests with cargo-nextest.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["rust-llvm-cov"] = BenchmarkTemplate(id="rust-llvm-cov", name="Cargo LLVM Coverage", category="Testing", description="Generates LLVM source-based coverage for Rust.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
