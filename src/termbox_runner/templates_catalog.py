@@ -578,3 +578,5 @@ TEMPLATES["node-depcheck"] = BenchmarkTemplate(id="node-depcheck", name="Depchec
 TEMPLATES["node-swc-build"] = BenchmarkTemplate(id="node-swc-build", name="SWC TypeScript Transpiler", category="JavaScript", description="Compiles TypeScript using Rust-based SWC.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["go-staticcheck"] = BenchmarkTemplate(id="go-staticcheck", name="Go Staticcheck Analyzer", category="Go", description="Runs staticcheck rules on Go packages.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["go-govulncheck"] = BenchmarkTemplate(id="go-govulncheck", name="Go Vulnerability Check", category="Security", description="Scans Go dependencies with govulncheck.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
