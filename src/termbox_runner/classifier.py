@@ -1121,3 +1121,8 @@ def detect_git_detached_head(output: str) -> bool:
 def detect_npm_eresolve_conflict(output: str) -> bool:
     """Detect npm ERR! code ERESOLVE dependency tree conflict."""
     return "eresolve unable to resolve dependency tree" in output.lower() or "code eresolve" in output.lower()
+
+def detect_npm_missing_package_json(output: str) -> bool:
+    """Detect npm ENOENT missing package.json."""
+    low = output.lower()
+    return "enoent" in low and "package.json" in low
