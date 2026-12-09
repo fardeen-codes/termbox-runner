@@ -829,3 +829,8 @@ def format_syslog_rfc5424(manifest: RunManifest, app_name: str = "termbox") -> s
     """Format concise RFC 5424 syslog line."""
     pri = 14 if manifest.exit_code == 0 else 11
     return f"<{pri}>1 - - {app_name} - {manifest.run_id} - exit={manifest.exit_code} duration_ms={manifest.duration_ms:.1f}"
+
+def format_cef_log_line(manifest: RunManifest) -> str:
+    """Format ArcSight Common Event Format (CEF) log line."""
+    sev = 2 if manifest.exit_code == 0 else 7
+    return f"CEF:0|Termbox|Runner|1.0|{manifest.exit_code}|TaskRun|{sev}|externalId={manifest.run_id}"
