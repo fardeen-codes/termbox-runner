@@ -608,3 +608,7 @@ def is_valid_somaxconn(val: int) -> bool:
 def is_valid_unprivileged_port_start(port: int) -> bool:
     """Validate net.ipv4.ip_unprivileged_port_start [0, 65535]."""
     return 0 <= port <= 65535
+
+def format_cgroup_pids_max(pids: int) -> str:
+    """Format cgroup v2 pids.max value."""
+    return str(pids) if pids > 0 else "max"
