@@ -675,3 +675,7 @@ def build_otel_resource_attrs(service_name: str = "termbox-runner", version: str
 def map_exit_code_to_otel_status(exit_code: int) -> str:
     """Map container exit code to OTEL StatusCode ('OK' or 'ERROR')."""
     return "OK" if exit_code == 0 else "ERROR"
+
+def format_prometheus_summary_totals(metric_name: str, durations: list[float]) -> str:
+    """Format Prometheus _sum and _count lines for durations."""
+    return f"{metric_name}_sum {sum(durations):.3f}\n{metric_name}_count {len(durations)}\n"
