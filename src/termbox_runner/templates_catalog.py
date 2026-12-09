@@ -606,3 +606,5 @@ TEMPLATES["java-jacoco"] = BenchmarkTemplate(id="java-jacoco", name="JaCoCo Java
 TEMPLATES["kotlin-ktlint"] = BenchmarkTemplate(id="kotlin-ktlint", name="Ktlint Kotlin Formatter", category="JVM", description="Checks Kotlin code style with ktlint.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=20.0)))
 
 TEMPLATES["kotlin-detekt"] = BenchmarkTemplate(id="kotlin-detekt", name="Detekt Kotlin Analyzer", category="JVM", description="Runs static code analysis on Kotlin sources.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["ruby-brakeman"] = BenchmarkTemplate(id="ruby-brakeman", name="Brakeman Rails Security", category="Security", description="Scans Ruby on Rails apps for vulnerabilities.", task=TaskSubmission(image="ruby:3.3-alpine", main_cmd="ruby -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
