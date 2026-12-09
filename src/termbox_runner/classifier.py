@@ -1068,3 +1068,8 @@ def detect_http_429_rate_limit(output: str) -> bool:
     """Detect HTTP 429 Too Many Requests in logs."""
     low = output.lower()
     return "429 too many requests" in low or "status_code=429" in low or "http 429" in low
+
+def detect_http_502_bad_gateway(output: str) -> bool:
+    """Detect HTTP 502 Bad Gateway error."""
+    low = output.lower()
+    return "502 bad gateway" in low or "status_code=502" in low
