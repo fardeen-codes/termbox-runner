@@ -656,3 +656,8 @@ def is_high_risk_syscall(syscall: str) -> bool:
     """Identify high-risk syscalls like ptrace, kexec_load, mount, reboot."""
     risky = {"ptrace", "kexec_load", "mount", "umount2", "reboot", "swapon", "swapoff", "init_module"}
     return syscall.lower() in risky
+
+def is_valid_octal_mode(mode: str) -> bool:
+    """Validate POSIX octal file mode string (e.g. '1777', '0755')."""
+    import re
+    return bool(re.match(r"^[0-7]{3,4}$", mode.strip()))
