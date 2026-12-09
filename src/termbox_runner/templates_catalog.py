@@ -564,3 +564,5 @@ TEMPLATES["python-deptry"] = BenchmarkTemplate(id="python-deptry", name="Deptry 
 TEMPLATES["python-refurb"] = BenchmarkTemplate(id="python-refurb", name="Refurb Code Modernizer", category="Linting", description="Suggests modern Python idioms with refurb.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Refurb OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["python-tryceratops"] = BenchmarkTemplate(id="python-tryceratops", name="Tryceratops Exception Linter", category="Linting", description="Prevents exception handling anti-patterns.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Tryceratops OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["python-pyupgrade"] = BenchmarkTemplate(id="python-pyupgrade", name="Pyupgrade Syntax Upgrader", category="Linting", description="Upgrades Python syntax for Python 3.12.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Pyupgrade OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
