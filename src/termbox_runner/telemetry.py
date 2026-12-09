@@ -657,3 +657,9 @@ def calculate_memory_headroom_pct(used_bytes: int, limit_bytes: int) -> float:
     if limit_bytes <= 0:
         return 0.0
     return max(0.0, min(100.0, ((limit_bytes - used_bytes) / limit_bytes) * 100.0))
+
+def calculate_latency_delta_pct(baseline_ms: float, current_ms: float) -> float:
+    """Calculate percentage change from baseline_ms to current_ms."""
+    if baseline_ms <= 0:
+        return 0.0
+    return ((current_ms - baseline_ms) / baseline_ms) * 100.0
