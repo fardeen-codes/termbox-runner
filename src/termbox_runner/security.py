@@ -604,3 +604,7 @@ def get_tcp_syncookies_sysctl() -> tuple[str, str]:
 def is_valid_somaxconn(val: int) -> bool:
     """Validate net.core.somaxconn value [128, 65535]."""
     return 128 <= val <= 65535
+
+def is_valid_unprivileged_port_start(port: int) -> bool:
+    """Validate net.ipv4.ip_unprivileged_port_start [0, 65535]."""
+    return 0 <= port <= 65535
