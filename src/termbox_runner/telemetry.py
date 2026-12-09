@@ -641,3 +641,9 @@ def calculate_cumulative_durations(durations: list[float]) -> list[float]:
         acc += d
         out.append(acc)
     return out
+
+def calculate_bytes_per_second(total_bytes: int, duration_ms: float) -> float:
+    """Calculate I/O throughput in bytes per second."""
+    if duration_ms <= 0:
+        return 0.0
+    return total_bytes / (duration_ms / 1000.0)
