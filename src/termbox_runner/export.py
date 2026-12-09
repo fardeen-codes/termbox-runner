@@ -847,3 +847,7 @@ def format_html_table_row(manifest: RunManifest) -> str:
 def format_rst_summary_line(manifest: RunManifest) -> str:
     """Format reStructuredText bullet item for run manifest."""
     return f"* ``{manifest.run_id}``: exit ``{manifest.exit_code}`` ({manifest.duration_ms:.1f}ms)"
+
+def format_asciidoc_bullet(manifest: RunManifest) -> str:
+    """Format AsciiDoc bullet line for run manifest."""
+    return f"* `{manifest.run_id}` — exit `{manifest.exit_code}` ({manifest.duration_ms:.1f}ms)"
