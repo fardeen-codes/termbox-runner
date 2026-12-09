@@ -756,3 +756,8 @@ def clamp_cpu_count(cpus: float, min_cpus: float = 0.1, max_cpus: float = 16.0) 
 def is_valid_label_count(labels: dict[str, str], max_labels: int = 64) -> bool:
     """Ensure container label count does not exceed max_labels."""
     return len(labels) <= max_labels
+
+def is_valid_annotation_key(key: str) -> bool:
+    """Validate reverse-DNS or alphanumeric annotation key."""
+    import re
+    return bool(re.match(r"^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,127}$", key))
