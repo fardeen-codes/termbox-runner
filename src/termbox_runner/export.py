@@ -887,3 +887,7 @@ def generate_concourse_metadata(manifest: RunManifest) -> list[dict[str, str]]:
         {"name": "exit_code", "value": str(manifest.exit_code)},
         {"name": "duration_ms", "value": f"{manifest.duration_ms:.2f}"},
     ]
+
+def generate_tekton_result_json(manifest: RunManifest) -> dict:
+    """Construct Tekton Pipelines TaskRun result summary."""
+    return {"run_id": manifest.run_id, "exit_code": str(manifest.exit_code), "duration_ms": f"{manifest.duration_ms:.2f}"}
