@@ -1163,3 +1163,7 @@ def detect_ts_implicit_any(output: str) -> bool:
 def detect_java_no_such_method(output: str) -> bool:
     """Detect Java NoSuchMethodError."""
     return "java.lang.nosuchmethoderror" in output.lower()
+
+def detect_java_no_class_def_found(output: str) -> bool:
+    """Detect Java NoClassDefFoundError."""
+    return "java.lang.noclassdeffounderror" in output.lower()
