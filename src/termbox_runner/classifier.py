@@ -1063,3 +1063,8 @@ def detect_sqlalchemy_operational_error(output: str) -> bool:
 def detect_sqlalchemy_integrity_error(output: str) -> bool:
     """Detect SQLAlchemy IntegrityError."""
     return "sqlalchemy.exc.integrityerror" in output.lower()
+
+def detect_http_429_rate_limit(output: str) -> bool:
+    """Detect HTTP 429 Too Many Requests in logs."""
+    low = output.lower()
+    return "429 too many requests" in low or "status_code=429" in low or "http 429" in low
