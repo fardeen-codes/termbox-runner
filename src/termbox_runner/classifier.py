@@ -1187,3 +1187,8 @@ def detect_emfile_too_many_open_files(output: str) -> bool:
     """Detect EMFILE too many open files error."""
     low = output.lower()
     return "too many open files" in low or "emfile" in low
+
+def detect_eaddrinuse_error(output: str) -> bool:
+    """Detect EADDRINUSE address already in use."""
+    low = output.lower()
+    return "address already in use" in low or "eaddrinuse" in low
