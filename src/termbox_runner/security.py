@@ -732,3 +732,7 @@ def get_readonly_paths_defaults() -> list[str]:
 def get_masked_paths_defaults() -> list[str]:
     """Return standard Linux kernel paths masked in sandboxed containers."""
     return ["/proc/acpi", "/proc/kcore", "/proc/keys", "/proc/timer_list", "/sys/firmware"]
+
+def is_rootless_uid(uid: int) -> bool:
+    """Ensure container UID is non-zero (rootless)."""
+    return uid > 0
