@@ -536,3 +536,7 @@ def cmd_replay_stats(server_url: str):
 def cmd_output_bytes(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/output-bytes").json())
+
+def cmd_slower_than(server_url: str, threshold_ms: float = 1000.0):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get(f"/runs/filter/slower-than?threshold_ms={threshold_ms}").json())
