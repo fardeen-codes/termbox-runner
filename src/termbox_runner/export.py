@@ -744,3 +744,7 @@ def format_influxdb_line_protocol(manifest: RunManifest, measurement: str = "ter
 def format_graphite_metric(metric_path: str, value: float, timestamp_s: int) -> str:
     """Format Graphite plaintext protocol line."""
     return f"{metric_path} {value} {timestamp_s}"
+
+def format_statsd_timing(bucket: str, duration_ms: float) -> str:
+    """Format StatsD timer metric string."""
+    return f"{bucket}:{duration_ms:.2f}|ms"
