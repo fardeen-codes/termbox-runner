@@ -1059,3 +1059,7 @@ def detect_fastapi_http_exception(output: str) -> bool:
 def detect_sqlalchemy_operational_error(output: str) -> bool:
     """Detect SQLAlchemy OperationalError."""
     return "sqlalchemy.exc.operationalerror" in output.lower()
+
+def detect_sqlalchemy_integrity_error(output: str) -> bool:
+    """Detect SQLAlchemy IntegrityError."""
+    return "sqlalchemy.exc.integrityerror" in output.lower()
