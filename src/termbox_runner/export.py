@@ -824,3 +824,8 @@ def format_victoriametrics_json_line(metric_name: str, value: float, run_id: str
     """Format VictoriaMetrics /api/v1/import JSON line."""
     import json
     return json.dumps({"metric": {"__name__": metric_name, "run_id": run_id}, "values": [value]})
+
+def format_syslog_rfc5424(manifest: RunManifest, app_name: str = "termbox") -> str:
+    """Format concise RFC 5424 syslog line."""
+    pri = 14 if manifest.exit_code == 0 else 11
+    return f"<{pri}>1 - - {app_name} - {manifest.run_id} - exit={manifest.exit_code} duration_ms={manifest.duration_ms:.1f}"
