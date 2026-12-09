@@ -620,3 +620,7 @@ def format_cgroup_memory_max(mem_bytes: int) -> str:
 def format_cgroup_swap_max(swap_bytes: int) -> str:
     """Format cgroup v2 memory.swap.max value."""
     return str(swap_bytes) if swap_bytes >= 0 else "max"
+
+def is_valid_cgroup_io_weight(weight: int) -> bool:
+    """Validate cgroup v2 io.weight [1, 10000]."""
+    return 1 <= weight <= 10000
