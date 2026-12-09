@@ -801,3 +801,12 @@ def generate_loki_push_payload(manifest: RunManifest, timestamp_ns: str = "0") -
             "values": [[timestamp_ns, f"exit_code={manifest.exit_code} duration_ms={manifest.duration_ms:.2f}"]],
         }]
     }
+
+def generate_newrelic_event(manifest: RunManifest) -> dict:
+    """Construct New Relic Insights custom event dictionary."""
+    return {
+        "eventType": "TermboxRun",
+        "runId": manifest.run_id,
+        "exitCode": manifest.exit_code,
+        "durationMs": manifest.duration_ms,
+    }
