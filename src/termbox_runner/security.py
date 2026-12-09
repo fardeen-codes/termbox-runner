@@ -637,3 +637,8 @@ def is_allowed_image_registry(image: str, allowed_registries: list[str]) -> bool
     if "." not in registry and ":" not in registry:
         return "docker.io" in allowed_registries
     return registry in allowed_registries
+
+def is_valid_image_tag(tag: str) -> bool:
+    """Validate OCI image tag format."""
+    import re
+    return bool(re.match(r"^[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}$", tag))
