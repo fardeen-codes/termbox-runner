@@ -720,3 +720,7 @@ def is_blocked_cap_add(cap: str) -> bool:
     """Block adding dangerous capabilities like ALL, SYS_ADMIN, NET_RAW."""
     blocked = {"ALL", "CAP_ALL", "SYS_ADMIN", "CAP_SYS_ADMIN", "SYS_PTRACE", "CAP_SYS_PTRACE"}
     return cap.upper() in blocked
+
+def is_valid_device_path(dev_path: str) -> bool:
+    """Validate Linux device path starts with /dev/."""
+    return dev_path.startswith("/dev/") and len(dev_path) > 5 and ".." not in dev_path
