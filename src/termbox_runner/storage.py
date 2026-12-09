@@ -1177,3 +1177,10 @@ async def get_total_stdout_bytes(storage) -> int:
     async with conn.execute("SELECT COALESCE(SUM(LENGTH(combined_stdout)), 0) FROM runs") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def get_total_stderr_bytes(storage) -> int:
+    """Return total character/byte length of stored stderr across all runs."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COALESCE(SUM(LENGTH(combined_stderr)), 0) FROM runs") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
