@@ -380,3 +380,55 @@ def test_batch_253_pr_comments_and_metric_protocols():
     assert '"__name__":"dur"' in format_victoriametrics_json_line("dur", 1.0, "r1")
     assert "<14>1" in format_syslog_rfc5424(m)
     assert "CEF:0|Termbox|Runner|1.0|0|" in format_cef_log_line(m)
+
+
+def test_batch_253_markup_ci_and_ansi_formatters():
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.export import (
+        format_markdown_badge,
+        format_html_table_row,
+        format_rst_summary_line,
+        format_asciidoc_bullet,
+        format_org_table_row,
+        format_toml_run_metadata,
+        format_ini_run_metadata,
+        format_dotenv_run_vars,
+        format_github_output_vars,
+        format_gitlab_dotenv_artifact,
+        format_buildbot_log_header,
+        generate_concourse_metadata,
+        generate_tekton_result_json,
+        generate_argo_output_params,
+        format_harness_output_var,
+        format_semaphore_artifact_push,
+        format_travis_ansi_green,
+        format_ansi_red,
+        format_ansi_yellow,
+        format_ansi_cyan,
+    )
+    m = RunManifest(
+        run_id="run-253-ci",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=0,
+        duration_ms=12.5,
+    )
+    assert format_markdown_badge("CI", "https://x/b.svg", "https://x") == "[![CI](https://x/b.svg)](https://x)"
+    assert "<tr><td>run-253-ci</td>" in format_html_table_row(m)
+    assert "``run-253-ci``" in format_rst_summary_line(m)
+    assert "`run-253-ci`" in format_asciidoc_bullet(m)
+    assert "| run-253-ci |" in format_org_table_row(m)
+    assert 'id = "run-253-ci"' in format_toml_run_metadata(m)
+    assert "[run-253-ci]" in format_ini_run_metadata(m)
+    assert "TERMBOX_RUN_ID=run-253-ci" in format_dotenv_run_vars(m)
+    assert "run_id=run-253-ci" in format_github_output_vars(m)
+    assert "RUN_ID=run-253-ci" in format_gitlab_dotenv_artifact(m)
+    assert "[Buildbot] test (run-253-ci)" in format_buildbot_log_header("test", "run-253-ci")
+    assert generate_concourse_metadata(m)[0]["value"] == "run-253-ci"
+    assert generate_tekton_result_json(m)["exit_code"] == "0"
+    assert generate_argo_output_params(m)[0]["value"] == "run-253-ci"
+    assert format_harness_output_var("K", "V") == "K=V"
+    assert format_semaphore_artifact_push("out.xml") == "artifact push job out.xml"
+    assert "\033[32m" in format_travis_ansi_green("ok")
+    assert "\033[31m" in format_ansi_red("err")
+    assert "\033[33m" in format_ansi_yellow("warn")
+    assert "\033[36m" in format_ansi_cyan("info")
