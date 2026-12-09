@@ -1155,3 +1155,7 @@ def detect_go_unused_variable(output: str) -> bool:
 def detect_ts_property_missing(output: str) -> bool:
     """Detect TypeScript TS2339 error."""
     return "ts2339" in output.lower() or "does not exist on type" in output.lower()
+
+def detect_ts_implicit_any(output: str) -> bool:
+    """Detect TypeScript TS7006 implicit any parameter error."""
+    return "ts7006" in output.lower() or "implicitly has an 'any' type" in output.lower()
