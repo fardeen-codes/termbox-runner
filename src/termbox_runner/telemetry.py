@@ -647,3 +647,7 @@ def calculate_bytes_per_second(total_bytes: int, duration_ms: float) -> float:
     if duration_ms <= 0:
         return 0.0
     return total_bytes / (duration_ms / 1000.0)
+
+def format_bytes_mb(num_bytes: int) -> str:
+    """Format byte count as human-readable MB string."""
+    return f"{num_bytes / (1024 * 1024):.2f}MB"
