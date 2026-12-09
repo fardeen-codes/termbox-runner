@@ -724,3 +724,7 @@ def is_blocked_cap_add(cap: str) -> bool:
 def is_valid_device_path(dev_path: str) -> bool:
     """Validate Linux device path starts with /dev/."""
     return dev_path.startswith("/dev/") and len(dev_path) > 5 and ".." not in dev_path
+
+def get_readonly_paths_defaults() -> list[str]:
+    """Return standard Linux kernel paths masked as read-only."""
+    return ["/proc/bus", "/proc/fs", "/proc/irq", "/proc/sys", "/proc/sysrq-trigger"]
