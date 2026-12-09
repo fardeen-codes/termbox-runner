@@ -1260,3 +1260,15 @@ async def get_runs_slower_than_endpoint(threshold_ms: float = 1000.0, limit: int
 async def get_runs_faster_than_endpoint(threshold_ms: float = 1000.0, limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import query_runs_faster_than
     return {"threshold_ms": threshold_ms, "run_ids": await query_runs_faster_than(storage, threshold_ms, limit)}
+
+@app.get("/stats/burn-rate")
+async def get_burn_rate_endpoint(budget_pct: float = 1.0, storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    failures = sum(1 for r in runs if r.exit_code != 0)
+    from termbox_runner.telemetry import calculate_error_rate_percentage, calculate_slo_burn_rate, calculate_error_budget_remaining_pct
+    err_pct = calculate_error_rate_percentage(failures, len(runs))
+    return {
+        "error_rate_pct": err_pct,
+        "burn_rate": calculate_slo_burn_rate(err_pct, budget_pct),
+        "budget_remaining_pct": calculate_error_budget_remaining_pct(err_pct, budget_pct),
+    }
