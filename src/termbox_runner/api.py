@@ -1227,3 +1227,9 @@ async def get_distinct_images_endpoint(storage: RunStorage = Depends(get_storage
     from termbox_runner.storage import list_distinct_images
     imgs = await list_distinct_images(storage)
     return {"images": imgs, "count": len(imgs)}
+
+@app.get("/stats/distinct-failure-modes")
+async def get_distinct_failure_modes_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import list_distinct_failure_modes
+    modes = await list_distinct_failure_modes(storage)
+    return {"failure_modes": modes, "count": len(modes)}
