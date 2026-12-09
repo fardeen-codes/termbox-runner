@@ -665,3 +665,12 @@ def is_valid_octal_mode(mode: str) -> bool:
 def has_path_traversal(path: str) -> bool:
     """Detect '..' traversal components in mount or workdir paths."""
     return ".." in path.replace("\\", "/").split("/")
+
+def is_valid_ipv6_dns(ip: str) -> bool:
+    """Validate IPv6 address using ipaddress module."""
+    import ipaddress
+    try:
+        ipaddress.IPv6Address(ip)
+        return True
+    except ValueError:
+        return False
