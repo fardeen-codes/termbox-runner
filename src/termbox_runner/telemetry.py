@@ -563,3 +563,10 @@ def calculate_p40(durations: list[float]) -> float:
         return 0.0
     s = sorted(durations)
     return s[int(len(s) * 0.40)]
+
+def calculate_p60(durations: list[float]) -> float:
+    """Calculate 60th percentile duration."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[int(len(s) * 0.60)]
