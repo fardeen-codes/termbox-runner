@@ -1250,3 +1250,8 @@ async def get_output_bytes_endpoint(storage: RunStorage = Depends(get_storage_de
         "stdout_bytes": await get_total_stdout_bytes(storage),
         "stderr_bytes": await get_total_stderr_bytes(storage),
     }
+
+@app.get("/runs/filter/slower-than")
+async def get_runs_slower_than_endpoint(threshold_ms: float = 1000.0, limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import query_runs_slower_than
+    return {"threshold_ms": threshold_ms, "run_ids": await query_runs_slower_than(storage, threshold_ms, limit)}
