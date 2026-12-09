@@ -707,3 +707,7 @@ def is_valid_env_value_size(value: str, max_bytes: int = 32768) -> bool:
 def is_valid_env_count(env: dict[str, str], max_vars: int = 128) -> bool:
     """Ensure total environment variables do not exceed max_vars."""
     return len(env) <= max_vars
+
+def is_valid_command_length(cmd: str, max_len: int = 16384) -> bool:
+    """Ensure container command string does not exceed max_len."""
+    return 0 < len(cmd) <= max_len
