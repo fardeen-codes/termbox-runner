@@ -736,3 +736,7 @@ def format_prometheus_gauge_line(metric_name: str, value: float, labels: dict[st
 def append_openmetrics_eof(body: str) -> str:
     """Append required # EOF sentinel to OpenMetrics exposition text."""
     return body.rstrip("\n") + "\n# EOF\n"
+
+def format_influxdb_line_protocol(manifest: RunManifest, measurement: str = "termbox_runs") -> str:
+    """Format run manifest as InfluxDB line protocol point."""
+    return f"{measurement},run_id={manifest.run_id} exit_code={manifest.exit_code}i,duration_ms={manifest.duration_ms:.2f}"
