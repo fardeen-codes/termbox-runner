@@ -626,3 +626,5 @@ TEMPLATES["checkov-iac"] = BenchmarkTemplate(id="checkov-iac", name="Checkov IaC
 TEMPLATES["kubeconform-check"] = BenchmarkTemplate(id="kubeconform-check", name="Kubeconform K8s Validator", category="Infra", description="Validates Kubernetes YAML schemas.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Kubeconform OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["helm-lint"] = BenchmarkTemplate(id="helm-lint", name="Helm Chart Linter", category="Infra", description="Lints Helm charts for template errors.", task=TaskSubmission(image="alpine/helm:3.14", main_cmd="helm version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["jsonlint-check"] = BenchmarkTemplate(id="jsonlint-check", name="JSON Schema Linter", category="Linting", description="Validates JSON syntax and schema compliance.", task=TaskSubmission(image="python:3.12-slim", main_cmd="python -m json.tool --help >/dev/null && echo JSON OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
