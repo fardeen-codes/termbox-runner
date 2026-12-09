@@ -1310,3 +1310,10 @@ async def query_runs_slower_than(storage, threshold_ms: float, limit: int = 50) 
     async with conn.execute("SELECT run_id FROM runs WHERE duration_ms > ? ORDER BY duration_ms DESC LIMIT ?", (threshold_ms, limit)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def query_runs_faster_than(storage, threshold_ms: float, limit: int = 50) -> list[str]:
+    """Fetch run IDs whose duration_ms is below threshold_ms."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE duration_ms > 0 AND duration_ms < ? ORDER BY duration_ms ASC LIMIT ?", (threshold_ms, limit)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
