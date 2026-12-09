@@ -651,3 +651,9 @@ def calculate_bytes_per_second(total_bytes: int, duration_ms: float) -> float:
 def format_bytes_mb(num_bytes: int) -> str:
     """Format byte count as human-readable MB string."""
     return f"{num_bytes / (1024 * 1024):.2f}MB"
+
+def calculate_memory_headroom_pct(used_bytes: int, limit_bytes: int) -> float:
+    """Calculate remaining memory headroom percentage [0.0, 100.0]."""
+    if limit_bytes <= 0:
+        return 0.0
+    return max(0.0, min(100.0, ((limit_bytes - used_bytes) / limit_bytes) * 100.0))
