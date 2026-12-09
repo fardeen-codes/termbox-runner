@@ -834,3 +834,8 @@ def format_cef_log_line(manifest: RunManifest) -> str:
     """Format ArcSight Common Event Format (CEF) log line."""
     sev = 2 if manifest.exit_code == 0 else 7
     return f"CEF:0|Termbox|Runner|1.0|{manifest.exit_code}|TaskRun|{sev}|externalId={manifest.run_id}"
+
+def format_markdown_badge(alt: str, img_url: str, link_url: str = "") -> str:
+    """Format Markdown badge image or linked badge."""
+    img = f"![{alt}]({img_url})"
+    return f"[{img}]({link_url})" if link_url else img
