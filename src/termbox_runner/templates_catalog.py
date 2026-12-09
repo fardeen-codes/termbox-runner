@@ -570,3 +570,5 @@ TEMPLATES["python-pyupgrade"] = BenchmarkTemplate(id="python-pyupgrade", name="P
 TEMPLATES["node-biome"] = BenchmarkTemplate(id="node-biome", name="Biome Fast Formatter/Linter", category="JavaScript", description="Runs Biome lint and format checks on JS/TS.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["node-oxlint"] = BenchmarkTemplate(id="node-oxlint", name="Oxlint Rust JS Linter", category="JavaScript", description="Runs ultra-fast oxlint static analysis.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=10.0)))
+
+TEMPLATES["node-knip"] = BenchmarkTemplate(id="node-knip", name="Knip Unused Exports", category="JavaScript", description="Finds unused files, dependencies, and exports.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
