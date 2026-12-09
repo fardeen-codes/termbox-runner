@@ -318,3 +318,36 @@ async def test_batch_253_storage_status_and_output_counts(tmp_path):
     assert await get_max_replay_count(storage) == 0
     assert await get_total_replay_count(storage) == 0
     await storage.close()
+
+
+async def test_batch_253_storage_thresholds_and_fields(tmp_path):
+    from termbox_runner.storage import (
+        RunStorage,
+        count_runs_with_container_id,
+        count_runs_without_container_id,
+        list_distinct_task_ids,
+        count_distinct_task_ids,
+        get_avg_passing_duration_ms,
+        get_avg_failing_duration_ms,
+        query_runs_slower_than,
+        query_runs_faster_than,
+        get_run_exit_code,
+        get_run_duration_ms,
+        get_run_image,
+        query_top_images_by_count,
+    )
+    storage = RunStorage(str(tmp_path / "batch253_2.db"))
+    await storage.init_db()
+    assert await count_runs_with_container_id(storage) == 0
+    assert await count_runs_without_container_id(storage) == 0
+    assert await list_distinct_task_ids(storage) == []
+    assert await count_distinct_task_ids(storage) == 0
+    assert await get_avg_passing_duration_ms(storage) == 0.0
+    assert await get_avg_failing_duration_ms(storage) == 0.0
+    assert await query_runs_slower_than(storage, 100.0) == []
+    assert await query_runs_faster_than(storage, 100.0) == []
+    assert await get_run_exit_code(storage, "missing") is None
+    assert await get_run_duration_ms(storage, "missing") is None
+    assert await get_run_image(storage, "missing") is None
+    assert await query_top_images_by_count(storage) == []
+    await storage.close()
