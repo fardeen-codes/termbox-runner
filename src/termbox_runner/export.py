@@ -752,3 +752,18 @@ def format_statsd_timing(bucket: str, duration_ms: float) -> str:
 def format_statsd_counter(bucket: str, count: int = 1) -> str:
     """Format StatsD counter metric string."""
     return f"{bucket}:{count}|c"
+
+def generate_cloudwatch_emf_payload(manifest: RunManifest, namespace: str = "TermboxRunner") -> dict:
+    """Construct AWS CloudWatch EMF JSON log payload."""
+    return {
+        "_aws": {
+            "CloudWatchMetrics": [{
+                "Namespace": namespace,
+                "Dimensions": [["RunId"]],
+                "Metrics": [{"Name": "DurationMs", "Unit": "Milliseconds"}],
+            }]
+        },
+        "RunId": manifest.run_id,
+        "DurationMs": manifest.duration_ms,
+        "ExitCode": manifest.exit_code,
+    }
