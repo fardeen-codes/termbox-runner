@@ -588,3 +588,5 @@ TEMPLATES["go-errcheck"] = BenchmarkTemplate(id="go-errcheck", name="Go Errcheck
 TEMPLATES["go-gofumpt"] = BenchmarkTemplate(id="go-gofumpt", name="Gofumpt Strict Formatter", category="Linting", description="Checks strict Go formatting with gofumpt.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["rust-deny"] = BenchmarkTemplate(id="rust-deny", name="Cargo Deny Supply Chain", category="Security", description="Checks licenses, bans, and advisories with cargo-deny.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["rust-udeps"] = BenchmarkTemplate(id="rust-udeps", name="Cargo Udeps Unused Deps", category="Linting", description="Finds unused dependencies in Cargo.toml.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
