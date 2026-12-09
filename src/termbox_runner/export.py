@@ -767,3 +767,12 @@ def generate_cloudwatch_emf_payload(manifest: RunManifest, namespace: str = "Ter
         "DurationMs": manifest.duration_ms,
         "ExitCode": manifest.exit_code,
     }
+
+def generate_sentry_breadcrumb(manifest: RunManifest) -> dict:
+    """Construct Sentry breadcrumb dictionary for a task run."""
+    return {
+        "category": "termbox.run",
+        "message": f"Run {manifest.run_id} exited {manifest.exit_code}",
+        "level": "info" if manifest.exit_code == 0 else "error",
+        "data": {"duration_ms": manifest.duration_ms},
+    }
