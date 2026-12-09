@@ -1226,3 +1226,10 @@ async def query_run_ids_by_failure_mode(storage, mode: str, limit: int = 50) -> 
     async with conn.execute("SELECT run_id FROM runs WHERE failure_mode = ? ORDER BY created_at DESC LIMIT ?", (mode, limit)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def count_runs_by_command_prefix(storage, prefix: str) -> int:
+    """Count runs whose main_cmd starts with prefix."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE main_cmd LIKE ?", (f"{prefix}%",)) as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
