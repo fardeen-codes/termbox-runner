@@ -314,3 +314,33 @@ async def test_batch_33_telemetry_export_and_storage(tmp_path):
     assert await query_children_of_run(storage, "root-1") == []
     assert await count_distinct_images(storage) == 0
     await storage.close()
+
+
+def test_batch_253_percentiles_and_means():
+    from termbox_runner.telemetry import (
+        calculate_p05,
+        calculate_p20,
+        calculate_p40,
+        calculate_p60,
+        calculate_p80,
+        calculate_p995,
+        calculate_midrange_latency,
+        calculate_total_duration_ms,
+        calculate_rms_latency,
+        calculate_contraharmonic_mean,
+        calculate_z_score,
+        is_z_score_outlier,
+    )
+    vals = [float(i * 10) for i in range(1, 11)]
+    assert calculate_p05(vals) == 10.0
+    assert calculate_p20(vals) == 30.0
+    assert calculate_p40(vals) == 50.0
+    assert calculate_p60(vals) == 70.0
+    assert calculate_p80(vals) == 90.0
+    assert calculate_p995(vals) == 100.0
+    assert calculate_midrange_latency(vals) == 55.0
+    assert calculate_total_duration_ms(vals) == 550.0
+    assert calculate_rms_latency([3.0, 4.0]) == (12.5 ** 0.5)
+    assert calculate_contraharmonic_mean([2.0, 4.0]) == 20.0 / 6.0
+    assert calculate_z_score(55.0, vals) == 0.0
+    assert is_z_score_outlier(1000.0, vals, 2.0) is True
