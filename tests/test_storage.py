@@ -283,3 +283,38 @@ async def test_batch_154_storage_aggregates_and_lineage(tmp_path):
     assert await get_newest_run_timestamp(storage) is None
     assert await count_runs_since(storage, "2020-01-01") == 0
     await storage.close()
+
+
+async def test_batch_253_storage_status_and_output_counts(tmp_path):
+    from termbox_runner.storage import (
+        RunStorage,
+        get_total_stdout_bytes,
+        get_total_stderr_bytes,
+        count_queued_runs,
+        count_running_runs,
+        count_completed_runs,
+        count_cancelled_runs,
+        count_runs_with_failure_mode,
+        query_run_ids_by_failure_mode,
+        count_runs_by_command_prefix,
+        query_run_ids_by_command_prefix,
+        count_runs_with_replays,
+        get_max_replay_count,
+        get_total_replay_count,
+    )
+    storage = RunStorage(str(tmp_path / "batch253_1.db"))
+    await storage.init_db()
+    assert await get_total_stdout_bytes(storage) == 0
+    assert await get_total_stderr_bytes(storage) == 0
+    assert await count_queued_runs(storage) == 0
+    assert await count_running_runs(storage) == 0
+    assert await count_completed_runs(storage) == 0
+    assert await count_cancelled_runs(storage) == 0
+    assert await count_runs_with_failure_mode(storage, "PASSED") == 0
+    assert await query_run_ids_by_failure_mode(storage, "PASSED") == []
+    assert await count_runs_by_command_prefix(storage, "echo") == 0
+    assert await query_run_ids_by_command_prefix(storage, "echo") == []
+    assert await count_runs_with_replays(storage) == 0
+    assert await get_max_replay_count(storage) == 0
+    assert await get_total_replay_count(storage) == 0
+    await storage.close()
