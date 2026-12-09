@@ -1101,3 +1101,7 @@ def detect_docker_daemon_unreachable(output: str) -> bool:
 def detect_docker_oom_killed_flag(output: str) -> bool:
     """Detect OOMKilled=true in container inspection logs."""
     return "oomkilled=true" in output.lower() or "oomkilled: true" in output.lower()
+
+def detect_docker_no_such_image(output: str) -> bool:
+    """Detect Docker No such image error."""
+    return "no such image:" in output.lower()
