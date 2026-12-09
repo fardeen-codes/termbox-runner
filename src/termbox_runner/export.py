@@ -891,3 +891,10 @@ def generate_concourse_metadata(manifest: RunManifest) -> list[dict[str, str]]:
 def generate_tekton_result_json(manifest: RunManifest) -> dict:
     """Construct Tekton Pipelines TaskRun result summary."""
     return {"run_id": manifest.run_id, "exit_code": str(manifest.exit_code), "duration_ms": f"{manifest.duration_ms:.2f}"}
+
+def generate_argo_output_params(manifest: RunManifest) -> list[dict[str, str]]:
+    """Construct Argo Workflows output.parameters list."""
+    return [
+        {"name": "run-id", "value": manifest.run_id},
+        {"name": "exit-code", "value": str(manifest.exit_code)},
+    ]
