@@ -508,3 +508,7 @@ def cmd_status_counts(server_url: str):
 def cmd_replayed_runs(server_url: str, limit: int = 50):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get(f"/runs/replayed?limit={limit}").json())
+
+def cmd_passing_avg(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/passing-avg").json())
