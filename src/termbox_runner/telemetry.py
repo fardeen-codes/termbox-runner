@@ -610,3 +610,7 @@ def calculate_z_score(value: float, durations: list[float]) -> float:
     if std == 0.0:
         return 0.0
     return (value - mean) / std
+
+def is_z_score_outlier(value: float, durations: list[float], threshold: float = 3.0) -> bool:
+    """Check if sample z-score exceeds threshold."""
+    return abs(calculate_z_score(value, durations)) > threshold
