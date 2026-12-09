@@ -1289,3 +1289,10 @@ async def count_distinct_task_ids(storage) -> int:
     async with conn.execute("SELECT COUNT(DISTINCT task_id) FROM runs") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def get_avg_passing_duration_ms(storage) -> float:
+    """Return average execution duration for exit_code = 0 runs."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT AVG(duration_ms) FROM runs WHERE exit_code = 0 AND duration_ms IS NOT NULL") as cur:
+        row = await cur.fetchone()
+        return float(row[0]) if row and row[0] is not None else 0.0
