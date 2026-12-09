@@ -703,3 +703,7 @@ def is_private_ip(ip: str) -> bool:
 def is_valid_env_value_size(value: str, max_bytes: int = 32768) -> bool:
     """Ensure environment variable value does not exceed byte limit."""
     return len(value.encode("utf-8")) <= max_bytes
+
+def is_valid_env_count(env: dict[str, str], max_vars: int = 128) -> bool:
+    """Ensure total environment variables do not exceed max_vars."""
+    return len(env) <= max_vars
