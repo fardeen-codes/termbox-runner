@@ -587,3 +587,9 @@ def calculate_midrange_latency(durations: list[float]) -> float:
 def calculate_total_duration_ms(durations: list[float]) -> float:
     """Return total cumulative duration in milliseconds."""
     return sum(durations)
+
+def calculate_rms_latency(durations: list[float]) -> float:
+    """Calculate root mean square (RMS) latency."""
+    if not durations:
+        return 0.0
+    return (sum(d * d for d in durations) / len(durations)) ** 0.5
