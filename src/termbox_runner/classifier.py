@@ -1151,3 +1151,7 @@ def detect_go_unused_import(output: str) -> bool:
 def detect_go_unused_variable(output: str) -> bool:
     """Detect Go compiler declared and not used error."""
     return "declared and not used" in output.lower()
+
+def detect_ts_property_missing(output: str) -> bool:
+    """Detect TypeScript TS2339 error."""
+    return "ts2339" in output.lower() or "does not exist on type" in output.lower()
