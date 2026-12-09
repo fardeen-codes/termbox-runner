@@ -843,3 +843,7 @@ def format_markdown_badge(alt: str, img_url: str, link_url: str = "") -> str:
 def format_html_table_row(manifest: RunManifest) -> str:
     """Format HTML <tr> row for run summary table."""
     return f"<tr><td>{manifest.run_id}</td><td>{manifest.exit_code}</td><td>{manifest.duration_ms:.1f}ms</td></tr>"
+
+def format_rst_summary_line(manifest: RunManifest) -> str:
+    """Format reStructuredText bullet item for run manifest."""
+    return f"* ``{manifest.run_id}``: exit ``{manifest.exit_code}`` ({manifest.duration_ms:.1f}ms)"
