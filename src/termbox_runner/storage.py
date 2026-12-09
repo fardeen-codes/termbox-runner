@@ -1247,3 +1247,10 @@ async def count_runs_with_replays(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE replay_count > 0") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def get_max_replay_count(storage) -> int:
+    """Return highest replay_count across all runs."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COALESCE(MAX(replay_count), 0) FROM runs") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
