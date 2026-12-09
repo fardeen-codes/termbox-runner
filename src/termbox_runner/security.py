@@ -674,3 +674,12 @@ def is_valid_ipv6_dns(ip: str) -> bool:
         return True
     except ValueError:
         return False
+
+def is_valid_cidr_subnet(cidr: str) -> bool:
+    """Validate IPv4/IPv6 CIDR subnet notation."""
+    import ipaddress
+    try:
+        ipaddress.ip_network(cidr, strict=False)
+        return True
+    except ValueError:
+        return False
