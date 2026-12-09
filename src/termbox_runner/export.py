@@ -776,3 +776,14 @@ def generate_sentry_breadcrumb(manifest: RunManifest) -> dict:
         "level": "info" if manifest.exit_code == 0 else "error",
         "data": {"duration_ms": manifest.duration_ms},
     }
+
+def generate_splunk_hec_event(manifest: RunManifest, sourcetype: str = "termbox:run") -> dict:
+    """Construct Splunk HTTP Event Collector (HEC) JSON payload."""
+    return {
+        "sourcetype": sourcetype,
+        "event": {
+            "run_id": manifest.run_id,
+            "exit_code": manifest.exit_code,
+            "duration_ms": manifest.duration_ms,
+        },
+    }
