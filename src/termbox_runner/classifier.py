@@ -1182,3 +1182,8 @@ def detect_eacces_error(output: str) -> bool:
     """Detect POSIX EACCES permission denied."""
     low = output.lower()
     return "eacces" in low or "permission denied" in low
+
+def detect_emfile_too_many_open_files(output: str) -> bool:
+    """Detect EMFILE too many open files error."""
+    low = output.lower()
+    return "too many open files" in low or "emfile" in low
