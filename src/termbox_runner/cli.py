@@ -532,3 +532,7 @@ def cmd_distinct_failure_modes(server_url: str):
 def cmd_replay_stats(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/replays").json())
+
+def cmd_output_bytes(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/output-bytes").json())
