@@ -568,3 +568,5 @@ TEMPLATES["python-tryceratops"] = BenchmarkTemplate(id="python-tryceratops", nam
 TEMPLATES["python-pyupgrade"] = BenchmarkTemplate(id="python-pyupgrade", name="Pyupgrade Syntax Upgrader", category="Linting", description="Upgrades Python syntax for Python 3.12.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Pyupgrade OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["node-biome"] = BenchmarkTemplate(id="node-biome", name="Biome Fast Formatter/Linter", category="JavaScript", description="Runs Biome lint and format checks on JS/TS.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["node-oxlint"] = BenchmarkTemplate(id="node-oxlint", name="Oxlint Rust JS Linter", category="JavaScript", description="Runs ultra-fast oxlint static analysis.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=10.0)))
