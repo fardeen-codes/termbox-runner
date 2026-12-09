@@ -1047,3 +1047,7 @@ def detect_python_resource_warning(output: str) -> bool:
 def detect_python_json_decode_error(output: str) -> bool:
     """Detect Python json.decoder.JSONDecodeError."""
     return "jsondecodeerror:" in output.lower()
+
+def detect_pydantic_validation_error(output: str) -> bool:
+    """Detect Pydantic ValidationError in logs."""
+    return "validationerror:" in output.lower() or "validation error for " in output.lower()
