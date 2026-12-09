@@ -1324,3 +1324,10 @@ async def get_run_exit_code(storage, run_id: str) -> int | None:
     async with conn.execute("SELECT exit_code FROM runs WHERE run_id = ?", (run_id,)) as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def get_run_duration_ms(storage, run_id: str) -> float | None:
+    """Fetch stored duration_ms for run_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT duration_ms FROM runs WHERE run_id = ?", (run_id,)) as cur:
+        row = await cur.fetchone()
+        return float(row[0]) if row and row[0] is not None else None
