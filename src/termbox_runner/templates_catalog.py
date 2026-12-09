@@ -618,3 +618,5 @@ TEMPLATES["php-pint"] = BenchmarkTemplate(id="php-pint", name="Laravel Pint Form
 TEMPLATES["tf-fmt"] = BenchmarkTemplate(id="tf-fmt", name="Terraform Fmt Check", category="Infra", description="Validates Terraform HCL formatting.", task=TaskSubmission(image="hashicorp/terraform:1.7", main_cmd="terraform version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["tf-validate"] = BenchmarkTemplate(id="tf-validate", name="Terraform Validate", category="Infra", description="Validates Terraform configuration syntax.", task=TaskSubmission(image="hashicorp/terraform:1.7", main_cmd="terraform version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["tflint-check"] = BenchmarkTemplate(id="tflint-check", name="TFLint Terraform Linter", category="Infra", description="Lints Terraform HCL for provider errors.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo TFLint OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
