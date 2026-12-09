@@ -330,3 +330,53 @@ def test_batch_154_badges_chatops_and_ci_formatters():
     assert "section_start:0:sec1" in format_gitlab_section_block("sec1", "Title", "Body")
     assert sanitize_csv_cell("=CMD()") == "'=CMD()"
     assert sanitize_csv_cell("safe") == "safe"
+
+
+def test_batch_253_pr_comments_and_metric_protocols():
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.export import (
+        format_github_pr_comment,
+        format_gitlab_mr_note,
+        format_bitbucket_pr_comment,
+        format_prometheus_gauge_line,
+        append_openmetrics_eof,
+        format_influxdb_line_protocol,
+        format_graphite_metric,
+        format_statsd_timing,
+        format_statsd_counter,
+        generate_cloudwatch_emf_payload,
+        generate_sentry_breadcrumb,
+        generate_splunk_hec_event,
+        format_es_bulk_index_action,
+        generate_loki_push_payload,
+        generate_newrelic_event,
+        generate_honeycomb_event,
+        format_victoriametrics_json_line,
+        format_syslog_rfc5424,
+        format_cef_log_line,
+    )
+    m = RunManifest(
+        run_id="run-253-exp",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=0,
+        duration_ms=45.0,
+    )
+    assert "PASSED" in format_github_pr_comment(m)
+    assert "passed" in format_gitlab_mr_note(m)
+    assert "run-253-exp" in format_bitbucket_pr_comment(m)
+    assert 'm{a="1"} 2.5' == format_prometheus_gauge_line("m", 2.5, {"a": "1"})
+    assert append_openmetrics_eof("metric 1").endswith("# EOF\n")
+    assert "termbox_runs,run_id=run-253-exp" in format_influxdb_line_protocol(m)
+    assert format_graphite_metric("a.b", 1.0, 100) == "a.b 1.0 100"
+    assert format_statsd_timing("run.ms", 45.0) == "run.ms:45.00|ms"
+    assert format_statsd_counter("run.ok", 1) == "run.ok:1|c"
+    assert generate_cloudwatch_emf_payload(m)["RunId"] == "run-253-exp"
+    assert generate_sentry_breadcrumb(m)["level"] == "info"
+    assert generate_splunk_hec_event(m)["event"]["run_id"] == "run-253-exp"
+    assert '"_index":"termbox"' in format_es_bulk_index_action("termbox", "1")
+    assert generate_loki_push_payload(m)["streams"][0]["stream"]["run_id"] == "run-253-exp"
+    assert generate_newrelic_event(m)["eventType"] == "TermboxRun"
+    assert generate_honeycomb_event(m)["name"] == "termbox.run"
+    assert '"__name__":"dur"' in format_victoriametrics_json_line("dur", 1.0, "r1")
+    assert "<14>1" in format_syslog_rfc5424(m)
+    assert "CEF:0|Termbox|Runner|1.0|0|" in format_cef_log_line(m)
