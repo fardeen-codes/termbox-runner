@@ -647,3 +647,7 @@ def is_valid_image_repo(repo: str) -> bool:
     """Validate OCI repository path format."""
     import re
     return bool(re.match(r"^[a-z0-9]+([._-][a-z0-9]+)*(/[a-z0-9]+([._-][a-z0-9]+)*)*$", repo))
+
+def is_syscall_in_seccomp_allowlist(syscall: str, allowlist: set[str]) -> bool:
+    """Check if syscall name is present in allowlist."""
+    return syscall.lower() in {s.lower() for s in allowlist}
