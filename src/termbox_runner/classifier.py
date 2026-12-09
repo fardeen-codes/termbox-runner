@@ -1130,3 +1130,7 @@ def detect_npm_missing_package_json(output: str) -> bool:
 def detect_pip_resolution_impossible(output: str) -> bool:
     """Detect pip ResolutionImpossible dependency conflict."""
     return "resolutionimpossible" in output.lower() or "conflicting dependencies" in output.lower()
+
+def detect_cargo_lock_outdated(output: str) -> bool:
+    """Detect Cargo --locked failure."""
+    return "needs to be updated but --locked was passed" in output.lower()
