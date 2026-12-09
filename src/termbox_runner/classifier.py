@@ -1113,3 +1113,7 @@ def detect_docker_port_allocated(output: str) -> bool:
 def detect_git_merge_conflict_markers(output: str) -> bool:
     """Detect unresolved Git conflict markers."""
     return "<<<<<<< HEAD" in output and ">>>>>>>" in output
+
+def detect_git_detached_head(output: str) -> bool:
+    """Detect Git detached HEAD state notice."""
+    return "you are in 'detached head' state" in output.lower()
