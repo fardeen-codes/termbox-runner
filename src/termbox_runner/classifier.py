@@ -1022,3 +1022,8 @@ def extract_python_missing_file(output: str) -> Optional[str]:
     import re
     m = re.search(r"No such file or directory:\s*['\"]([^'\"]+)['\"]", output)
     return m.group(1) if m else None
+
+def detect_python_connection_error(output: str) -> bool:
+    """Detect Python ConnectionError or ConnectionResetError."""
+    low = output.lower()
+    return "connectionerror:" in low or "connectionreseterror:" in low
