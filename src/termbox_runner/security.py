@@ -683,3 +683,11 @@ def is_valid_cidr_subnet(cidr: str) -> bool:
         return True
     except ValueError:
         return False
+
+def is_loopback_ip(ip: str) -> bool:
+    """Check if IP address is a loopback address."""
+    import ipaddress
+    try:
+        return ipaddress.ip_address(ip).is_loopback
+    except ValueError:
+        return False
