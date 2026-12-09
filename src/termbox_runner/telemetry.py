@@ -632,3 +632,12 @@ def calculate_rolling_average(durations: list[float], window: int = 5) -> list[f
         seg = durations[start:i + 1]
         out.append(sum(seg) / len(seg))
     return out
+
+def calculate_cumulative_durations(durations: list[float]) -> list[float]:
+    """Compute running cumulative sum of durations."""
+    acc = 0.0
+    out = []
+    for d in durations:
+        acc += d
+        out.append(acc)
+    return out
