@@ -1254,3 +1254,10 @@ async def get_max_replay_count(storage) -> int:
     async with conn.execute("SELECT COALESCE(MAX(replay_count), 0) FROM runs") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def get_total_replay_count(storage) -> int:
+    """Return total replay_count sum across all runs."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COALESCE(SUM(replay_count), 0) FROM runs") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
