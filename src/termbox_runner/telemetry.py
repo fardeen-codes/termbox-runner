@@ -679,3 +679,10 @@ def map_exit_code_to_otel_status(exit_code: int) -> str:
 def format_prometheus_summary_totals(metric_name: str, durations: list[float]) -> str:
     """Format Prometheus _sum and _count lines for durations."""
     return f"{metric_name}_sum {sum(durations):.3f}\n{metric_name}_count {len(durations)}\n"
+
+def calculate_error_budget_remaining_pct(error_rate_pct: float, max_error_budget_pct: float = 1.0) -> float:
+    """Calculate remaining error budget percentage [0.0, 100.0]."""
+    if max_error_budget_pct <= 0:
+        return 0.0
+    consumed = (error_rate_pct / max_error_budget_pct) * 100.0
+    return max(0.0, 100.0 - consumed)
