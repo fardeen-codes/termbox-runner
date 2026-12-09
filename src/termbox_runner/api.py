@@ -1233,3 +1233,12 @@ async def get_distinct_failure_modes_endpoint(storage: RunStorage = Depends(get_
     from termbox_runner.storage import list_distinct_failure_modes
     modes = await list_distinct_failure_modes(storage)
     return {"failure_modes": modes, "count": len(modes)}
+
+@app.get("/stats/replays")
+async def get_replay_stats_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import count_runs_with_replays, get_max_replay_count, get_total_replay_count
+    return {
+        "runs_with_replays": await count_runs_with_replays(storage),
+        "max_replay_count": await get_max_replay_count(storage),
+        "total_replays": await get_total_replay_count(storage),
+    }
