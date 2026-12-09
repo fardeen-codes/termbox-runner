@@ -732,3 +732,7 @@ def format_prometheus_gauge_line(metric_name: str, value: float, labels: dict[st
         return f"{metric_name} {value}"
     label_str = ",".join(f'{k}="{v}"' for k, v in sorted(labels.items()))
     return f"{metric_name}{{{label_str}}} {value}"
+
+def append_openmetrics_eof(body: str) -> str:
+    """Append required # EOF sentinel to OpenMetrics exposition text."""
+    return body.rstrip("\n") + "\n# EOF\n"
