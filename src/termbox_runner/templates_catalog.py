@@ -614,3 +614,5 @@ TEMPLATES["ruby-bundler-audit"] = BenchmarkTemplate(id="ruby-bundler-audit", nam
 TEMPLATES["php-psalm"] = BenchmarkTemplate(id="php-psalm", name="Psalm PHP Type Checker", category="Linting", description="Runs Vimeo Psalm static analysis on PHP.", task=TaskSubmission(image="php:8.3-cli-alpine", main_cmd="php -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["php-pint"] = BenchmarkTemplate(id="php-pint", name="Laravel Pint Formatter", category="Linting", description="Checks PHP code style with Laravel Pint.", task=TaskSubmission(image="php:8.3-cli-alpine", main_cmd="php -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["tf-fmt"] = BenchmarkTemplate(id="tf-fmt", name="Terraform Fmt Check", category="Infra", description="Validates Terraform HCL formatting.", task=TaskSubmission(image="hashicorp/terraform:1.7", main_cmd="terraform version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
