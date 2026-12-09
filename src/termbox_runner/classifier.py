@@ -1138,3 +1138,8 @@ def detect_cargo_lock_outdated(output: str) -> bool:
 def detect_rust_trait_not_satisfied(output: str) -> bool:
     """Detect Rust E0277 trait bound not satisfied."""
     return "the trait bound" in output.lower() and "is not satisfied" in output.lower()
+
+def detect_go_undefined_symbol(output: str) -> bool:
+    """Detect Go compiler undefined: symbol error."""
+    import re
+    return bool(re.search(r"\.go:\d+:\d+: undefined:", output))
