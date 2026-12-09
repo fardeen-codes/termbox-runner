@@ -711,3 +711,7 @@ def is_valid_env_count(env: dict[str, str], max_vars: int = 128) -> bool:
 def is_valid_command_length(cmd: str, max_len: int = 16384) -> bool:
     """Ensure container command string does not exceed max_len."""
     return 0 < len(cmd) <= max_len
+
+def contains_shell_metacharacters(text: str) -> bool:
+    """Detect common shell injection metacharacters."""
+    return any(ch in text for ch in (";", "|", "&", "$", "`", ">", "<"))
