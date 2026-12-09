@@ -711,3 +711,8 @@ def format_jira_wiki_summary(manifest: RunManifest) -> str:
 def wrap_ansi_bold(text: str) -> str:
     """Wrap string in ANSI bold escape codes."""
     return f"\033[1m{text}\033[0m"
+
+def format_github_pr_comment(manifest: RunManifest) -> str:
+    """Format GitHub Pull Request comment body summarizing a run."""
+    badge = "✅ PASSED" if manifest.exit_code == 0 else "❌ FAILED"
+    return f"### Termbox Evaluation: {badge}\n\n- **Run ID:** `{manifest.run_id}`\n- **Exit Code:** `{manifest.exit_code}`\n- **Duration:** `{manifest.duration_ms:.1f}ms`"
