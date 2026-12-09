@@ -1198,3 +1198,10 @@ async def count_running_runs(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE status = 'RUNNING'") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def count_completed_runs(storage) -> int:
+    """Count runs in COMPLETED status."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE status = 'COMPLETED'") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
