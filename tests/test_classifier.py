@@ -605,3 +605,46 @@ def test_batch_253_python_http_and_docker_detectors():
     assert detect_docker_oom_killed_flag("State: OOMKilled=true") is True
     assert detect_docker_no_such_image("Error: No such image: missing:1.0") is True
     assert detect_docker_port_allocated("Bind for 0.0.0.0:8000 failed: port is already allocated") is True
+
+
+def test_batch_253_git_pkg_rust_go_ts_and_posix_detectors():
+    from termbox_runner.classifier import (
+        detect_git_merge_conflict_markers,
+        detect_git_detached_head,
+        detect_npm_eresolve_conflict,
+        detect_npm_missing_package_json,
+        detect_pip_resolution_impossible,
+        detect_cargo_lock_outdated,
+        detect_rust_trait_not_satisfied,
+        detect_go_undefined_symbol,
+        detect_go_unused_import,
+        detect_go_unused_variable,
+        detect_ts_property_missing,
+        detect_ts_implicit_any,
+        detect_java_no_such_method,
+        detect_java_no_class_def_found,
+        detect_sigbus_error,
+        detect_sigfpe_error,
+        detect_eacces_error,
+        detect_emfile_too_many_open_files,
+        detect_eaddrinuse_error,
+    )
+    assert detect_git_merge_conflict_markers("<<<<<<< HEAD\na\n=======\nb\n>>>>>>> feat") is True
+    assert detect_git_detached_head("Note: You are in 'detached HEAD' state.") is True
+    assert detect_npm_eresolve_conflict("npm ERR! code ERESOLVE") is True
+    assert detect_npm_missing_package_json("npm ERR! enoent Could not read package.json") is True
+    assert detect_pip_resolution_impossible("ERROR: ResolutionImpossible") is True
+    assert detect_cargo_lock_outdated("error: the lock file Cargo.lock needs to be updated but --locked was passed") is True
+    assert detect_rust_trait_not_satisfied("the trait bound `Foo: Clone` is not satisfied") is True
+    assert detect_go_undefined_symbol("main.go:12:5: undefined: foo") is True
+    assert detect_go_unused_import("main.go:4:2: \"fmt\" imported and not used") is True
+    assert detect_go_unused_variable("x declared and not used") is True
+    assert detect_ts_property_missing("error TS2339: Property 'x' does not exist on type 'Y'") is True
+    assert detect_ts_implicit_any("error TS7006: Parameter 'x' implicitly has an 'any' type") is True
+    assert detect_java_no_such_method("java.lang.NoSuchMethodError: main") is True
+    assert detect_java_no_class_def_found("java.lang.NoClassDefFoundError: App") is True
+    assert detect_sigbus_error("Bus error (core dumped)") is True
+    assert detect_sigfpe_error("Floating point exception (core dumped)") is True
+    assert detect_eacces_error("EACCES: permission denied") is True
+    assert detect_emfile_too_many_open_files("OSError: [Errno 24] Too many open files") is True
+    assert detect_eaddrinuse_error("OSError: [Errno 98] Address already in use") is True
