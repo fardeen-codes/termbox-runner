@@ -692,3 +692,11 @@ def calculate_slo_burn_rate(error_rate_pct: float, slo_error_budget_pct: float =
     if slo_error_budget_pct <= 0:
         return 0.0
     return error_rate_pct / slo_error_budget_pct
+
+def calculate_p995(durations: list[float]) -> float:
+    """Calculate 99.5th percentile duration."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    idx = min(int(len(s) * 0.995), len(s) - 1)
+    return s[idx]
