@@ -1296,3 +1296,10 @@ async def get_avg_passing_duration_ms(storage) -> float:
     async with conn.execute("SELECT AVG(duration_ms) FROM runs WHERE exit_code = 0 AND duration_ms IS NOT NULL") as cur:
         row = await cur.fetchone()
         return float(row[0]) if row and row[0] is not None else 0.0
+
+async def get_avg_failing_duration_ms(storage) -> float:
+    """Return average execution duration for non-zero exit_code runs."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT AVG(duration_ms) FROM runs WHERE exit_code != 0 AND duration_ms IS NOT NULL") as cur:
+        row = await cur.fetchone()
+        return float(row[0]) if row and row[0] is not None else 0.0
