@@ -1055,3 +1055,7 @@ def detect_pydantic_validation_error(output: str) -> bool:
 def detect_fastapi_http_exception(output: str) -> bool:
     """Detect FastAPI HTTPException traceback."""
     return "fastapi.exceptions.httpexception" in output.lower()
+
+def detect_sqlalchemy_operational_error(output: str) -> bool:
+    """Detect SQLAlchemy OperationalError."""
+    return "sqlalchemy.exc.operationalerror" in output.lower()
