@@ -572,3 +572,7 @@ def is_valid_device_cgroup_rule(rule: str) -> bool:
 def truncate_container_hostname(hostname: str, max_len: int = 63) -> str:
     """Truncate container hostname to RFC 1123 label limit."""
     return hostname[:max_len].rstrip("-")
+
+def is_valid_ulimit_fsize(fsize_bytes: int) -> bool:
+    """Validate max file size ulimit is positive or unlimited (-1)."""
+    return fsize_bytes == -1 or fsize_bytes >= 1024
