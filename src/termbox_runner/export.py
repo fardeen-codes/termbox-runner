@@ -902,3 +902,7 @@ def generate_argo_output_params(manifest: RunManifest) -> list[dict[str, str]]:
 def format_harness_output_var(name: str, value: str) -> str:
     """Format Harness CI step output variable assignment."""
     return f"{name}={value}"
+
+def format_semaphore_artifact_push(file_path: str) -> str:
+    """Format Semaphore CI artifact push command."""
+    return f"artifact push job {file_path}"
