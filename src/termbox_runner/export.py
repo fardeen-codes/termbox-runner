@@ -906,3 +906,7 @@ def format_harness_output_var(name: str, value: str) -> str:
 def format_semaphore_artifact_push(file_path: str) -> str:
     """Format Semaphore CI artifact push command."""
     return f"artifact push job {file_path}"
+
+def format_travis_ansi_green(text: str) -> str:
+    """Wrap text in ANSI green for Travis CI logs."""
+    return f"\033[32m{text}\033[0m"
