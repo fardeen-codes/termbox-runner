@@ -1212,3 +1212,10 @@ async def count_cancelled_runs(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE status = 'CANCELLED'") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def count_runs_with_failure_mode(storage, mode: str) -> int:
+    """Count runs matching a specific FailureMode string."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE failure_mode = ?", (mode,)) as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
