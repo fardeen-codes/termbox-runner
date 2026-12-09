@@ -610,3 +610,5 @@ TEMPLATES["kotlin-detekt"] = BenchmarkTemplate(id="kotlin-detekt", name="Detekt 
 TEMPLATES["ruby-brakeman"] = BenchmarkTemplate(id="ruby-brakeman", name="Brakeman Rails Security", category="Security", description="Scans Ruby on Rails apps for vulnerabilities.", task=TaskSubmission(image="ruby:3.3-alpine", main_cmd="ruby -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["ruby-bundler-audit"] = BenchmarkTemplate(id="ruby-bundler-audit", name="Bundler Audit Check", category="Security", description="Checks Gemfile.lock for vulnerable gems.", task=TaskSubmission(image="ruby:3.3-alpine", main_cmd="ruby -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["php-psalm"] = BenchmarkTemplate(id="php-psalm", name="Psalm PHP Type Checker", category="Linting", description="Runs Vimeo Psalm static analysis on PHP.", task=TaskSubmission(image="php:8.3-cli-alpine", main_cmd="php -v", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
