@@ -189,3 +189,14 @@ def test_batch_33_templates():
     from termbox_runner.templates_catalog import TEMPLATES
     for tid in ("hypothesis-fuzz", "doctest-py", "tsx-runner", "go-bench-allocs", "rust-clippy-pedantic"):
         assert tid in TEMPLATES
+
+
+def test_batch_253_python_node_go_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    for tid in (
+        "pytest-randomly", "pytest-timeout", "pytest-mock", "pytest-freezegun", "pytest-httpx",
+        "python-interrogate", "python-deptry", "python-refurb", "python-tryceratops", "python-pyupgrade",
+        "node-biome", "node-oxlint", "node-knip", "node-depcheck", "node-swc-build",
+        "go-staticcheck", "go-govulncheck", "go-gosec", "go-errcheck", "go-gofumpt",
+    ):
+        assert tid in TEMPLATES
