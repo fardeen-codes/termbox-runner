@@ -624,3 +624,7 @@ def format_cgroup_swap_max(swap_bytes: int) -> str:
 def is_valid_cgroup_io_weight(weight: int) -> bool:
     """Validate cgroup v2 io.weight [1, 10000]."""
     return 1 <= weight <= 10000
+
+def is_valid_cgroup_cpu_weight(weight: int) -> bool:
+    """Validate cgroup v2 cpu.weight [1, 10000]."""
+    return 1 <= weight <= 10000
