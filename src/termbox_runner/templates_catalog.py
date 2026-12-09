@@ -622,3 +622,5 @@ TEMPLATES["tf-validate"] = BenchmarkTemplate(id="tf-validate", name="Terraform V
 TEMPLATES["tflint-check"] = BenchmarkTemplate(id="tflint-check", name="TFLint Terraform Linter", category="Infra", description="Lints Terraform HCL for provider errors.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo TFLint OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["checkov-iac"] = BenchmarkTemplate(id="checkov-iac", name="Checkov IaC Scanner", category="Security", description="Scans Terraform/K8s manifests for misconfigurations.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Checkov OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["kubeconform-check"] = BenchmarkTemplate(id="kubeconform-check", name="Kubeconform K8s Validator", category="Infra", description="Validates Kubernetes YAML schemas.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Kubeconform OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
