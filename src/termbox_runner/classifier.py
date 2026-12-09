@@ -1109,3 +1109,7 @@ def detect_docker_no_such_image(output: str) -> bool:
 def detect_docker_port_allocated(output: str) -> bool:
     """Detect Docker port is already allocated error."""
     return "port is already allocated" in output.lower()
+
+def detect_git_merge_conflict_markers(output: str) -> bool:
+    """Detect unresolved Git conflict markers."""
+    return "<<<<<<< HEAD" in output and ">>>>>>>" in output
