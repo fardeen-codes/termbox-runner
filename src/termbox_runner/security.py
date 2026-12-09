@@ -596,3 +596,7 @@ def is_valid_ulimit_nice(nice_val: int) -> bool:
 def is_valid_ulimit_rtprio(rtprio: int) -> bool:
     """Validate real-time scheduling priority [0, 99]."""
     return 0 <= rtprio <= 99
+
+def get_tcp_syncookies_sysctl() -> tuple[str, str]:
+    """Return safe TCP syncookies sysctl key-value pair."""
+    return "net.ipv4.tcp_syncookies", "1"
