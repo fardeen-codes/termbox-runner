@@ -1016,3 +1016,9 @@ def extract_python_missing_module(output: str) -> Optional[str]:
     import re
     m = re.search(r"No module named ['\"]([^'\"]+)['\"]", output)
     return m.group(1) if m else None
+
+def extract_python_missing_file(output: str) -> Optional[str]:
+    """Extract missing file path from FileNotFoundError."""
+    import re
+    m = re.search(r"No such file or directory:\s*['\"]([^'\"]+)['\"]", output)
+    return m.group(1) if m else None
