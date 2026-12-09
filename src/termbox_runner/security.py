@@ -628,3 +628,12 @@ def is_valid_cgroup_io_weight(weight: int) -> bool:
 def is_valid_cgroup_cpu_weight(weight: int) -> bool:
     """Validate cgroup v2 cpu.weight [1, 10000]."""
     return 1 <= weight <= 10000
+
+def is_allowed_image_registry(image: str, allowed_registries: list[str]) -> bool:
+    """Check whether image belongs to an allowed registry prefix."""
+    if "/" not in image:
+        return "docker.io" in allowed_registries
+    registry = image.split("/", 1)[0]
+    if "." not in registry and ":" not in registry:
+        return "docker.io" in allowed_registries
+    return registry in allowed_registries
