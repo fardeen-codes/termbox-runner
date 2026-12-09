@@ -1027,3 +1027,7 @@ def detect_python_connection_error(output: str) -> bool:
     """Detect Python ConnectionError or ConnectionResetError."""
     low = output.lower()
     return "connectionerror:" in low or "connectionreseterror:" in low
+
+def detect_python_broken_resource_error(output: str) -> bool:
+    """Detect anyio BrokenResourceError."""
+    return "brokenresourceerror" in output.lower()
