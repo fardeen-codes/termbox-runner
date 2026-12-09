@@ -748,3 +748,7 @@ def format_graphite_metric(metric_path: str, value: float, timestamp_s: int) -> 
 def format_statsd_timing(bucket: str, duration_ms: float) -> str:
     """Format StatsD timer metric string."""
     return f"{bucket}:{duration_ms:.2f}|ms"
+
+def format_statsd_counter(bucket: str, count: int = 1) -> str:
+    """Format StatsD counter metric string."""
+    return f"{bucket}:{count}|c"
