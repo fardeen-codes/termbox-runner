@@ -600,3 +600,13 @@ def calculate_contraharmonic_mean(durations: list[float]) -> float:
     if total <= 0:
         return 0.0
     return sum(d * d for d in durations) / total
+
+def calculate_z_score(value: float, durations: list[float]) -> float:
+    """Calculate standard score (z-score) of a latency sample."""
+    if len(durations) < 2:
+        return 0.0
+    mean = sum(durations) / len(durations)
+    std = (sum((d - mean) ** 2 for d in durations) / len(durations)) ** 0.5
+    if std == 0.0:
+        return 0.0
+    return (value - mean) / std
