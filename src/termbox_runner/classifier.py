@@ -1134,3 +1134,7 @@ def detect_pip_resolution_impossible(output: str) -> bool:
 def detect_cargo_lock_outdated(output: str) -> bool:
     """Detect Cargo --locked failure."""
     return "needs to be updated but --locked was passed" in output.lower()
+
+def detect_rust_trait_not_satisfied(output: str) -> bool:
+    """Detect Rust E0277 trait bound not satisfied."""
+    return "the trait bound" in output.lower() and "is not satisfied" in output.lower()
