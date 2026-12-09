@@ -699,3 +699,7 @@ def is_private_ip(ip: str) -> bool:
         return ipaddress.ip_address(ip).is_private
     except ValueError:
         return False
+
+def is_valid_env_value_size(value: str, max_bytes: int = 32768) -> bool:
+    """Ensure environment variable value does not exceed byte limit."""
+    return len(value.encode("utf-8")) <= max_bytes
