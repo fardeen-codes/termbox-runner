@@ -744,3 +744,7 @@ def is_rootless_gid(gid: int) -> bool:
 def clamp_timeout_seconds(timeout_s: float, min_s: float = 1.0, max_s: float = 600.0) -> float:
     """Clamp container execution timeout within [min_s, max_s]."""
     return max(min_s, min(max_s, timeout_s))
+
+def clamp_memory_mb(mem_mb: int, min_mb: int = 16, max_mb: int = 16384) -> int:
+    """Clamp memory allocation in MB within [min_mb, max_mb]."""
+    return max(min_mb, min(max_mb, mem_mb))
