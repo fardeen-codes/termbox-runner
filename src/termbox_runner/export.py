@@ -839,3 +839,7 @@ def format_markdown_badge(alt: str, img_url: str, link_url: str = "") -> str:
     """Format Markdown badge image or linked badge."""
     img = f"![{alt}]({img_url})"
     return f"[{img}]({link_url})" if link_url else img
+
+def format_html_table_row(manifest: RunManifest) -> str:
+    """Format HTML <tr> row for run summary table."""
+    return f"<tr><td>{manifest.run_id}</td><td>{manifest.exit_code}</td><td>{manifest.duration_ms:.1f}ms</td></tr>"
