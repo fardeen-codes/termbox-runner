@@ -614,3 +614,10 @@ def calculate_z_score(value: float, durations: list[float]) -> float:
 def is_z_score_outlier(value: float, durations: list[float], threshold: float = 3.0) -> bool:
     """Check if sample z-score exceeds threshold."""
     return abs(calculate_z_score(value, durations)) > threshold
+
+def calculate_decay_weight(age_seconds: float, half_life_seconds: float = 3600.0) -> float:
+    """Compute exponential time-decay weight."""
+    import math
+    if half_life_seconds <= 0:
+        return 1.0
+    return math.exp(-math.log(2.0) * max(0.0, age_seconds) / half_life_seconds)
