@@ -600,3 +600,5 @@ TEMPLATES["rust-semver-checks"] = BenchmarkTemplate(id="rust-semver-checks", nam
 TEMPLATES["java-checkstyle"] = BenchmarkTemplate(id="java-checkstyle", name="Checkstyle Java Linter", category="JVM", description="Enforces Java coding standards with Checkstyle.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=20.0)))
 
 TEMPLATES["java-pmd"] = BenchmarkTemplate(id="java-pmd", name="PMD Java Static Analyzer", category="JVM", description="Finds common Java programming flaws with PMD.", task=TaskSubmission(image="eclipse-temurin:21", main_cmd="java -version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
+
+TEMPLATES["java-jacoco"] = BenchmarkTemplate(id="java-jacoco", name="JaCoCo Java Coverage", category="JVM", description="Measures Java bytecode test coverage.", task=TaskSubmission(image="maven:3.9-eclipse-temurin-21", main_cmd="mvn --version", limits=ResourceLimits(mem_limit="1g", timeout_seconds=35.0)))
