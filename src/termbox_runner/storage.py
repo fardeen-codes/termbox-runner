@@ -1282,3 +1282,10 @@ async def list_distinct_task_ids(storage, limit: int = 100) -> list[str]:
     async with conn.execute("SELECT DISTINCT task_id FROM runs WHERE task_id IS NOT NULL LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def count_distinct_task_ids(storage) -> int:
+    """Count distinct task_id values in storage."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(DISTINCT task_id) FROM runs") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
