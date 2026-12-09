@@ -528,3 +528,7 @@ def cmd_distinct_images(server_url: str):
 def cmd_distinct_failure_modes(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/distinct-failure-modes").json())
+
+def cmd_replay_stats(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/replays").json())
