@@ -512,3 +512,7 @@ def cmd_replayed_runs(server_url: str, limit: int = 50):
 def cmd_passing_avg(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/passing-avg").json())
+
+def cmd_failing_avg(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/failing-avg").json())
