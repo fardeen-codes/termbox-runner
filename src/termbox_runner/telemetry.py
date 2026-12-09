@@ -542,3 +542,10 @@ def calculate_failure_ratio(failures: int, total: int) -> float:
     if total <= 0:
         return 0.0
     return min(1.0, max(0.0, failures / total))
+
+def calculate_p05(durations: list[float]) -> float:
+    """Calculate 5th percentile duration."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[int(len(s) * 0.05)]
