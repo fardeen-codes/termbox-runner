@@ -1010,3 +1010,9 @@ def detect_go_context_deadline_exceeded(output: str) -> bool:
 def detect_node_heap_oom(output: str) -> bool:
     """Detect Node.js V8 JavaScript heap out of memory."""
     return "javascript heap out of memory" in output.lower()
+
+def extract_python_missing_module(output: str) -> Optional[str]:
+    """Extract missing module name from ModuleNotFoundError."""
+    import re
+    m = re.search(r"No module named ['\"]([^'\"]+)['\"]", output)
+    return m.group(1) if m else None
