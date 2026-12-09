@@ -375,3 +375,49 @@ def test_batch_33_security_profiles_and_cgroups():
     assert is_valid_shm_size_format("64m") is True
     assert is_valid_device_cgroup_rule("c 1:3 rwm") is True
     assert truncate_container_hostname("a" * 70) == "a" * 63
+
+
+def test_batch_253_ulimits_cgroups_and_syscalls():
+    from termbox_runner.security import (
+        is_valid_ulimit_fsize,
+        is_valid_ulimit_stack,
+        is_valid_ulimit_cpu,
+        is_valid_ulimit_msgqueue,
+        is_valid_ulimit_nice,
+        is_valid_ulimit_rtprio,
+        get_tcp_syncookies_sysctl,
+        is_valid_somaxconn,
+        is_valid_unprivileged_port_start,
+        format_cgroup_pids_max,
+        format_cgroup_memory_max,
+        format_cgroup_swap_max,
+        is_valid_cgroup_io_weight,
+        is_valid_cgroup_cpu_weight,
+        is_allowed_image_registry,
+        is_valid_image_tag,
+        is_valid_image_repo,
+        is_syscall_in_seccomp_allowlist,
+        is_high_risk_syscall,
+        is_valid_octal_mode,
+    )
+    assert is_valid_ulimit_fsize(-1) is True
+    assert is_valid_ulimit_stack(8388608) is True
+    assert is_valid_ulimit_cpu(60) is True
+    assert is_valid_ulimit_msgqueue(0) is True
+    assert is_valid_ulimit_nice(20) is True
+    assert is_valid_ulimit_rtprio(0) is True
+    assert get_tcp_syncookies_sysctl() == ("net.ipv4.tcp_syncookies", "1")
+    assert is_valid_somaxconn(1024) is True
+    assert is_valid_unprivileged_port_start(1024) is True
+    assert format_cgroup_pids_max(128) == "128"
+    assert format_cgroup_memory_max(-1) == "max"
+    assert format_cgroup_swap_max(0) == "0"
+    assert is_valid_cgroup_io_weight(100) is True
+    assert is_valid_cgroup_cpu_weight(100) is True
+    assert is_allowed_image_registry("python:3.12", ["docker.io"]) is True
+    assert is_allowed_image_registry("ghcr.io/org/app:1.0", ["ghcr.io"]) is True
+    assert is_valid_image_tag("3.12-slim") is True
+    assert is_valid_image_repo("library/python") is True
+    assert is_syscall_in_seccomp_allowlist("read", {"read", "write"}) is True
+    assert is_high_risk_syscall("ptrace") is True
+    assert is_valid_octal_mode("1777") is True
