@@ -792,3 +792,12 @@ def format_es_bulk_index_action(index_name: str, doc_id: str) -> str:
     """Format Elasticsearch _bulk index metadata line."""
     import json
     return json.dumps({"index": {"_index": index_name, "_id": doc_id}}, separators=(",", ":"))
+
+def generate_loki_push_payload(manifest: RunManifest, timestamp_ns: str = "0") -> dict:
+    """Construct Grafana Loki /loki/api/v1/push JSON payload."""
+    return {
+        "streams": [{
+            "stream": {"app": "termbox-runner", "run_id": manifest.run_id},
+            "values": [[timestamp_ns, f"exit_code={manifest.exit_code} duration_ms={manifest.duration_ms:.2f}"]],
+        }]
+    }
