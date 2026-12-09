@@ -1117,3 +1117,7 @@ def detect_git_merge_conflict_markers(output: str) -> bool:
 def detect_git_detached_head(output: str) -> bool:
     """Detect Git detached HEAD state notice."""
     return "you are in 'detached head' state" in output.lower()
+
+def detect_npm_eresolve_conflict(output: str) -> bool:
+    """Detect npm ERR! code ERESOLVE dependency tree conflict."""
+    return "eresolve unable to resolve dependency tree" in output.lower() or "code eresolve" in output.lower()
