@@ -863,3 +863,7 @@ def format_toml_run_metadata(manifest: RunManifest) -> str:
 def format_ini_run_metadata(manifest: RunManifest) -> str:
     """Format INI section representing run metadata."""
     return f"[{manifest.run_id}]\nexit_code = {manifest.exit_code}\nduration_ms = {manifest.duration_ms:.2f}\n"
+
+def format_dotenv_run_vars(manifest: RunManifest) -> str:
+    """Format .env key-value pairs for run result."""
+    return f"TERMBOX_RUN_ID={manifest.run_id}\nTERMBOX_EXIT_CODE={manifest.exit_code}\nTERMBOX_DURATION_MS={manifest.duration_ms:.2f}"
