@@ -584,3 +584,7 @@ def is_valid_ulimit_stack(stack_bytes: int) -> bool:
 def is_valid_ulimit_cpu(cpu_seconds: int) -> bool:
     """Validate RLIMIT_CPU in seconds [1, 3600]."""
     return 1 <= cpu_seconds <= 3600
+
+def is_valid_ulimit_msgqueue(bytes_val: int) -> bool:
+    """Validate POSIX message queue bytes ulimit >= 0."""
+    return bytes_val >= 0
