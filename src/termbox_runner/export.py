@@ -898,3 +898,7 @@ def generate_argo_output_params(manifest: RunManifest) -> list[dict[str, str]]:
         {"name": "run-id", "value": manifest.run_id},
         {"name": "exit-code", "value": str(manifest.exit_code)},
     ]
+
+def format_harness_output_var(name: str, value: str) -> str:
+    """Format Harness CI step output variable assignment."""
+    return f"{name}={value}"
