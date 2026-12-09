@@ -377,7 +377,7 @@ def test_batch_253_pr_comments_and_metric_protocols():
     assert generate_loki_push_payload(m)["streams"][0]["stream"]["run_id"] == "run-253-exp"
     assert generate_newrelic_event(m)["eventType"] == "TermboxRun"
     assert generate_honeycomb_event(m)["name"] == "termbox.run"
-    assert '"__name__":"dur"' in format_victoriametrics_json_line("dur", 1.0, "r1")
+    assert '"__name__": "dur"' in format_victoriametrics_json_line("dur", 1.0, "r1")
     assert "<14>1" in format_syslog_rfc5424(m)
     assert "CEF:0|Termbox|Runner|1.0|0|" in format_cef_log_line(m)
 

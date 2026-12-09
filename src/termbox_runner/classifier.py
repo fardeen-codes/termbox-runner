@@ -1146,7 +1146,7 @@ def detect_go_undefined_symbol(output: str) -> bool:
 
 def detect_go_unused_import(output: str) -> bool:
     """Detect Go compiler imported and not used error."""
-    return "imported and not used:" in output.lower()
+    return "imported and not used" in output.lower()
 
 def detect_go_unused_variable(output: str) -> bool:
     """Detect Go compiler declared and not used error."""
