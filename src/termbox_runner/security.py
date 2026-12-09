@@ -616,3 +616,7 @@ def format_cgroup_pids_max(pids: int) -> str:
 def format_cgroup_memory_max(mem_bytes: int) -> str:
     """Format cgroup v2 memory.max value."""
     return str(mem_bytes) if mem_bytes > 0 else "max"
+
+def format_cgroup_swap_max(swap_bytes: int) -> str:
+    """Format cgroup v2 memory.swap.max value."""
+    return str(swap_bytes) if swap_bytes >= 0 else "max"
