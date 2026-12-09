@@ -576,3 +576,7 @@ def truncate_container_hostname(hostname: str, max_len: int = 63) -> str:
 def is_valid_ulimit_fsize(fsize_bytes: int) -> bool:
     """Validate max file size ulimit is positive or unlimited (-1)."""
     return fsize_bytes == -1 or fsize_bytes >= 1024
+
+def is_valid_ulimit_stack(stack_bytes: int) -> bool:
+    """Validate stack ulimit in bytes [65536, 67108864]."""
+    return 65536 <= stack_bytes <= 67108864
