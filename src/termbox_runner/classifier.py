@@ -1159,3 +1159,7 @@ def detect_ts_property_missing(output: str) -> bool:
 def detect_ts_implicit_any(output: str) -> bool:
     """Detect TypeScript TS7006 implicit any parameter error."""
     return "ts7006" in output.lower() or "implicitly has an 'any' type" in output.lower()
+
+def detect_java_no_such_method(output: str) -> bool:
+    """Detect Java NoSuchMethodError."""
+    return "java.lang.nosuchmethoderror" in output.lower()
