@@ -1083,3 +1083,8 @@ def detect_http_504_gateway_timeout(output: str) -> bool:
     """Detect HTTP 504 Gateway Timeout error."""
     low = output.lower()
     return "504 gateway timeout" in low or "status_code=504" in low
+
+def detect_ssl_cert_verify_failed(output: str) -> bool:
+    """Detect SSL: CERTIFICATE_VERIFY_FAILED error."""
+    low = output.lower()
+    return "certificate_verify_failed" in low or "unable to verify the first certificate" in low
