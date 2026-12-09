@@ -593,3 +593,10 @@ def calculate_rms_latency(durations: list[float]) -> float:
     if not durations:
         return 0.0
     return (sum(d * d for d in durations) / len(durations)) ** 0.5
+
+def calculate_contraharmonic_mean(durations: list[float]) -> float:
+    """Calculate contraharmonic mean (sum(x^2) / sum(x))."""
+    total = sum(durations)
+    if total <= 0:
+        return 0.0
+    return sum(d * d for d in durations) / total
