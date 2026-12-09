@@ -879,3 +879,11 @@ def format_gitlab_dotenv_artifact(manifest: RunManifest) -> str:
 def format_buildbot_log_header(step_name: str, run_id: str) -> str:
     """Format Buildbot log header banner."""
     return f"=== [Buildbot] {step_name} ({run_id}) ==="
+
+def generate_concourse_metadata(manifest: RunManifest) -> list[dict[str, str]]:
+    """Construct Concourse CI resource version metadata list."""
+    return [
+        {"name": "run_id", "value": manifest.run_id},
+        {"name": "exit_code", "value": str(manifest.exit_code)},
+        {"name": "duration_ms", "value": f"{manifest.duration_ms:.2f}"},
+    ]
