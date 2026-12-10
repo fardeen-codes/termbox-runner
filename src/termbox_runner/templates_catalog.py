@@ -646,3 +646,5 @@ TEMPLATES["jest-coverage"] = BenchmarkTemplate(id="jest-coverage", name="Jest Co
 TEMPLATES["vitest-coverage"] = BenchmarkTemplate(id="vitest-coverage", name="Vitest V8 Coverage", category="JavaScript", description="Runs Vitest with V8 code coverage.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["go-test-json"] = BenchmarkTemplate(id="go-test-json", name="Go Test JSON Stream", category="Go", description="Runs go test -json structured event output.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["rust-expand"] = BenchmarkTemplate(id="rust-expand", name="Cargo Expand Macros", category="Rust", description="Expands Rust procedural and declarative macros.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
