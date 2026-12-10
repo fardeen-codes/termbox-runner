@@ -634,3 +634,5 @@ TEMPLATES["toml-sort-check"] = BenchmarkTemplate(id="toml-sort-check", name="TOM
 TEMPLATES["pytest-sugar"] = BenchmarkTemplate(id="pytest-sugar", name="Pytest Sugar Output", category="Testing", description="Runs pytest with enhanced progress bar output.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Sugar OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["pytest-clarity"] = BenchmarkTemplate(id="pytest-clarity", name="Pytest Clarity Diff", category="Testing", description="Runs pytest with colourful assertion diffs.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Clarity OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["pytest-picked"] = BenchmarkTemplate(id="pytest-picked", name="Pytest Picked Git", category="Testing", description="Runs pytest only on uncommitted git changes.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Picked OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
