@@ -1345,3 +1345,10 @@ async def query_top_images_by_count(storage, limit: int = 10) -> list[tuple[str,
     async with conn.execute("SELECT image, COUNT(*) as cnt FROM runs WHERE image IS NOT NULL GROUP BY image ORDER BY cnt DESC LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [(r[0], int(r[1])) for r in rows]
+
+async def query_runs_with_stderr(storage, limit: int = 50) -> list[str]:
+    """Fetch run IDs that produced non-empty stderr output."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE combined_stderr IS NOT NULL AND combined_stderr != '' ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
