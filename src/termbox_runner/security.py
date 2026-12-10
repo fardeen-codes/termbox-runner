@@ -769,3 +769,7 @@ def is_valid_cpu_period_us(period_us: int) -> bool:
 def is_valid_memory_soft_limit_mb(soft_mb: int, hard_mb: int) -> bool:
     """Ensure soft memory limit does not exceed hard limit."""
     return 8 <= soft_mb <= hard_mb
+
+def is_readonly_tmpfs_enabled(options: str) -> bool:
+    """Check if tmpfs mount options string includes 'ro'."""
+    return "ro" in [opt.strip().lower() for opt in options.split(",")]
