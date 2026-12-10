@@ -789,3 +789,7 @@ def parse_port_range(port_spec: str) -> tuple[int, int]:
 def is_valid_volume_option(opt: str) -> bool:
     """Validate Docker volume mount option ('ro', 'rw', 'z', 'Z', 'nocopy')."""
     return opt in ("ro", "rw", "z", "Z", "nocopy")
+
+def is_valid_ulimit_data(data_bytes: int) -> bool:
+    """Validate RLIMIT_DATA heap size in bytes or unlimited (-1)."""
+    return data_bytes == -1 or data_bytes >= 1048576
