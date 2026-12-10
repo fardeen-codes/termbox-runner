@@ -548,3 +548,7 @@ def cmd_faster_than(server_url: str, threshold_ms: float = 1000.0):
 def cmd_burn_rate(server_url: str, budget_pct: float = 1.0):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get(f"/stats/burn-rate?budget_pct={budget_pct}").json())
+
+def cmd_stderr_runs(server_url: str, limit: int = 50):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get(f"/stats/stderr-runs?limit={limit}").json())
