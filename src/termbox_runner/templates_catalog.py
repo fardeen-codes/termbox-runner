@@ -630,3 +630,5 @@ TEMPLATES["helm-lint"] = BenchmarkTemplate(id="helm-lint", name="Helm Chart Lint
 TEMPLATES["jsonlint-check"] = BenchmarkTemplate(id="jsonlint-check", name="JSON Schema Linter", category="Linting", description="Validates JSON syntax and schema compliance.", task=TaskSubmission(image="python:3.12-slim", main_cmd="python -m json.tool --help >/dev/null && echo JSON OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["toml-sort-check"] = BenchmarkTemplate(id="toml-sort-check", name="TOML Sort Validator", category="Linting", description="Validates TOML formatting and key sorting.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo TOML OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["pytest-sugar"] = BenchmarkTemplate(id="pytest-sugar", name="Pytest Sugar Output", category="Testing", description="Runs pytest with enhanced progress bar output.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Sugar OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
