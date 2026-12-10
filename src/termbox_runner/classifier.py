@@ -1221,3 +1221,7 @@ def detect_java_illegal_state(output: str) -> bool:
 def detect_java_arithmetic_exception(output: str) -> bool:
     """Detect Java ArithmeticException (e.g. / by zero)."""
     return "java.lang.arithmeticexception" in output.lower()
+
+def detect_go_fatal_throw(output: str) -> bool:
+    """Detect Go runtime fatal error: throw."""
+    return "fatal error:" in output.lower() and "runtime." in output.lower()
