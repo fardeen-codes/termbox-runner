@@ -1205,3 +1205,7 @@ def count_recursion_frames(output: str) -> int:
 def detect_python_system_exit(output: str) -> bool:
     """Detect Python SystemExit exception."""
     return "systemexit:" in output.lower()
+
+def detect_python_keyboard_interrupt(output: str) -> bool:
+    """Detect Python KeyboardInterrupt exception."""
+    return "keyboardinterrupt" in output.lower()
