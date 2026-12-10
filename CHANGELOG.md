@@ -154,3 +154,10 @@
 - Added 42 benchmark, linter, SAST, and IaC templates.
 - Added 39 observability/CI exporters (CloudWatch EMF, Loki, Splunk, InfluxDB, StatsD, Teams/PR comments).
 - Added 25 telemetry metrics, 25 SQLite analytics queries, 10 API endpoints, and 10 CLI subcommands.
+
+## [1.9.0] - 2026-12-10
+### Added
+- Added CPU period, memory soft limit, ulimit data/rss, and cgroup cpu.stat helpers.
+- Added Python, Java, Go, and Rust E0499/E0505 error detectors.
+- Added Raygun, Bugsnag, Rollbar, and Prometheus counter exporters.
+- Added `/stats/stderr-runs` and `/stats/extended-percentiles` API endpoints and CLI subcommands.
