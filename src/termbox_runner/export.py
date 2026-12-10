@@ -953,3 +953,10 @@ def generate_rollbar_payload(manifest: RunManifest, access_token: str = "token")
             "body": {"message": {"body": f"Run {manifest.run_id} exit={manifest.exit_code}"}},
         },
     }
+
+def format_prometheus_counter_line(metric_name: str, count: int, labels: dict[str, str] | None = None) -> str:
+    """Format Prometheus counter total exposition line."""
+    if not labels:
+        return f"{metric_name}_total {count}"
+    label_str = ",".join(f'{k}="{v}"' for k, v in sorted(labels.items()))
+    return f"{metric_name}_total{{{label_str}}} {count}"
