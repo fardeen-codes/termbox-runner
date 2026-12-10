@@ -376,3 +376,19 @@ def test_batch_253_rolling_slo_and_otel():
     assert "dur_count 2" in format_prometheus_summary_totals("dur", [1.0, 2.0])
     assert calculate_error_budget_remaining_pct(0.5, 1.0) == 50.0
     assert calculate_slo_burn_rate(2.0, 1.0) == 2.0
+
+
+async def test_batch_54_v19_telemetry_and_storage(tmp_path):
+    from termbox_runner.telemetry import calculate_p01, calculate_p15, calculate_p85, calculate_p98
+    from termbox_runner.storage import RunStorage, query_runs_with_stderr, count_runs_with_stderr, get_run_status
+    vals = [float(i) for i in range(1, 101)]
+    assert calculate_p01(vals) == 2.0
+    assert calculate_p15(vals) == 16.0
+    assert calculate_p85(vals) == 86.0
+    assert calculate_p98(vals) == 99.0
+    storage = RunStorage(str(tmp_path / "v19_stderr.db"))
+    await storage.init_db()
+    assert await query_runs_with_stderr(storage) == []
+    assert await count_runs_with_stderr(storage) == 0
+    assert await get_run_status(storage, "missing") is None
+    await storage.close()
