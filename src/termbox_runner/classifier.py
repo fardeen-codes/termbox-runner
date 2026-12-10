@@ -1213,3 +1213,7 @@ def detect_python_keyboard_interrupt(output: str) -> bool:
 def detect_python_generator_exit(output: str) -> bool:
     """Detect Python GeneratorExit exception."""
     return "generatorexit" in output.lower()
+
+def detect_java_illegal_state(output: str) -> bool:
+    """Detect Java IllegalStateException."""
+    return "java.lang.illegalstateexception" in output.lower()
