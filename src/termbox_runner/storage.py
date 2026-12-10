@@ -1352,3 +1352,10 @@ async def query_runs_with_stderr(storage, limit: int = 50) -> list[str]:
     async with conn.execute("SELECT run_id FROM runs WHERE combined_stderr IS NOT NULL AND combined_stderr != '' ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def count_runs_with_stderr(storage) -> int:
+    """Count total runs that produced non-empty stderr output."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE combined_stderr IS NOT NULL AND combined_stderr != ''") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
