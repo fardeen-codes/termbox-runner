@@ -777,3 +777,11 @@ def is_readonly_tmpfs_enabled(options: str) -> bool:
 def is_valid_seccomp_json_structure(profile: dict) -> bool:
     """Validate basic seccomp JSON profile keys ('defaultAction', 'syscalls')."""
     return isinstance(profile, dict) and "defaultAction" in profile and isinstance(profile.get("syscalls"), list)
+
+def parse_port_range(port_spec: str) -> tuple[int, int]:
+    """Parse single port or start-end port range."""
+    if "-" in port_spec:
+        start, end = port_spec.split("-", 1)
+        return int(start), int(end)
+    p = int(port_spec)
+    return p, p
