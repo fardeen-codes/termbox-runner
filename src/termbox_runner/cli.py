@@ -552,3 +552,7 @@ def cmd_burn_rate(server_url: str, budget_pct: float = 1.0):
 def cmd_stderr_runs(server_url: str, limit: int = 50):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get(f"/stats/stderr-runs?limit={limit}").json())
+
+def cmd_extended_percentiles(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/extended-percentiles").json())
