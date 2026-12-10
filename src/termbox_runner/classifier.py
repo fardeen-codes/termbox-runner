@@ -1225,3 +1225,8 @@ def detect_java_arithmetic_exception(output: str) -> bool:
 def detect_go_fatal_throw(output: str) -> bool:
     """Detect Go runtime fatal error: throw."""
     return "fatal error:" in output.lower() and "runtime." in output.lower()
+
+def detect_rust_e0499_error(output: str) -> bool:
+    """Detect Rust E0499 cannot borrow as mutable more than once at a time."""
+    low = output.lower()
+    return "e0499" in low or "cannot borrow" in low and "as mutable more than once" in low
