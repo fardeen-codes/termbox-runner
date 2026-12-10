@@ -765,3 +765,7 @@ def is_valid_annotation_key(key: str) -> bool:
 def is_valid_cpu_period_us(period_us: int) -> bool:
     """Validate CFS CPU period in microseconds [1000, 1000000]."""
     return 1000 <= period_us <= 1000000
+
+def is_valid_memory_soft_limit_mb(soft_mb: int, hard_mb: int) -> bool:
+    """Ensure soft memory limit does not exceed hard limit."""
+    return 8 <= soft_mb <= hard_mb
