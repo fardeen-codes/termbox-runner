@@ -922,3 +922,13 @@ def format_ansi_yellow(text: str) -> str:
 def format_ansi_cyan(text: str) -> str:
     """Wrap text in ANSI cyan escape codes."""
     return f"\033[36m{text}\033[0m"
+
+def generate_raygun_payload(manifest: RunManifest) -> dict:
+    """Construct Raygun error tracking payload for failed runs."""
+    return {
+        "occurredOn": "2026-12-10T00:00:00Z",
+        "details": {
+            "machineName": "termbox-sandbox",
+            "error": {"message": f"Run {manifest.run_id} exited {manifest.exit_code}"},
+        },
+    }
