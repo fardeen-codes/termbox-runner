@@ -1192,3 +1192,8 @@ def detect_eaddrinuse_error(output: str) -> bool:
     """Detect EADDRINUSE address already in use."""
     low = output.lower()
     return "address already in use" in low or "eaddrinuse" in low
+
+def detect_python_memory_traceback(output: str) -> bool:
+    """Detect Python MemoryError inside a traceback."""
+    low = output.lower()
+    return "traceback" in low and "memoryerror" in low
