@@ -212,3 +212,12 @@ def test_batch_253_rust_jvm_ruby_php_and_infra_templates():
         "jsonlint-check", "toml-sort-check",
     ):
         assert tid in TEMPLATES
+
+
+def test_batch_54_v19_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    for tid in (
+        "pytest-sugar", "pytest-clarity", "pytest-picked", "hypothesis-ghostwriter",
+        "mutmut-py", "jest-coverage", "vitest-coverage", "go-test-json", "rust-expand", "rust-bloat",
+    ):
+        assert tid in TEMPLATES
