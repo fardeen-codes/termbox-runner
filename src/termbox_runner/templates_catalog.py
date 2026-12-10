@@ -640,3 +640,5 @@ TEMPLATES["pytest-picked"] = BenchmarkTemplate(id="pytest-picked", name="Pytest 
 TEMPLATES["hypothesis-ghostwriter"] = BenchmarkTemplate(id="hypothesis-ghostwriter", name="Hypothesis Ghostwriter", category="Testing", description="Generates property-based tests automatically.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Ghostwriter OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["mutmut-py"] = BenchmarkTemplate(id="mutmut-py", name="Mutmut Mutation Testing", category="Testing", description="Runs Python mutation testing with mutmut.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Mutmut OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["jest-coverage"] = BenchmarkTemplate(id="jest-coverage", name="Jest Coverage Report", category="JavaScript", description="Runs Jest with coverage thresholds.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
