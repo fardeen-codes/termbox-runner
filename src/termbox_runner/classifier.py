@@ -1230,3 +1230,8 @@ def detect_rust_e0499_error(output: str) -> bool:
     """Detect Rust E0499 cannot borrow as mutable more than once at a time."""
     low = output.lower()
     return "e0499" in low or "cannot borrow" in low and "as mutable more than once" in low
+
+def detect_rust_e0505_error(output: str) -> bool:
+    """Detect Rust E0505 cannot move out because it is borrowed."""
+    low = output.lower()
+    return "e0505" in low or ("cannot move out of" in low and "because it is borrowed" in low)
