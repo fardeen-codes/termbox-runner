@@ -632,3 +632,5 @@ TEMPLATES["jsonlint-check"] = BenchmarkTemplate(id="jsonlint-check", name="JSON 
 TEMPLATES["toml-sort-check"] = BenchmarkTemplate(id="toml-sort-check", name="TOML Sort Validator", category="Linting", description="Validates TOML formatting and key sorting.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo TOML OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["pytest-sugar"] = BenchmarkTemplate(id="pytest-sugar", name="Pytest Sugar Output", category="Testing", description="Runs pytest with enhanced progress bar output.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Sugar OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["pytest-clarity"] = BenchmarkTemplate(id="pytest-clarity", name="Pytest Clarity Diff", category="Testing", description="Runs pytest with colourful assertion diffs.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Clarity OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
