@@ -761,3 +761,7 @@ def is_valid_annotation_key(key: str) -> bool:
     """Validate reverse-DNS or alphanumeric annotation key."""
     import re
     return bool(re.match(r"^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,127}$", key))
+
+def is_valid_cpu_period_us(period_us: int) -> bool:
+    """Validate CFS CPU period in microseconds [1000, 1000000]."""
+    return 1000 <= period_us <= 1000000
