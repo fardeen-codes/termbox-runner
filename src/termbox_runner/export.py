@@ -965,3 +965,12 @@ def format_markdown_checklist_item(manifest: RunManifest) -> str:
     """Format GitHub Flavored Markdown task list item for run."""
     mark = "x" if manifest.exit_code == 0 else " "
     return f"- [{mark}] `{manifest.run_id}` ({manifest.duration_ms:.1f}ms)"
+
+def format_pretty_json_summary(manifest: RunManifest) -> str:
+    """Format indented JSON summary for CLI or report output."""
+    import json
+    return json.dumps({
+        "run_id": manifest.run_id,
+        "exit_code": manifest.exit_code,
+        "duration_ms": manifest.duration_ms,
+    }, indent=2)
