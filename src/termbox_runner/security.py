@@ -797,3 +797,12 @@ def is_valid_ulimit_data(data_bytes: int) -> bool:
 def is_valid_ulimit_rss(rss_bytes: int) -> bool:
     """Validate RLIMIT_RSS resident set size in bytes or unlimited (-1)."""
     return rss_bytes == -1 or rss_bytes >= 1048576
+
+def parse_cgroup_cpu_stat(raw_stat: str) -> dict[str, int]:
+    """Parse cgroup v2 cpu.stat key-value lines into a dictionary."""
+    result = {}
+    for line in raw_stat.splitlines():
+        parts = line.strip().split()
+        if len(parts) == 2 and parts[1].isdigit():
+            result[parts[0]] = int(parts[1])
+    return result
