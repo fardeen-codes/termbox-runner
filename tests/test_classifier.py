@@ -648,3 +648,28 @@ def test_batch_253_git_pkg_rust_go_ts_and_posix_detectors():
     assert detect_eacces_error("EACCES: permission denied") is True
     assert detect_emfile_too_many_open_files("OSError: [Errno 24] Too many open files") is True
     assert detect_eaddrinuse_error("OSError: [Errno 98] Address already in use") is True
+
+
+def test_batch_54_v19_classifiers():
+    from termbox_runner.classifier import (
+        detect_python_memory_traceback,
+        count_recursion_frames,
+        detect_python_system_exit,
+        detect_python_keyboard_interrupt,
+        detect_python_generator_exit,
+        detect_java_illegal_state,
+        detect_java_arithmetic_exception,
+        detect_go_fatal_throw,
+        detect_rust_e0499_error,
+        detect_rust_e0505_error,
+    )
+    assert detect_python_memory_traceback("Traceback (most recent call last):\nMemoryError") is True
+    assert count_recursion_frames('  File "a.py", line 1\n  File "b.py", line 2') == 2
+    assert detect_python_system_exit("SystemExit: 1") is True
+    assert detect_python_keyboard_interrupt("KeyboardInterrupt") is True
+    assert detect_python_generator_exit("GeneratorExit") is True
+    assert detect_java_illegal_state("java.lang.IllegalStateException: closed") is True
+    assert detect_java_arithmetic_exception("java.lang.ArithmeticException: / by zero") is True
+    assert detect_go_fatal_throw("fatal error: runtime.throw called") is True
+    assert detect_rust_e0499_error("error[E0499]: cannot borrow `x` as mutable more than once") is True
+    assert detect_rust_e0505_error("error[E0505]: cannot move out of `x` because it is borrowed") is True
