@@ -1272,3 +1272,8 @@ async def get_burn_rate_endpoint(budget_pct: float = 1.0, storage: RunStorage = 
         "burn_rate": calculate_slo_burn_rate(err_pct, budget_pct),
         "budget_remaining_pct": calculate_error_budget_remaining_pct(err_pct, budget_pct),
     }
+
+@app.get("/stats/stderr-runs")
+async def get_stderr_runs_endpoint(limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import query_runs_with_stderr, count_runs_with_stderr
+    return {"count": await count_runs_with_stderr(storage), "run_ids": await query_runs_with_stderr(storage, limit)}
