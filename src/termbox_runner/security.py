@@ -785,3 +785,7 @@ def parse_port_range(port_spec: str) -> tuple[int, int]:
         return int(start), int(end)
     p = int(port_spec)
     return p, p
+
+def is_valid_volume_option(opt: str) -> bool:
+    """Validate Docker volume mount option ('ro', 'rw', 'z', 'Z', 'nocopy')."""
+    return opt in ("ro", "rw", "z", "Z", "nocopy")
