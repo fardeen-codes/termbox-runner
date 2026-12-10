@@ -1359,3 +1359,10 @@ async def count_runs_with_stderr(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE combined_stderr IS NOT NULL AND combined_stderr != ''") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def get_run_status(storage, run_id: str) -> str | None:
+    """Fetch status string for run_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT status FROM runs WHERE run_id = ?", (run_id,)) as cur:
+        row = await cur.fetchone()
+        return row[0] if row else None
