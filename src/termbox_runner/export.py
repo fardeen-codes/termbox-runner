@@ -942,3 +942,14 @@ def generate_bugsnag_payload(manifest: RunManifest, api_key: str = "key") -> dic
             "metaData": {"run": {"run_id": manifest.run_id, "duration_ms": manifest.duration_ms}},
         }],
     }
+
+def generate_rollbar_payload(manifest: RunManifest, access_token: str = "token") -> dict:
+    """Construct Rollbar item payload."""
+    return {
+        "access_token": access_token,
+        "data": {
+            "environment": "sandbox",
+            "level": "info" if manifest.exit_code == 0 else "error",
+            "body": {"message": {"body": f"Run {manifest.run_id} exit={manifest.exit_code}"}},
+        },
+    }
