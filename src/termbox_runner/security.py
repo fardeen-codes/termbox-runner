@@ -773,3 +773,7 @@ def is_valid_memory_soft_limit_mb(soft_mb: int, hard_mb: int) -> bool:
 def is_readonly_tmpfs_enabled(options: str) -> bool:
     """Check if tmpfs mount options string includes 'ro'."""
     return "ro" in [opt.strip().lower() for opt in options.split(",")]
+
+def is_valid_seccomp_json_structure(profile: dict) -> bool:
+    """Validate basic seccomp JSON profile keys ('defaultAction', 'syscalls')."""
+    return isinstance(profile, dict) and "defaultAction" in profile and isinstance(profile.get("syscalls"), list)
