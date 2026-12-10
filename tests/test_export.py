@@ -432,3 +432,27 @@ def test_batch_253_markup_ci_and_ansi_formatters():
     assert "\033[31m" in format_ansi_red("err")
     assert "\033[33m" in format_ansi_yellow("warn")
     assert "\033[36m" in format_ansi_cyan("info")
+
+
+def test_batch_54_v19_exporters():
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.export import (
+        generate_raygun_payload,
+        generate_bugsnag_payload,
+        generate_rollbar_payload,
+        format_prometheus_counter_line,
+        format_markdown_checklist_item,
+        format_pretty_json_summary,
+    )
+    m = RunManifest(
+        run_id="run-v19-exp",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=0,
+        duration_ms=25.0,
+    )
+    assert "run-v19-exp" in generate_raygun_payload(m)["details"]["error"]["message"]
+    assert generate_bugsnag_payload(m)["events"][0]["metaData"]["run"]["run_id"] == "run-v19-exp"
+    assert generate_rollbar_payload(m)["data"]["level"] == "info"
+    assert format_prometheus_counter_line("runs", 5, {"env": "prod"}) == 'runs_total{env="prod"} 5'
+    assert format_markdown_checklist_item(m) == "- [x] `run-v19-exp` (25.0ms)"
+    assert '"run_id": "run-v19-exp"' in format_pretty_json_summary(m)
