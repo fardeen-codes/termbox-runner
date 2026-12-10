@@ -932,3 +932,13 @@ def generate_raygun_payload(manifest: RunManifest) -> dict:
             "error": {"message": f"Run {manifest.run_id} exited {manifest.exit_code}"},
         },
     }
+
+def generate_bugsnag_payload(manifest: RunManifest, api_key: str = "key") -> dict:
+    """Construct Bugsnag Error Reporting API payload."""
+    return {
+        "apiKey": api_key,
+        "events": [{
+            "exceptions": [{"errorClass": "TermboxRunFailure", "message": f"Exit code {manifest.exit_code}"}],
+            "metaData": {"run": {"run_id": manifest.run_id, "duration_ms": manifest.duration_ms}},
+        }],
+    }
