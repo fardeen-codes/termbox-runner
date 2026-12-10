@@ -1201,3 +1201,7 @@ def detect_python_memory_traceback(output: str) -> bool:
 def count_recursion_frames(output: str) -> int:
     """Count repeated stack frames in Python traceback output."""
     return sum(1 for line in output.splitlines() if line.strip().startswith("File "))
+
+def detect_python_system_exit(output: str) -> bool:
+    """Detect Python SystemExit exception."""
+    return "systemexit:" in output.lower()
