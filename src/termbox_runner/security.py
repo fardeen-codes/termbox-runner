@@ -806,3 +806,9 @@ def parse_cgroup_cpu_stat(raw_stat: str) -> dict[str, int]:
         if len(parts) == 2 and parts[1].isdigit():
             result[parts[0]] = int(parts[1])
     return result
+
+def sanitize_rfc1123_hostname(hostname: str) -> str:
+    """Sanitize string into valid RFC 1123 lowercase hostname label."""
+    import re
+    clean = re.sub(r"[^a-z0-9-]", "-", hostname.lower()).strip("-")
+    return clean[:63].rstrip("-") or "sandbox"
