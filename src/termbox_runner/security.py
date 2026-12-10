@@ -793,3 +793,7 @@ def is_valid_volume_option(opt: str) -> bool:
 def is_valid_ulimit_data(data_bytes: int) -> bool:
     """Validate RLIMIT_DATA heap size in bytes or unlimited (-1)."""
     return data_bytes == -1 or data_bytes >= 1048576
+
+def is_valid_ulimit_rss(rss_bytes: int) -> bool:
+    """Validate RLIMIT_RSS resident set size in bytes or unlimited (-1)."""
+    return rss_bytes == -1 or rss_bytes >= 1048576
