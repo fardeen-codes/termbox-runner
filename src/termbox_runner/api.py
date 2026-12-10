@@ -1277,3 +1277,16 @@ async def get_burn_rate_endpoint(budget_pct: float = 1.0, storage: RunStorage = 
 async def get_stderr_runs_endpoint(limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import query_runs_with_stderr, count_runs_with_stderr
     return {"count": await count_runs_with_stderr(storage), "run_ids": await query_runs_with_stderr(storage, limit)}
+
+@app.get("/stats/extended-percentiles")
+async def get_extended_percentiles_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import calculate_p01, calculate_p15, calculate_p85, calculate_p98
+    return {
+        "p01_ms": calculate_p01(durs),
+        "p15_ms": calculate_p15(durs),
+        "p85_ms": calculate_p85(durs),
+        "p98_ms": calculate_p98(durs),
+        "samples": len(durs),
+    }
