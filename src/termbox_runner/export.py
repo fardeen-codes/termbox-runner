@@ -960,3 +960,8 @@ def format_prometheus_counter_line(metric_name: str, count: int, labels: dict[st
         return f"{metric_name}_total {count}"
     label_str = ",".join(f'{k}="{v}"' for k, v in sorted(labels.items()))
     return f"{metric_name}_total{{{label_str}}} {count}"
+
+def format_markdown_checklist_item(manifest: RunManifest) -> str:
+    """Format GitHub Flavored Markdown task list item for run."""
+    mark = "x" if manifest.exit_code == 0 else " "
+    return f"- [{mark}] `{manifest.run_id}` ({manifest.duration_ms:.1f}ms)"
