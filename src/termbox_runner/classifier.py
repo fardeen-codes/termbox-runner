@@ -1217,3 +1217,7 @@ def detect_python_generator_exit(output: str) -> bool:
 def detect_java_illegal_state(output: str) -> bool:
     """Detect Java IllegalStateException."""
     return "java.lang.illegalstateexception" in output.lower()
+
+def detect_java_arithmetic_exception(output: str) -> bool:
+    """Detect Java ArithmeticException (e.g. / by zero)."""
+    return "java.lang.arithmeticexception" in output.lower()
