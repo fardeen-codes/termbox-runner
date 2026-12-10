@@ -700,3 +700,10 @@ def calculate_p995(durations: list[float]) -> float:
     s = sorted(durations)
     idx = min(int(len(s) * 0.995), len(s) - 1)
     return s[idx]
+
+def calculate_p01(durations: list[float]) -> float:
+    """Calculate 1st percentile ultra-fast latency."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[int(len(s) * 0.01)]
