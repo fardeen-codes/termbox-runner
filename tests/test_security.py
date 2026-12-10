@@ -466,3 +466,29 @@ def test_batch_253_network_paths_and_clamps():
     assert clamp_cpu_count(0.01) == 0.1
     assert is_valid_label_count({"a": "b"}) is True
     assert is_valid_annotation_key("io.termbox.run/id") is True
+
+
+def test_batch_54_v19_security():
+    from termbox_runner.security import (
+        is_valid_cpu_period_us,
+        is_valid_memory_soft_limit_mb,
+        is_readonly_tmpfs_enabled,
+        is_valid_seccomp_json_structure,
+        parse_port_range,
+        is_valid_volume_option,
+        is_valid_ulimit_data,
+        is_valid_ulimit_rss,
+        parse_cgroup_cpu_stat,
+        sanitize_rfc1123_hostname,
+    )
+    assert is_valid_cpu_period_us(100000) is True
+    assert is_valid_memory_soft_limit_mb(128, 256) is True
+    assert is_readonly_tmpfs_enabled("ro,noexec") is True
+    assert is_valid_seccomp_json_structure({"defaultAction": "SCMP_ACT_ERRNO", "syscalls": []}) is True
+    assert parse_port_range("8000-8010") == (8000, 8010)
+    assert is_valid_volume_option("ro") is True
+    assert is_valid_ulimit_data(-1) is True
+    assert is_valid_ulimit_rss(10485760) is True
+    parsed = parse_cgroup_cpu_stat("usage_usec 12345\nnr_periods 10")
+    assert parsed["usage_usec"] == 12345
+    assert sanitize_rfc1123_hostname("My_Host!") == "my-host"
