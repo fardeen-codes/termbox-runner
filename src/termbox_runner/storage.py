@@ -1401,3 +1401,10 @@ async def get_latest_exit_code_for_image(storage, image: str) -> int | None:
     async with conn.execute("SELECT exit_code FROM runs WHERE image = ? ORDER BY created_at DESC LIMIT 1", (image,)) as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def get_max_duration_for_image(storage, image: str) -> float:
+    """Fetch maximum recorded duration_ms for a container image."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT MAX(duration_ms) FROM runs WHERE image = ?", (image,)) as cur:
+        row = await cur.fetchone()
+        return float(row[0]) if row and row[0] is not None else 0.0
