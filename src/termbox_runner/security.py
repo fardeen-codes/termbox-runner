@@ -853,3 +853,7 @@ def is_oom_exit_code(exit_code: int) -> bool:
 def is_timeout_exit_code(exit_code: int) -> bool:
     """Check if exit code corresponds to timeout (124)."""
     return exit_code == 124
+
+def is_sigterm_exit_code(exit_code: int) -> bool:
+    """Check if exit code corresponds to SIGTERM (143)."""
+    return exit_code == 143
