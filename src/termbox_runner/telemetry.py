@@ -762,3 +762,9 @@ def calculate_percentile_rank(value: float, durations: list[float]) -> float:
         return 0.0
     le = sum(1 for d in durations if d <= value)
     return (le / len(durations)) * 100.0
+
+def estimate_throughput_tpm(task_count: int, total_time_ms: float) -> float:
+    """Estimate tasks per minute (TPM) throughput."""
+    if total_time_ms <= 0:
+        return 0.0
+    return (task_count / total_time_ms) * 60000.0
