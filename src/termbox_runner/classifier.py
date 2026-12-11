@@ -1268,3 +1268,7 @@ def detect_java_number_format(output: str) -> bool:
 def detect_go_divide_by_zero(output: str) -> bool:
     """Detect Go runtime integer divide by zero panic."""
     return "runtime error: integer divide by zero" in output.lower()
+
+def detect_go_slice_bounds_panic(output: str) -> bool:
+    """Detect Go runtime slice bounds out of range panic."""
+    return "runtime error: slice bounds out of range" in output.lower()
