@@ -735,3 +735,10 @@ def calculate_p30(durations: list[float]) -> float:
         return 0.0
     s = sorted(durations)
     return s[int(len(s) * 0.30)]
+
+def calculate_p70(durations: list[float]) -> float:
+    """Calculate 70th percentile duration."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[min(int(len(s) * 0.70), len(s) - 1)]
