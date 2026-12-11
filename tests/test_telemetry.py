@@ -392,3 +392,21 @@ async def test_batch_54_v19_telemetry_and_storage(tmp_path):
     assert await count_runs_with_stderr(storage) == 0
     assert await get_run_status(storage, "missing") is None
     await storage.close()
+
+
+def test_batch_78_v20_telemetry():
+    from termbox_runner.telemetry import (
+        calculate_p30,
+        calculate_p70,
+        calculate_winsorized_mean,
+        calculate_percentile_rank,
+        estimate_throughput_tpm,
+        calculate_tail_latency_ratio,
+    )
+    vals = [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0]
+    assert calculate_p30(vals) == 40.0
+    assert calculate_p70(vals) == 80.0
+    assert calculate_winsorized_mean([1.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 100.0], 0.1) == 10.0
+    assert calculate_percentile_rank(50.0, vals) == 50.0
+    assert estimate_throughput_tpm(10, 60000.0) == 10.0
+    assert calculate_tail_latency_ratio(vals) > 1.0
