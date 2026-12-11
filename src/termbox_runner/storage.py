@@ -1394,3 +1394,10 @@ async def count_runs_by_task_id(storage, task_id: str) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE task_id = ?", (task_id,)) as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def get_latest_exit_code_for_image(storage, image: str) -> int | None:
+    """Fetch most recent exit_code recorded for a container image."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT exit_code FROM runs WHERE image = ? ORDER BY created_at DESC LIMIT 1", (image,)) as cur:
+        row = await cur.fetchone()
+        return row[0] if row else None
