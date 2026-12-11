@@ -1282,3 +1282,7 @@ def detect_rust_e0308_error(output: str) -> bool:
     """Detect Rust E0308 mismatched types compiler error."""
     low = output.lower()
     return "e0308" in low or "mismatched types" in low
+
+def detect_node_uri_error(output: str) -> bool:
+    """Detect Node.js URIError."""
+    return "urierror:" in output.lower()
