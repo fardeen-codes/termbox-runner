@@ -666,3 +666,5 @@ TEMPLATES["node-autocannon"] = BenchmarkTemplate(id="node-autocannon", name="Aut
 TEMPLATES["go-pprof-cpu"] = BenchmarkTemplate(id="go-pprof-cpu", name="Go Pprof CPU Profile", category="Performance", description="Captures Go CPU profile via go test -cpuprofile.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["rust-flamegraph"] = BenchmarkTemplate(id="rust-flamegraph", name="Rust Cargo Flamegraph", category="Performance", description="Generates flamegraphs for Rust binaries.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["rust-hyperfine"] = BenchmarkTemplate(id="rust-hyperfine", name="Hyperfine CLI Benchmark", category="Performance", description="Runs statistical CLI command benchmarking.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Hyperfine OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=15.0)))
