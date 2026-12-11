@@ -841,3 +841,7 @@ def is_valid_mount_propagation(prop: str) -> bool:
 def is_isolated_ipc_mode(mode: str) -> bool:
     """Ensure container IPC mode is private or none (not host)."""
     return mode.lower() in ("private", "none", "")
+
+def is_valid_dns_option(opt: str) -> bool:
+    """Validate resolv.conf DNS option string."""
+    return opt.split(":", 1)[0] in ("ndots", "timeout", "attempts", "rotate", "no-aaaa")
