@@ -1264,3 +1264,7 @@ def detect_java_unsupported_operation(output: str) -> bool:
 def detect_java_number_format(output: str) -> bool:
     """Detect Java NumberFormatException."""
     return "java.lang.numberformatexception" in output.lower()
+
+def detect_go_divide_by_zero(output: str) -> bool:
+    """Detect Go runtime integer divide by zero panic."""
+    return "runtime error: integer divide by zero" in output.lower()
