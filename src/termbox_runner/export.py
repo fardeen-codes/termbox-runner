@@ -1019,3 +1019,7 @@ def get_webhook_event_header(event_type: str = "run.completed") -> dict[str, str
 def wrap_markdown_details(summary: str, body: str) -> str:
     """Wrap body in GitHub-compatible HTML <details> collapsible block."""
     return f"<details><summary>{summary}</summary>\n\n{body}\n\n</details>"
+
+def format_markdown_hr() -> str:
+    """Return Markdown horizontal divider."""
+    return "\n---\n"
