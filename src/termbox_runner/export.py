@@ -1015,3 +1015,7 @@ def generate_cloudevent_envelope(manifest: RunManifest) -> dict:
 def get_webhook_event_header(event_type: str = "run.completed") -> dict[str, str]:
     """Return standard webhook event headers."""
     return {"X-Termbox-Event": event_type, "Content-Type": "application/json"}
+
+def wrap_markdown_details(summary: str, body: str) -> str:
+    """Wrap body in GitHub-compatible HTML <details> collapsible block."""
+    return f"<details><summary>{summary}</summary>\n\n{body}\n\n</details>"
