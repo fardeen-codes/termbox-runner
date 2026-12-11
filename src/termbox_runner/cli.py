@@ -556,3 +556,7 @@ def cmd_stderr_runs(server_url: str, limit: int = 50):
 def cmd_extended_percentiles(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/extended-percentiles").json())
+
+def cmd_stdout_runs(server_url: str, limit: int = 50):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get(f"/stats/stdout-runs?limit={limit}").json())
