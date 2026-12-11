@@ -664,3 +664,5 @@ TEMPLATES["node-clinic"] = BenchmarkTemplate(id="node-clinic", name="Node Clinic
 TEMPLATES["node-autocannon"] = BenchmarkTemplate(id="node-autocannon", name="Autocannon HTTP Load", category="Performance", description="Runs fast HTTP/1.1 benchmarking with autocannon.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["go-pprof-cpu"] = BenchmarkTemplate(id="go-pprof-cpu", name="Go Pprof CPU Profile", category="Performance", description="Captures Go CPU profile via go test -cpuprofile.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["rust-flamegraph"] = BenchmarkTemplate(id="rust-flamegraph", name="Rust Cargo Flamegraph", category="Performance", description="Generates flamegraphs for Rust binaries.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
