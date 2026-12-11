@@ -1256,3 +1256,7 @@ def detect_python_weakref_error(output: str) -> bool:
 def detect_python_tab_error(output: str) -> bool:
     """Detect Python TabError inconsistent use of tabs and spaces."""
     return "taberror:" in output.lower()
+
+def detect_java_unsupported_operation(output: str) -> bool:
+    """Detect Java UnsupportedOperationException."""
+    return "java.lang.unsupportedoperationexception" in output.lower()
