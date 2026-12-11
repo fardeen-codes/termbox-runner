@@ -670,3 +670,5 @@ TEMPLATES["rust-flamegraph"] = BenchmarkTemplate(id="rust-flamegraph", name="Rus
 TEMPLATES["rust-hyperfine"] = BenchmarkTemplate(id="rust-hyperfine", name="Hyperfine CLI Benchmark", category="Performance", description="Runs statistical CLI command benchmarking.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Hyperfine OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=15.0)))
 
 TEMPLATES["trufflehog-scan"] = BenchmarkTemplate(id="trufflehog-scan", name="TruffleHog Secret Scan", category="Security", description="Scans repositories for verified secrets.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo TruffleHog OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["syft-sbom"] = BenchmarkTemplate(id="syft-sbom", name="Syft SBOM Generator", category="Security", description="Generates CycloneDX/SPDX SBOMs with Syft.", task=TaskSubmission(image="anchore/syft:latest", main_cmd="syft version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
