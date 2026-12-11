@@ -755,3 +755,10 @@ def calculate_winsorized_mean(durations: list[float], ratio: float = 0.1) -> flo
     high_val = s[len(s) - 1 - k]
     clamped = [max(low_val, min(high_val, x)) for x in s]
     return sum(clamped) / len(clamped)
+
+def calculate_percentile_rank(value: float, durations: list[float]) -> float:
+    """Return percentage [0.0, 100.0] of samples <= value."""
+    if not durations:
+        return 0.0
+    le = sum(1 for d in durations if d <= value)
+    return (le / len(durations)) * 100.0
