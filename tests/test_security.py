@@ -492,3 +492,32 @@ def test_batch_54_v19_security():
     parsed = parse_cgroup_cpu_stat("usage_usec 12345\nnr_periods 10")
     assert parsed["usage_usec"] == 12345
     assert sanitize_rfc1123_hostname("My_Host!") == "my-host"
+
+
+def test_batch_78_v20_security():
+    from termbox_runner.security import (
+        is_valid_mqueue_msg_max,
+        format_cgroup_memory_min,
+        format_cgroup_memory_low,
+        is_valid_seccomp_arch,
+        normalize_cap_prefix,
+        is_valid_mount_propagation,
+        is_isolated_ipc_mode,
+        is_valid_dns_option,
+        is_oom_exit_code,
+        is_timeout_exit_code,
+        is_sigterm_exit_code,
+        is_sigsegv_exit_code,
+    )
+    assert is_valid_mqueue_msg_max(10) is True
+    assert format_cgroup_memory_min(1024) == "1024"
+    assert format_cgroup_memory_low(512) == "512"
+    assert is_valid_seccomp_arch("SCMP_ARCH_X86_64") is True
+    assert normalize_cap_prefix("net_raw") == "CAP_NET_RAW"
+    assert is_valid_mount_propagation("rprivate") is True
+    assert is_isolated_ipc_mode("private") is True
+    assert is_valid_dns_option("ndots:5") is True
+    assert is_oom_exit_code(137) is True
+    assert is_timeout_exit_code(124) is True
+    assert is_sigterm_exit_code(143) is True
+    assert is_sigsegv_exit_code(139) is True
