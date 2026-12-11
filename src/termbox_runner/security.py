@@ -816,3 +816,7 @@ def sanitize_rfc1123_hostname(hostname: str) -> str:
 def is_valid_mqueue_msg_max(val: int) -> bool:
     """Validate fs.mqueue.msg_max sysctl [1, 65536]."""
     return 1 <= val <= 65536
+
+def format_cgroup_memory_min(bytes_val: int) -> str:
+    """Format cgroup v2 memory.min protection value."""
+    return str(max(0, bytes_val))
