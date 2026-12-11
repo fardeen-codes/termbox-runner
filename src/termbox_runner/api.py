@@ -1307,3 +1307,8 @@ async def get_tail_ratio_endpoint(storage: RunStorage = Depends(get_storage_depe
         "tpm": estimate_throughput_tpm(len(durs), total_ms),
         "samples": len(durs),
     }
+
+@app.get("/runs/filter/task/{task_id}")
+async def get_runs_for_task_endpoint(task_id: str, limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import query_runs_by_task_id, count_runs_by_task_id
+    return {"task_id": task_id, "count": await count_runs_by_task_id(storage, task_id), "run_ids": await query_runs_by_task_id(storage, task_id, limit)}
