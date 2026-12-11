@@ -1272,3 +1272,8 @@ def detect_go_divide_by_zero(output: str) -> bool:
 def detect_go_slice_bounds_panic(output: str) -> bool:
     """Detect Go runtime slice bounds out of range panic."""
     return "runtime error: slice bounds out of range" in output.lower()
+
+def detect_rust_e0596_error(output: str) -> bool:
+    """Detect Rust E0596 cannot borrow as mutable."""
+    low = output.lower()
+    return "e0596" in low or "cannot borrow" in low and "as mutable, as it is not declared as mutable" in low
