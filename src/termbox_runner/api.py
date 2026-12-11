@@ -1290,3 +1290,8 @@ async def get_extended_percentiles_endpoint(storage: RunStorage = Depends(get_st
         "p98_ms": calculate_p98(durs),
         "samples": len(durs),
     }
+
+@app.get("/stats/stdout-runs")
+async def get_stdout_runs_endpoint(limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import query_runs_with_stdout, count_runs_with_stdout
+    return {"count": await count_runs_with_stdout(storage), "run_ids": await query_runs_with_stdout(storage, limit)}
