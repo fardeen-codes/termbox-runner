@@ -982,3 +982,12 @@ def generate_cyclonedx_metadata(manifest: RunManifest) -> dict:
         "specVersion": "1.5",
         "metadata": {"component": {"type": "application", "name": manifest.run_id}},
     }
+
+def generate_spdx_header(manifest: RunManifest) -> dict:
+    """Construct minimal SPDX 2.3 document header."""
+    return {
+        "spdxVersion": "SPDX-2.3",
+        "dataLicense": "CC0-1.0",
+        "SPDXID": "SPDXRef-DOCUMENT",
+        "name": f"termbox-{manifest.run_id}",
+    }
