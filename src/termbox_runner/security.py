@@ -820,3 +820,7 @@ def is_valid_mqueue_msg_max(val: int) -> bool:
 def format_cgroup_memory_min(bytes_val: int) -> str:
     """Format cgroup v2 memory.min protection value."""
     return str(max(0, bytes_val))
+
+def format_cgroup_memory_low(bytes_val: int) -> str:
+    """Format cgroup v2 memory.low soft protection value."""
+    return str(max(0, bytes_val))
