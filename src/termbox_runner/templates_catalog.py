@@ -652,3 +652,5 @@ TEMPLATES["rust-expand"] = BenchmarkTemplate(id="rust-expand", name="Cargo Expan
 TEMPLATES["rust-bloat"] = BenchmarkTemplate(id="rust-bloat", name="Cargo Bloat Analyzer", category="Rust", description="Analyzes what takes up space in Rust binaries.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=25.0)))
 
 TEMPLATES["pytest-rerunfailures"] = BenchmarkTemplate(id="pytest-rerunfailures", name="Pytest Rerun Failures", category="Testing", description="Re-runs flaky pytest tests automatically.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Rerun OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["pytest-benchmark-compare"] = BenchmarkTemplate(id="pytest-benchmark-compare", name="Pytest Bench Compare", category="Performance", description="Compares pytest-benchmark runs against baseline.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Compare OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
