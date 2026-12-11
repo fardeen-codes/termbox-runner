@@ -833,3 +833,7 @@ def normalize_cap_prefix(cap: str) -> str:
     """Ensure capability name starts with CAP_ prefix."""
     up = cap.strip().upper()
     return up if up.startswith("CAP_") else f"CAP_{up}"
+
+def is_valid_mount_propagation(prop: str) -> bool:
+    """Validate Linux mount propagation mode."""
+    return prop in ("private", "rprivate", "slave", "rslave", "shared", "rshared")
