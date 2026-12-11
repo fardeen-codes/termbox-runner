@@ -991,3 +991,13 @@ def generate_spdx_header(manifest: RunManifest) -> dict:
         "SPDXID": "SPDXRef-DOCUMENT",
         "name": f"termbox-{manifest.run_id}",
     }
+
+def generate_otlp_span_dict(manifest: RunManifest) -> dict:
+    """Construct minimal OTLP-compatible span dictionary."""
+    return {
+        "name": "termbox.run",
+        "attributes": [
+            {"key": "termbox.run_id", "value": {"stringValue": manifest.run_id}},
+            {"key": "termbox.exit_code", "value": {"intValue": manifest.exit_code}},
+        ],
+    }
