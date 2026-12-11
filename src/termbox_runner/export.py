@@ -974,3 +974,11 @@ def format_pretty_json_summary(manifest: RunManifest) -> str:
         "exit_code": manifest.exit_code,
         "duration_ms": manifest.duration_ms,
     }, indent=2)
+
+def generate_cyclonedx_metadata(manifest: RunManifest) -> dict:
+    """Construct minimal CycloneDX BOM metadata block for a run."""
+    return {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.5",
+        "metadata": {"component": {"type": "application", "name": manifest.run_id}},
+    }
