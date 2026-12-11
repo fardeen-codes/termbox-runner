@@ -1031,3 +1031,7 @@ def serialize_manifests_jsonl(manifests: list[RunManifest]) -> str:
         json.dumps({"run_id": m.run_id, "exit_code": m.exit_code, "duration_ms": m.duration_ms})
         for m in manifests
     )
+
+def format_kv_line(key: str, value: object) -> str:
+    """Format simple key=value line."""
+    return f"{key}={value}"
