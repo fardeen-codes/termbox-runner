@@ -662,3 +662,5 @@ TEMPLATES["python-memray"] = BenchmarkTemplate(id="python-memray", name="Memray 
 TEMPLATES["node-clinic"] = BenchmarkTemplate(id="node-clinic", name="Node Clinic Profiler", category="Performance", description="Diagnoses Node.js performance bottlenecks.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["node-autocannon"] = BenchmarkTemplate(id="node-autocannon", name="Autocannon HTTP Load", category="Performance", description="Runs fast HTTP/1.1 benchmarking with autocannon.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["go-pprof-cpu"] = BenchmarkTemplate(id="go-pprof-cpu", name="Go Pprof CPU Profile", category="Performance", description="Captures Go CPU profile via go test -cpuprofile.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
