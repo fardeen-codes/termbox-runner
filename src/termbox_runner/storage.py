@@ -1366,3 +1366,10 @@ async def get_run_status(storage, run_id: str) -> str | None:
     async with conn.execute("SELECT status FROM runs WHERE run_id = ?", (run_id,)) as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def query_runs_with_stdout(storage, limit: int = 50) -> list[str]:
+    """Fetch run IDs that produced non-empty stdout output."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE combined_stdout IS NOT NULL AND combined_stdout != '' ORDER BY created_at DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
