@@ -560,3 +560,7 @@ def cmd_extended_percentiles(server_url: str):
 def cmd_stdout_runs(server_url: str, limit: int = 50):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get(f"/stats/stdout-runs?limit={limit}").json())
+
+def cmd_tail_ratio(server_url: str):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get("/stats/tail-ratio").json())
