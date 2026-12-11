@@ -1035,3 +1035,7 @@ def serialize_manifests_jsonl(manifests: list[RunManifest]) -> str:
 def format_kv_line(key: str, value: object) -> str:
     """Format simple key=value line."""
     return f"{key}={value}"
+
+def format_junit_testcase_xml(classname: str, name: str, duration_ms: float) -> str:
+    """Format a single JUnit <testcase> XML element."""
+    return f'<testcase classname="{classname}" name="{name}" time="{duration_ms / 1000.0:.3f}"/>'
