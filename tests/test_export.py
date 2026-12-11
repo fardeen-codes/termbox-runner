@@ -456,3 +456,35 @@ def test_batch_54_v19_exporters():
     assert format_prometheus_counter_line("runs", 5, {"env": "prod"}) == 'runs_total{env="prod"} 5'
     assert format_markdown_checklist_item(m) == "- [x] `run-v19-exp` (25.0ms)"
     assert '"run_id": "run-v19-exp"' in format_pretty_json_summary(m)
+
+
+def test_batch_78_v20_exporters():
+    from termbox_runner.models import RunManifest, TaskSubmission, ResourceLimits
+    from termbox_runner.export import (
+        generate_cyclonedx_metadata,
+        generate_spdx_header,
+        generate_otlp_span_dict,
+        generate_cloudevent_envelope,
+        get_webhook_event_header,
+        wrap_markdown_details,
+        format_markdown_hr,
+        serialize_manifests_jsonl,
+        format_kv_line,
+        format_junit_testcase_xml,
+    )
+    m = RunManifest(
+        run_id="run-v20-exp",
+        task=TaskSubmission(image="alpine", main_cmd="echo ok", limits=ResourceLimits(mem_limit="64m")),
+        exit_code=0,
+        duration_ms=100.0,
+    )
+    assert generate_cyclonedx_metadata(m)["bomFormat"] == "CycloneDX"
+    assert generate_spdx_header(m)["spdxVersion"] == "SPDX-2.3"
+    assert generate_otlp_span_dict(m)["name"] == "termbox.run"
+    assert generate_cloudevent_envelope(m)["specversion"] == "1.0"
+    assert get_webhook_event_header()["X-Termbox-Event"] == "run.completed"
+    assert "<details><summary>Out</summary>" in wrap_markdown_details("Out", "ok")
+    assert "---" in format_markdown_hr()
+    assert '"run-v20-exp"' in serialize_manifests_jsonl([m])
+    assert format_kv_line("a", 1) == "a=1"
+    assert 'time="0.100"' in format_junit_testcase_xml("c", "n", 100.0)
