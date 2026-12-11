@@ -1243,3 +1243,8 @@ def detect_python_stop_async_iteration(output: str) -> bool:
 def detect_python_buffer_error(output: str) -> bool:
     """Detect Python BufferError exception."""
     return "buffererror:" in output.lower()
+
+def detect_python_arithmetic_error(output: str) -> bool:
+    """Detect Python ArithmeticError or FloatingPointError."""
+    low = output.lower()
+    return "arithmeticerror:" in low or "floatingpointerror:" in low
