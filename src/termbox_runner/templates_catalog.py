@@ -660,3 +660,5 @@ TEMPLATES["python-scalene"] = BenchmarkTemplate(id="python-scalene", name="Scale
 TEMPLATES["python-memray"] = BenchmarkTemplate(id="python-memray", name="Memray Memory Profiler", category="Performance", description="Tracks Python allocations using Bloomberg Memray.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Memray OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["node-clinic"] = BenchmarkTemplate(id="node-clinic", name="Node Clinic Profiler", category="Performance", description="Diagnoses Node.js performance bottlenecks.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["node-autocannon"] = BenchmarkTemplate(id="node-autocannon", name="Autocannon HTTP Load", category="Performance", description="Runs fast HTTP/1.1 benchmarking with autocannon.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
