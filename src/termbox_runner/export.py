@@ -1011,3 +1011,7 @@ def generate_cloudevent_envelope(manifest: RunManifest) -> dict:
         "id": manifest.run_id,
         "data": {"exit_code": manifest.exit_code, "duration_ms": manifest.duration_ms},
     }
+
+def get_webhook_event_header(event_type: str = "run.completed") -> dict[str, str]:
+    """Return standard webhook event headers."""
+    return {"X-Termbox-Event": event_type, "Content-Type": "application/json"}
