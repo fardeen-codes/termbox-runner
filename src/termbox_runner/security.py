@@ -857,3 +857,7 @@ def is_timeout_exit_code(exit_code: int) -> bool:
 def is_sigterm_exit_code(exit_code: int) -> bool:
     """Check if exit code corresponds to SIGTERM (143)."""
     return exit_code == 143
+
+def is_sigsegv_exit_code(exit_code: int) -> bool:
+    """Check if exit code corresponds to SIGSEGV (139)."""
+    return exit_code == 139
