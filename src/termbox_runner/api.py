@@ -1295,3 +1295,15 @@ async def get_extended_percentiles_endpoint(storage: RunStorage = Depends(get_st
 async def get_stdout_runs_endpoint(limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import query_runs_with_stdout, count_runs_with_stdout
     return {"count": await count_runs_with_stdout(storage), "run_ids": await query_runs_with_stdout(storage, limit)}
+
+@app.get("/stats/tail-ratio")
+async def get_tail_ratio_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import calculate_tail_latency_ratio, estimate_throughput_tpm
+    total_ms = sum(durs)
+    return {
+        "tail_ratio_p99_p50": calculate_tail_latency_ratio(durs),
+        "tpm": estimate_throughput_tpm(len(durs), total_ms),
+        "samples": len(durs),
+    }
