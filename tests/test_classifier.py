@@ -673,3 +673,36 @@ def test_batch_54_v19_classifiers():
     assert detect_go_fatal_throw("fatal error: runtime.throw called") is True
     assert detect_rust_e0499_error("error[E0499]: cannot borrow `x` as mutable more than once") is True
     assert detect_rust_e0505_error("error[E0505]: cannot move out of `x` because it is borrowed") is True
+
+
+def test_batch_78_v20_classifiers():
+    from termbox_runner.classifier import (
+        detect_python_stop_async_iteration,
+        detect_python_buffer_error,
+        detect_python_arithmetic_error,
+        detect_python_weakref_error,
+        detect_python_tab_error,
+        detect_java_unsupported_operation,
+        detect_java_number_format,
+        detect_go_divide_by_zero,
+        detect_go_slice_bounds_panic,
+        detect_rust_e0596_error,
+        detect_rust_e0308_error,
+        detect_node_uri_error,
+        detect_node_ipc_closed,
+        detect_posix_epipe_error,
+    )
+    assert detect_python_stop_async_iteration("StopAsyncIteration") is True
+    assert detect_python_buffer_error("BufferError: existing exports") is True
+    assert detect_python_arithmetic_error("FloatingPointError: invalid") is True
+    assert detect_python_weakref_error("ReferenceError: weakly-referenced object no longer exists") is True
+    assert detect_python_tab_error("TabError: inconsistent use of tabs and spaces") is True
+    assert detect_java_unsupported_operation("java.lang.UnsupportedOperationException") is True
+    assert detect_java_number_format("java.lang.NumberFormatException: For input") is True
+    assert detect_go_divide_by_zero("panic: runtime error: integer divide by zero") is True
+    assert detect_go_slice_bounds_panic("panic: runtime error: slice bounds out of range") is True
+    assert detect_rust_e0596_error("error[E0596]: cannot borrow `x` as mutable") is True
+    assert detect_rust_e0308_error("error[E0308]: mismatched types") is True
+    assert detect_node_uri_error("URIError: URI malformed") is True
+    assert detect_node_ipc_closed("Error [ERR_IPC_CHANNEL_CLOSED]: Channel closed") is True
+    assert detect_posix_epipe_error("BrokenPipeError: [Errno 32] Broken pipe") is True
