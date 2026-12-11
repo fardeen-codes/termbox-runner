@@ -742,3 +742,16 @@ def calculate_p70(durations: list[float]) -> float:
         return 0.0
     s = sorted(durations)
     return s[min(int(len(s) * 0.70), len(s) - 1)]
+
+def calculate_winsorized_mean(durations: list[float], ratio: float = 0.1) -> float:
+    """Calculate winsorized mean clamping extreme tails."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    k = int(len(s) * ratio)
+    if 2 * k >= len(s):
+        return sum(s) / len(s)
+    low_val = s[k]
+    high_val = s[len(s) - 1 - k]
+    clamped = [max(low_val, min(high_val, x)) for x in s]
+    return sum(clamped) / len(clamped)
