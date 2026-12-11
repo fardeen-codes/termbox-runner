@@ -849,3 +849,7 @@ def is_valid_dns_option(opt: str) -> bool:
 def is_oom_exit_code(exit_code: int) -> bool:
     """Check if exit code corresponds to SIGKILL (137)."""
     return exit_code == 137
+
+def is_timeout_exit_code(exit_code: int) -> bool:
+    """Check if exit code corresponds to timeout (124)."""
+    return exit_code == 124
