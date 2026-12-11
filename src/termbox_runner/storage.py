@@ -1380,3 +1380,10 @@ async def count_runs_with_stdout(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE combined_stdout IS NOT NULL AND combined_stdout != ''") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def query_runs_by_task_id(storage, task_id: str, limit: int = 50) -> list[str]:
+    """Fetch run IDs matching a specific task_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE task_id = ? ORDER BY created_at DESC LIMIT ?", (task_id, limit)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
