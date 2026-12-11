@@ -1239,3 +1239,7 @@ def detect_rust_e0505_error(output: str) -> bool:
 def detect_python_stop_async_iteration(output: str) -> bool:
     """Detect Python StopAsyncIteration exception."""
     return "stopasynciteration" in output.lower()
+
+def detect_python_buffer_error(output: str) -> bool:
+    """Detect Python BufferError exception."""
+    return "buffererror:" in output.lower()
