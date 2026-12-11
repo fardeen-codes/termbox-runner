@@ -1252,3 +1252,7 @@ def detect_python_arithmetic_error(output: str) -> bool:
 def detect_python_weakref_error(output: str) -> bool:
     """Detect Python weakref ReferenceError."""
     return "referenceerror: weakly-referenced object no longer exists" in output.lower()
+
+def detect_python_tab_error(output: str) -> bool:
+    """Detect Python TabError inconsistent use of tabs and spaces."""
+    return "taberror:" in output.lower()
