@@ -97,3 +97,9 @@ def test_batch_253_cli_commands_exist():
         "cmd_slower_than", "cmd_faster_than", "cmd_burn_rate",
     ):
         assert callable(getattr(cli, fn))
+
+
+def test_batch_78_v20_cli_commands():
+    from termbox_runner import cli
+    for fn in ("cmd_stdout_runs", "cmd_tail_ratio", "cmd_task_runs"):
+        assert callable(getattr(cli, fn))
