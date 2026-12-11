@@ -1001,3 +1001,13 @@ def generate_otlp_span_dict(manifest: RunManifest) -> dict:
             {"key": "termbox.exit_code", "value": {"intValue": manifest.exit_code}},
         ],
     }
+
+def generate_cloudevent_envelope(manifest: RunManifest) -> dict:
+    """Construct CNCF CloudEvents v1.0 JSON envelope for run completion."""
+    return {
+        "specversion": "1.0",
+        "type": "io.termbox.run.completed",
+        "source": "/termbox-runner",
+        "id": manifest.run_id,
+        "data": {"exit_code": manifest.exit_code, "duration_ms": manifest.duration_ms},
+    }
