@@ -656,3 +656,5 @@ TEMPLATES["pytest-rerunfailures"] = BenchmarkTemplate(id="pytest-rerunfailures",
 TEMPLATES["pytest-benchmark-compare"] = BenchmarkTemplate(id="pytest-benchmark-compare", name="Pytest Bench Compare", category="Performance", description="Compares pytest-benchmark runs against baseline.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Compare OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["python-scalene"] = BenchmarkTemplate(id="python-scalene", name="Scalene CPU/Mem Profiler", category="Performance", description="Profiles Python CPU, GPU, and memory with Scalene.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Scalene OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["python-memray"] = BenchmarkTemplate(id="python-memray", name="Memray Memory Profiler", category="Performance", description="Tracks Python allocations using Bloomberg Memray.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Memray OK", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
