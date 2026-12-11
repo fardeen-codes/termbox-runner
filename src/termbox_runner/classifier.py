@@ -1260,3 +1260,7 @@ def detect_python_tab_error(output: str) -> bool:
 def detect_java_unsupported_operation(output: str) -> bool:
     """Detect Java UnsupportedOperationException."""
     return "java.lang.unsupportedoperationexception" in output.lower()
+
+def detect_java_number_format(output: str) -> bool:
+    """Detect Java NumberFormatException."""
+    return "java.lang.numberformatexception" in output.lower()
