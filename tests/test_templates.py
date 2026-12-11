@@ -221,3 +221,13 @@ def test_batch_54_v19_templates():
         "mutmut-py", "jest-coverage", "vitest-coverage", "go-test-json", "rust-expand", "rust-bloat",
     ):
         assert tid in TEMPLATES
+
+
+def test_batch_78_v20_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    for tid in (
+        "pytest-rerunfailures", "pytest-benchmark-compare", "python-scalene", "python-memray",
+        "node-clinic", "node-autocannon", "go-pprof-cpu", "rust-flamegraph",
+        "rust-hyperfine", "trufflehog-scan", "syft-sbom", "grype-vuln",
+    ):
+        assert tid in TEMPLATES
