@@ -1023,3 +1023,11 @@ def wrap_markdown_details(summary: str, body: str) -> str:
 def format_markdown_hr() -> str:
     """Return Markdown horizontal divider."""
     return "\n---\n"
+
+def serialize_manifests_jsonl(manifests: list[RunManifest]) -> str:
+    """Serialize multiple RunManifest objects into newline-delimited JSON."""
+    import json
+    return "\n".join(
+        json.dumps({"run_id": m.run_id, "exit_code": m.exit_code, "duration_ms": m.duration_ms})
+        for m in manifests
+    )
