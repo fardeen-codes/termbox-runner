@@ -828,3 +828,8 @@ def format_cgroup_memory_low(bytes_val: int) -> str:
 def is_valid_seccomp_arch(arch: str) -> bool:
     """Validate seccomp architecture constant."""
     return arch.upper() in ("SCMP_ARCH_X86_64", "SCMP_ARCH_AARCH64", "SCMP_ARCH_ARM", "SCMP_ARCH_RISCV64")
+
+def normalize_cap_prefix(cap: str) -> str:
+    """Ensure capability name starts with CAP_ prefix."""
+    up = cap.strip().upper()
+    return up if up.startswith("CAP_") else f"CAP_{up}"
