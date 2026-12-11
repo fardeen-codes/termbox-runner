@@ -1248,3 +1248,7 @@ def detect_python_arithmetic_error(output: str) -> bool:
     """Detect Python ArithmeticError or FloatingPointError."""
     low = output.lower()
     return "arithmeticerror:" in low or "floatingpointerror:" in low
+
+def detect_python_weakref_error(output: str) -> bool:
+    """Detect Python weakref ReferenceError."""
+    return "referenceerror: weakly-referenced object no longer exists" in output.lower()
