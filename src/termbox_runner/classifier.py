@@ -1290,3 +1290,8 @@ def detect_node_uri_error(output: str) -> bool:
 def detect_node_ipc_closed(output: str) -> bool:
     """Detect Node.js ERR_IPC_CHANNEL_CLOSED error."""
     return "err_ipc_channel_closed" in output.lower()
+
+def detect_posix_epipe_error(output: str) -> bool:
+    """Detect POSIX EPIPE broken pipe error."""
+    low = output.lower()
+    return "epipe" in low or "broken pipe" in low
