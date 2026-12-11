@@ -564,3 +564,7 @@ def cmd_stdout_runs(server_url: str, limit: int = 50):
 def cmd_tail_ratio(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/tail-ratio").json())
+
+def cmd_task_runs(server_url: str, task_id: str, limit: int = 50):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get(f"/runs/filter/task/{task_id}?limit={limit}").json())
