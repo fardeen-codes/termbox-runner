@@ -837,3 +837,7 @@ def normalize_cap_prefix(cap: str) -> str:
 def is_valid_mount_propagation(prop: str) -> bool:
     """Validate Linux mount propagation mode."""
     return prop in ("private", "rprivate", "slave", "rslave", "shared", "rshared")
+
+def is_isolated_ipc_mode(mode: str) -> bool:
+    """Ensure container IPC mode is private or none (not host)."""
+    return mode.lower() in ("private", "none", "")
