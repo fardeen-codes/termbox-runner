@@ -1235,3 +1235,7 @@ def detect_rust_e0505_error(output: str) -> bool:
     """Detect Rust E0505 cannot move out because it is borrowed."""
     low = output.lower()
     return "e0505" in low or ("cannot move out of" in low and "because it is borrowed" in low)
+
+def detect_python_stop_async_iteration(output: str) -> bool:
+    """Detect Python StopAsyncIteration exception."""
+    return "stopasynciteration" in output.lower()
