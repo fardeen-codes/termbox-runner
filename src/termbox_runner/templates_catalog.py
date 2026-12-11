@@ -672,3 +672,5 @@ TEMPLATES["rust-hyperfine"] = BenchmarkTemplate(id="rust-hyperfine", name="Hyper
 TEMPLATES["trufflehog-scan"] = BenchmarkTemplate(id="trufflehog-scan", name="TruffleHog Secret Scan", category="Security", description="Scans repositories for verified secrets.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo TruffleHog OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["syft-sbom"] = BenchmarkTemplate(id="syft-sbom", name="Syft SBOM Generator", category="Security", description="Generates CycloneDX/SPDX SBOMs with Syft.", task=TaskSubmission(image="anchore/syft:latest", main_cmd="syft version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["grype-vuln"] = BenchmarkTemplate(id="grype-vuln", name="Grype Vulnerability Scan", category="Security", description="Scans SBOMs and images for CVEs with Grype.", task=TaskSubmission(image="anchore/grype:latest", main_cmd="grype version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
