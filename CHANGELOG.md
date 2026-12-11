@@ -161,3 +161,10 @@
 - Added Python, Java, Go, and Rust E0499/E0505 error detectors.
 - Added Raygun, Bugsnag, Rollbar, and Prometheus counter exporters.
 - Added `/stats/stderr-runs` and `/stats/extended-percentiles` API endpoints and CLI subcommands.
+
+## [2.0.0] - 2026-12-11
+### Added
+- Added cgroup v2 memory.min/low, seccomp arch, mount propagation, and exit code helpers.
+- Added Python, Java, Go, Rust E0596/E0308, Node.js, and POSIX EPIPE classifiers.
+- Added 12 profiling, SBOM, and security templates (Scalene, Memray, Flamegraph, Syft, Grype, TruffleHog).
+- Added CycloneDX, SPDX, OTLP, CloudEvents v1.0 exporters, winsorized mean, tail ratio, and 3 API/CLI endpoints.
