@@ -768,3 +768,12 @@ def estimate_throughput_tpm(task_count: int, total_time_ms: float) -> float:
     if total_time_ms <= 0:
         return 0.0
     return (task_count / total_time_ms) * 60000.0
+
+def calculate_tail_latency_ratio(durations: list[float]) -> float:
+    """Calculate p99 / p50 tail amplification ratio."""
+    if not durations:
+        return 0.0
+    p50 = calculate_p50(durations)
+    if p50 <= 0:
+        return 0.0
+    return calculate_p99(durations) / p50
