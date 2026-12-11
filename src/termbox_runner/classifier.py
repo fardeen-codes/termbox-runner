@@ -1277,3 +1277,8 @@ def detect_rust_e0596_error(output: str) -> bool:
     """Detect Rust E0596 cannot borrow as mutable."""
     low = output.lower()
     return "e0596" in low or "cannot borrow" in low and "as mutable, as it is not declared as mutable" in low
+
+def detect_rust_e0308_error(output: str) -> bool:
+    """Detect Rust E0308 mismatched types compiler error."""
+    low = output.lower()
+    return "e0308" in low or "mismatched types" in low
