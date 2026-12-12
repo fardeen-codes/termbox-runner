@@ -1060,3 +1060,7 @@ def format_markdown_heading(text: str, level: int = 2) -> str:
 def format_markdown_blockquote(text: str) -> str:
     """Format multi-line Markdown blockquote."""
     return "\n".join(f"> {line}" for line in text.splitlines())
+
+def format_markdown_code_inline(text: str) -> str:
+    """Wrap text in inline Markdown backticks."""
+    return f"`{text}`"
