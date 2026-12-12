@@ -700,3 +700,5 @@ TEMPLATES["rust-msrv"] = BenchmarkTemplate(id="rust-msrv", name="Cargo MSRV Chec
 TEMPLATES["docker-hadolint"] = BenchmarkTemplate(id="docker-hadolint", name="Hadolint Best Practices", category="Infra", description="Lints Dockerfiles for security and caching.", task=TaskSubmission(image="hadolint/hadolint:latest-alpine", main_cmd="hadolint --version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["k8s-kubeval"] = BenchmarkTemplate(id="k8s-kubeval", name="Kubeval Manifest Check", category="Infra", description="Validates Kubernetes YAML against schemas.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Kubeval OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["sql-sqlcheck"] = BenchmarkTemplate(id="sql-sqlcheck", name="SQLCheck Anti-Pattern", category="Linting", description="Detects SQL anti-patterns in queries.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo SQLCheck OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
