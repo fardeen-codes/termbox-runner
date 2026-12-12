@@ -372,3 +372,26 @@ async def test_batch_78_v20_storage(tmp_path):
     assert await get_latest_exit_code_for_image(storage, "alpine:3.19") is None
     assert await get_max_duration_for_image(storage, "alpine:3.19") == 0.0
     await storage.close()
+
+
+async def test_batch_89_v21_storage(tmp_path):
+    from termbox_runner.storage import (
+        RunStorage,
+        get_run_created_at,
+        get_run_finished_at,
+        get_run_parent_id,
+        count_finished_runs,
+        count_unfinished_runs,
+        query_runs_by_duration_asc,
+        query_runs_by_duration_desc,
+    )
+    storage = RunStorage(str(tmp_path / "v21_storage.db"))
+    await storage.init_db()
+    assert await get_run_created_at(storage, "missing") is None
+    assert await get_run_finished_at(storage, "missing") is None
+    assert await get_run_parent_id(storage, "missing") is None
+    assert await count_finished_runs(storage) == 0
+    assert await count_unfinished_runs(storage) == 0
+    assert await query_runs_by_duration_asc(storage) == []
+    assert await query_runs_by_duration_desc(storage) == []
+    await storage.close()
