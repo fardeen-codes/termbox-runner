@@ -861,3 +861,7 @@ def is_sigterm_exit_code(exit_code: int) -> bool:
 def is_sigsegv_exit_code(exit_code: int) -> bool:
     """Check if exit code corresponds to SIGSEGV (139)."""
     return exit_code == 139
+
+def is_sigkill_exit_code(exit_code: int) -> bool:
+    """Check if exit code corresponds to SIGKILL (137)."""
+    return exit_code == 137
