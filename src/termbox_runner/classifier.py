@@ -1311,3 +1311,7 @@ def detect_python_file_exists_error(output: str) -> bool:
 def detect_python_not_a_directory_error(output: str) -> bool:
     """Detect Python NotADirectoryError exception."""
     return "notadirectoryerror:" in output.lower()
+
+def detect_python_interrupted_error(output: str) -> bool:
+    """Detect Python InterruptedError exception."""
+    return "interruptederror:" in output.lower()
