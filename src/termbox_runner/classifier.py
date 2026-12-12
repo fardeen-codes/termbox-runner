@@ -1295,3 +1295,7 @@ def detect_posix_epipe_error(output: str) -> bool:
     """Detect POSIX EPIPE broken pipe error."""
     low = output.lower()
     return "epipe" in low or "broken pipe" in low
+
+def detect_python_child_process_error(output: str) -> bool:
+    """Detect Python ChildProcessError exception."""
+    return "childprocesserror:" in output.lower()
