@@ -819,3 +819,13 @@ def calculate_p97(durations: list[float]) -> float:
         return 0.0
     s = sorted(durations)
     return s[min(int(len(s) * 0.97), len(s) - 1)]
+
+def calculate_quartile_dispersion(durations: list[float]) -> float:
+    """Calculate quartile coefficient of dispersion (Q3 - Q1) / (Q3 + Q1)."""
+    if len(durations) < 4:
+        return 0.0
+    q1 = calculate_p25(durations)
+    q3 = calculate_p75(durations)
+    if (q3 + q1) == 0:
+        return 0.0
+    return (q3 - q1) / (q3 + q1)
