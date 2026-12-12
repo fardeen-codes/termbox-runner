@@ -1043,3 +1043,7 @@ def format_junit_testcase_xml(classname: str, name: str, duration_ms: float) -> 
 def build_sarif_driver_block(name: str = "termbox-runner", version: str = "2.1.0") -> dict:
     """Build SARIF 2.1.0 tool.driver descriptor."""
     return {"name": name, "version": version, "informationUri": "https://github.com/termbox/termbox-runner"}
+
+def format_junit_testsuite_open(name: str, tests: int, failures: int, time_s: float) -> str:
+    """Format opening <testsuite> XML tag."""
+    return f'<testsuite name="{name}" tests="{tests}" failures="{failures}" time="{time_s:.3f}">'
