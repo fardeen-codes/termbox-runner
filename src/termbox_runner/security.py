@@ -881,3 +881,7 @@ def is_sigfpe_exit_code(exit_code: int) -> bool:
 def is_sigill_exit_code(exit_code: int) -> bool:
     """Check if exit code corresponds to SIGILL (132)."""
     return exit_code == 132
+
+def is_cmd_not_found_exit_code(exit_code: int) -> bool:
+    """Check if exit code corresponds to shell command not found (127)."""
+    return exit_code == 127
