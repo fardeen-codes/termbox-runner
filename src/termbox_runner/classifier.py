@@ -1327,3 +1327,7 @@ def detect_python_syntax_warning(output: str) -> bool:
 def detect_java_security_exception(output: str) -> bool:
     """Detect Java SecurityException."""
     return "java.lang.securityexception" in output.lower()
+
+def detect_java_interrupted_exception(output: str) -> bool:
+    """Detect Java InterruptedException."""
+    return "java.lang.interruptedexception" in output.lower()
