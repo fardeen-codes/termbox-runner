@@ -231,3 +231,14 @@ def test_batch_78_v20_templates():
         "rust-hyperfine", "trufflehog-scan", "syft-sbom", "grype-vuln",
     ):
         assert tid in TEMPLATES
+
+
+def test_batch_89_v21_templates():
+    from termbox_runner.templates_catalog import TEMPLATES
+    for tid in (
+        "pytest-env", "pytest-socket", "pytest-deadfixtures", "python-pydocstyle",
+        "python-codespell", "node-tsx-test", "node-size-limit", "go-vet-shadow",
+        "go-revive", "rust-outdated", "rust-msrv", "docker-hadolint",
+        "k8s-kubeval", "sql-sqlcheck",
+    ):
+        assert tid in TEMPLATES
