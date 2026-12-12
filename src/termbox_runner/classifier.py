@@ -1349,3 +1349,7 @@ def detect_rust_e0433_error(output: str) -> bool:
     """Detect Rust E0433 failed to resolve module or crate."""
     low = output.lower()
     return "e0433" in low or "failed to resolve:" in low
+
+def detect_node_eval_error(output: str) -> bool:
+    """Detect Node.js EvalError exception."""
+    return "evalerror:" in output.lower()
