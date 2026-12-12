@@ -1076,3 +1076,7 @@ def get_ndjson_content_type() -> str:
 def get_sarif_content_type() -> str:
     """Return standard MIME type for SARIF JSON exports."""
     return "application/sarif+json"
+
+def get_prometheus_content_type() -> str:
+    """Return Prometheus text exposition Content-Type header."""
+    return "text/plain; version=0.0.4; charset=utf-8"
