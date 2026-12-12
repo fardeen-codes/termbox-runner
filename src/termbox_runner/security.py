@@ -869,3 +869,7 @@ def is_sigkill_exit_code(exit_code: int) -> bool:
 def is_sigabrt_exit_code(exit_code: int) -> bool:
     """Check if exit code corresponds to SIGABRT (134)."""
     return exit_code == 134
+
+def is_sigbus_exit_code(exit_code: int) -> bool:
+    """Check if exit code corresponds to SIGBUS (135)."""
+    return exit_code == 135
