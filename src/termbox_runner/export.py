@@ -1072,3 +1072,7 @@ def get_runs_csv_header() -> str:
 def get_ndjson_content_type() -> str:
     """Return standard MIME type for NDJSON exports."""
     return "application/x-ndjson"
+
+def get_sarif_content_type() -> str:
+    """Return standard MIME type for SARIF JSON exports."""
+    return "application/sarif+json"
