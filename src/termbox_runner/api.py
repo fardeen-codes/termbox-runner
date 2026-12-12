@@ -1317,3 +1317,15 @@ async def get_runs_for_task_endpoint(task_id: str, limit: int = 50, storage: Run
 async def get_finished_counts_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import count_finished_runs, count_unfinished_runs
     return {"finished": await count_finished_runs(storage), "unfinished": await count_unfinished_runs(storage)}
+
+@app.get("/stats/quartile-dispersion")
+async def get_quartile_dispersion_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    runs, _ = await storage.list_runs(limit=100)
+    durs = [r.duration_ms for r in runs if r.duration_ms is not None]
+    from termbox_runner.telemetry import calculate_quartile_dispersion, calculate_p25, calculate_p75
+    return {
+        "q1_ms": calculate_p25(durs),
+        "q3_ms": calculate_p75(durs),
+        "dispersion": calculate_quartile_dispersion(durs),
+        "samples": len(durs),
+    }
