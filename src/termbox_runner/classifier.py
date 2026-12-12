@@ -1344,3 +1344,8 @@ def detect_rust_e0425_error(output: str) -> bool:
     """Detect Rust E0425 cannot find value in this scope."""
     low = output.lower()
     return "e0425" in low or "cannot find value" in low
+
+def detect_rust_e0433_error(output: str) -> bool:
+    """Detect Rust E0433 failed to resolve module or crate."""
+    low = output.lower()
+    return "e0433" in low or "failed to resolve:" in low
