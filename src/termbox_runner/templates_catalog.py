@@ -682,3 +682,5 @@ TEMPLATES["pytest-socket"] = BenchmarkTemplate(id="pytest-socket", name="Pytest 
 TEMPLATES["pytest-deadfixtures"] = BenchmarkTemplate(id="pytest-deadfixtures", name="Pytest Dead Fixtures", category="Linting", description="Detects unused pytest fixtures.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Fixtures OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["python-pydocstyle"] = BenchmarkTemplate(id="python-pydocstyle", name="Pydocstyle Docstring Check", category="Linting", description="Checks Python docstring conventions.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Pydocstyle OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["python-codespell"] = BenchmarkTemplate(id="python-codespell", name="Codespell Typo Checker", category="Linting", description="Scans codebase for common spelling mistakes.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Codespell OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
