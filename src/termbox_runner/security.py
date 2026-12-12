@@ -914,3 +914,7 @@ def build_hostname_flag(hostname: str) -> list[str]:
 def build_workdir_flag(workdir: str) -> list[str]:
     """Build Docker -w workdir CLI flags."""
     return ["-w", workdir]
+
+def build_cap_drop_all_flag() -> list[str]:
+    """Build Docker --cap-drop=ALL CLI flags."""
+    return ["--cap-drop=ALL"]
