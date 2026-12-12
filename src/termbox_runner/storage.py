@@ -1429,3 +1429,10 @@ async def get_run_parent_id(storage, run_id: str) -> str | None:
     async with conn.execute("SELECT parent_run_id FROM runs WHERE run_id = ?", (run_id,)) as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def count_finished_runs(storage) -> int:
+    """Count runs that have a non-null finished_at timestamp."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE finished_at IS NOT NULL") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
