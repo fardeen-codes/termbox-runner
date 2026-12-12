@@ -1331,3 +1331,7 @@ def detect_java_security_exception(output: str) -> bool:
 def detect_java_interrupted_exception(output: str) -> bool:
     """Detect Java InterruptedException."""
     return "java.lang.interruptedexception" in output.lower()
+
+def detect_go_closed_channel_send(output: str) -> bool:
+    """Detect Go runtime panic: send on closed channel."""
+    return "send on closed channel" in output.lower()
