@@ -1299,3 +1299,7 @@ def detect_posix_epipe_error(output: str) -> bool:
 def detect_python_child_process_error(output: str) -> bool:
     """Detect Python ChildProcessError exception."""
     return "childprocesserror:" in output.lower()
+
+def detect_python_process_lookup_error(output: str) -> bool:
+    """Detect Python ProcessLookupError exception."""
+    return "processlookuperror:" in output.lower()
