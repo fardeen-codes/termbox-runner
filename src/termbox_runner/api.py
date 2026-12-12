@@ -1334,3 +1334,8 @@ async def get_quartile_dispersion_endpoint(storage: RunStorage = Depends(get_sto
 async def get_fastest_runs_endpoint(limit: int = 20, storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import query_runs_by_duration_asc
     return {"run_ids": await query_runs_by_duration_asc(storage, limit)}
+
+@app.get("/runs/order/slowest")
+async def get_slowest_runs_endpoint(limit: int = 20, storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import query_runs_by_duration_desc
+    return {"run_ids": await query_runs_by_duration_desc(storage, limit)}
