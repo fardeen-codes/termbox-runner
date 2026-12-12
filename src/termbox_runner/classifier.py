@@ -1319,3 +1319,7 @@ def detect_python_interrupted_error(output: str) -> bool:
 def detect_python_future_warning(output: str) -> bool:
     """Detect Python FutureWarning."""
     return "futurewarning:" in output.lower()
+
+def detect_python_syntax_warning(output: str) -> bool:
+    """Detect Python SyntaxWarning."""
+    return "syntaxwarning:" in output.lower()
