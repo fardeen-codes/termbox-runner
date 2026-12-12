@@ -1039,3 +1039,7 @@ def format_kv_line(key: str, value: object) -> str:
 def format_junit_testcase_xml(classname: str, name: str, duration_ms: float) -> str:
     """Format a single JUnit <testcase> XML element."""
     return f'<testcase classname="{classname}" name="{name}" time="{duration_ms / 1000.0:.3f}"/>'
+
+def build_sarif_driver_block(name: str = "termbox-runner", version: str = "2.1.0") -> dict:
+    """Build SARIF 2.1.0 tool.driver descriptor."""
+    return {"name": name, "version": version, "informationUri": "https://github.com/termbox/termbox-runner"}
