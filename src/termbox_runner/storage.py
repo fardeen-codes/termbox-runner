@@ -1408,3 +1408,10 @@ async def get_max_duration_for_image(storage, image: str) -> float:
     async with conn.execute("SELECT MAX(duration_ms) FROM runs WHERE image = ?", (image,)) as cur:
         row = await cur.fetchone()
         return float(row[0]) if row and row[0] is not None else 0.0
+
+async def get_run_created_at(storage, run_id: str) -> str | None:
+    """Fetch ISO created_at timestamp for run_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT created_at FROM runs WHERE run_id = ?", (run_id,)) as cur:
+        row = await cur.fetchone()
+        return row[0] if row else None
