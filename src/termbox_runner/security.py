@@ -889,3 +889,7 @@ def is_cmd_not_found_exit_code(exit_code: int) -> bool:
 def is_cmd_not_executable_exit_code(exit_code: int) -> bool:
     """Check if exit code corresponds to command not executable (126)."""
     return exit_code == 126
+
+def format_cgroup_io_max(maj_min: str, rbps: int, wbps: int) -> str:
+    """Format cgroup v2 io.max rule string."""
+    return f"{maj_min} rbps={rbps} wbps={wbps}"
