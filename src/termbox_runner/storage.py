@@ -1450,3 +1450,10 @@ async def query_runs_by_duration_asc(storage, limit: int = 20) -> list[str]:
     async with conn.execute("SELECT run_id FROM runs WHERE duration_ms IS NOT NULL ORDER BY duration_ms ASC LIMIT ?", (limit,)) as cur:
         rows = await cur.fetchall()
         return [r[0] for r in rows]
+
+async def query_runs_by_duration_desc(storage, limit: int = 20) -> list[str]:
+    """Fetch run IDs ordered by descending duration_ms."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE duration_ms IS NOT NULL ORDER BY duration_ms DESC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
