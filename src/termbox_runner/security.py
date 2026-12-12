@@ -885,3 +885,7 @@ def is_sigill_exit_code(exit_code: int) -> bool:
 def is_cmd_not_found_exit_code(exit_code: int) -> bool:
     """Check if exit code corresponds to shell command not found (127)."""
     return exit_code == 127
+
+def is_cmd_not_executable_exit_code(exit_code: int) -> bool:
+    """Check if exit code corresponds to command not executable (126)."""
+    return exit_code == 126
