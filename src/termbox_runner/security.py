@@ -910,3 +910,7 @@ def build_tmpfs_flag(container_path: str, size_mb: int = 64) -> list[str]:
 def build_hostname_flag(hostname: str) -> list[str]:
     """Build Docker --hostname CLI flags."""
     return ["--hostname", hostname]
+
+def build_workdir_flag(workdir: str) -> list[str]:
+    """Build Docker -w workdir CLI flags."""
+    return ["-w", workdir]
