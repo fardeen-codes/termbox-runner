@@ -1047,3 +1047,7 @@ def build_sarif_driver_block(name: str = "termbox-runner", version: str = "2.1.0
 def format_junit_testsuite_open(name: str, tests: int, failures: int, time_s: float) -> str:
     """Format opening <testsuite> XML tag."""
     return f'<testsuite name="{name}" tests="{tests}" failures="{failures}" time="{time_s:.3f}">'
+
+def format_junit_testsuite_close() -> str:
+    """Format closing </testsuite> XML tag."""
+    return "</testsuite>"
