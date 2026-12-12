@@ -1051,3 +1051,8 @@ def format_junit_testsuite_open(name: str, tests: int, failures: int, time_s: fl
 def format_junit_testsuite_close() -> str:
     """Format closing </testsuite> XML tag."""
     return "</testsuite>"
+
+def format_markdown_heading(text: str, level: int = 2) -> str:
+    """Format Markdown heading with clamped level [1, 6]."""
+    lvl = max(1, min(6, level))
+    return f"{'#' * lvl} {text}"
