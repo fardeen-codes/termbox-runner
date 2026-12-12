@@ -1303,3 +1303,7 @@ def detect_python_child_process_error(output: str) -> bool:
 def detect_python_process_lookup_error(output: str) -> bool:
     """Detect Python ProcessLookupError exception."""
     return "processlookuperror:" in output.lower()
+
+def detect_python_file_exists_error(output: str) -> bool:
+    """Detect Python FileExistsError exception."""
+    return "fileexistserror:" in output.lower()
