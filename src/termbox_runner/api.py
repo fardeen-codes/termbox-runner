@@ -1312,3 +1312,8 @@ async def get_tail_ratio_endpoint(storage: RunStorage = Depends(get_storage_depe
 async def get_runs_for_task_endpoint(task_id: str, limit: int = 50, storage: RunStorage = Depends(get_storage_dependency)):
     from termbox_runner.storage import query_runs_by_task_id, count_runs_by_task_id
     return {"task_id": task_id, "count": await count_runs_by_task_id(storage, task_id), "run_ids": await query_runs_by_task_id(storage, task_id, limit)}
+
+@app.get("/stats/finished-counts")
+async def get_finished_counts_endpoint(storage: RunStorage = Depends(get_storage_dependency)):
+    from termbox_runner.storage import count_finished_runs, count_unfinished_runs
+    return {"finished": await count_finished_runs(storage), "unfinished": await count_unfinished_runs(storage)}
