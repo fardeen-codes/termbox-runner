@@ -488,3 +488,32 @@ def test_batch_78_v20_exporters():
     assert '"run-v20-exp"' in serialize_manifests_jsonl([m])
     assert format_kv_line("a", 1) == "a=1"
     assert 'time="0.100"' in format_junit_testcase_xml("c", "n", 100.0)
+
+
+def test_batch_89_v21_exporters():
+    from termbox_runner.export import (
+        build_sarif_driver_block,
+        format_junit_testsuite_open,
+        format_junit_testsuite_close,
+        format_markdown_heading,
+        format_markdown_blockquote,
+        format_markdown_code_inline,
+        get_runs_csv_header,
+        get_ndjson_content_type,
+        get_sarif_content_type,
+        get_prometheus_content_type,
+        get_webhook_timestamp_header,
+        wrap_ansi_underline,
+    )
+    assert build_sarif_driver_block()["version"] == "2.1.0"
+    assert '<testsuite name="s" tests="1" failures="0" time="0.500">' == format_junit_testsuite_open("s", 1, 0, 0.5)
+    assert format_junit_testsuite_close() == "</testsuite>"
+    assert format_markdown_heading("Title", 3) == "### Title"
+    assert format_markdown_blockquote("a\nb") == "> a\n> b"
+    assert format_markdown_code_inline("x") == "`x`"
+    assert get_runs_csv_header() == "run_id,exit_code,duration_ms"
+    assert get_ndjson_content_type() == "application/x-ndjson"
+    assert get_sarif_content_type() == "application/sarif+json"
+    assert "text/plain" in get_prometheus_content_type()
+    assert get_webhook_timestamp_header(123) == {"X-Termbox-Timestamp": "123"}
+    assert "\033[4mhi\033[0m" == wrap_ansi_underline("hi")
