@@ -694,3 +694,5 @@ TEMPLATES["go-vet-shadow"] = BenchmarkTemplate(id="go-vet-shadow", name="Go Vet 
 TEMPLATES["go-revive"] = BenchmarkTemplate(id="go-revive", name="Revive Go Linter", category="Linting", description="Runs fast configurable Go linter revive.", task=TaskSubmission(image="golang:1.22-alpine", main_cmd="go version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["rust-outdated"] = BenchmarkTemplate(id="rust-outdated", name="Cargo Outdated Deps", category="Rust", description="Checks Cargo.toml for newer crate versions.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
+
+TEMPLATES["rust-msrv"] = BenchmarkTemplate(id="rust-msrv", name="Cargo MSRV Checker", category="Rust", description="Verifies minimum supported Rust version.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
