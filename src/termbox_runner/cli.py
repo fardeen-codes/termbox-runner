@@ -576,3 +576,7 @@ def cmd_finished_counts(server_url: str):
 def cmd_quartile_dispersion(server_url: str):
     with httpx.Client(base_url=server_url, timeout=5.0) as client:
         print(client.get("/stats/quartile-dispersion").json())
+
+def cmd_fastest_runs(server_url: str, limit: int = 20):
+    with httpx.Client(base_url=server_url, timeout=5.0) as client:
+        print(client.get(f"/runs/order/fastest?limit={limit}").json())
