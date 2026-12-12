@@ -1056,3 +1056,7 @@ def format_markdown_heading(text: str, level: int = 2) -> str:
     """Format Markdown heading with clamped level [1, 6]."""
     lvl = max(1, min(6, level))
     return f"{'#' * lvl} {text}"
+
+def format_markdown_blockquote(text: str) -> str:
+    """Format multi-line Markdown blockquote."""
+    return "\n".join(f"> {line}" for line in text.splitlines())
