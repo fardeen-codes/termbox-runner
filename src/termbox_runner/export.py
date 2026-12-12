@@ -1068,3 +1068,7 @@ def format_markdown_code_inline(text: str) -> str:
 def get_runs_csv_header() -> str:
     """Return standard CSV header for exported run summaries."""
     return "run_id,exit_code,duration_ms"
+
+def get_ndjson_content_type() -> str:
+    """Return standard MIME type for NDJSON exports."""
+    return "application/x-ndjson"
