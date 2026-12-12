@@ -906,3 +906,7 @@ def build_bind_mount_flag(host_path: str, container_path: str, readonly: bool = 
 def build_tmpfs_flag(container_path: str, size_mb: int = 64) -> list[str]:
     """Build Docker --tmpfs CLI flags with nosuid,nodev,noexec."""
     return ["--tmpfs", f"{container_path}:rw,noexec,nosuid,nodev,size={size_mb}m"]
+
+def build_hostname_flag(hostname: str) -> list[str]:
+    """Build Docker --hostname CLI flags."""
+    return ["--hostname", hostname]
