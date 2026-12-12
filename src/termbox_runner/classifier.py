@@ -1339,3 +1339,8 @@ def detect_go_closed_channel_send(output: str) -> bool:
 def detect_go_close_closed_channel(output: str) -> bool:
     """Detect Go runtime panic: close of closed channel."""
     return "close of closed channel" in output.lower()
+
+def detect_rust_e0425_error(output: str) -> bool:
+    """Detect Rust E0425 cannot find value in this scope."""
+    low = output.lower()
+    return "e0425" in low or "cannot find value" in low
