@@ -706,3 +706,40 @@ def test_batch_78_v20_classifiers():
     assert detect_node_uri_error("URIError: URI malformed") is True
     assert detect_node_ipc_closed("Error [ERR_IPC_CHANNEL_CLOSED]: Channel closed") is True
     assert detect_posix_epipe_error("BrokenPipeError: [Errno 32] Broken pipe") is True
+
+
+def test_batch_89_v21_classifiers():
+    from termbox_runner.classifier import (
+        detect_python_child_process_error,
+        detect_python_process_lookup_error,
+        detect_python_file_exists_error,
+        detect_python_not_a_directory_error,
+        detect_python_interrupted_error,
+        detect_python_future_warning,
+        detect_python_syntax_warning,
+        detect_java_security_exception,
+        detect_java_interrupted_exception,
+        detect_go_closed_channel_send,
+        detect_go_close_closed_channel,
+        detect_rust_e0425_error,
+        detect_rust_e0433_error,
+        detect_node_eval_error,
+        detect_node_headers_sent_error,
+        detect_posix_etimedout_error,
+    )
+    assert detect_python_child_process_error("ChildProcessError: failed") is True
+    assert detect_python_process_lookup_error("ProcessLookupError: [Errno 3]") is True
+    assert detect_python_file_exists_error("FileExistsError: [Errno 17]") is True
+    assert detect_python_not_a_directory_error("NotADirectoryError: [Errno 20]") is True
+    assert detect_python_interrupted_error("InterruptedError: [Errno 4]") is True
+    assert detect_python_future_warning("FutureWarning: behavior will change") is True
+    assert detect_python_syntax_warning("SyntaxWarning: invalid escape sequence") is True
+    assert detect_java_security_exception("java.lang.SecurityException: denied") is True
+    assert detect_java_interrupted_exception("java.lang.InterruptedException") is True
+    assert detect_go_closed_channel_send("panic: send on closed channel") is True
+    assert detect_go_close_closed_channel("panic: close of closed channel") is True
+    assert detect_rust_e0425_error("error[E0425]: cannot find value `x` in this scope") is True
+    assert detect_rust_e0433_error("error[E0433]: failed to resolve: use of undeclared crate") is True
+    assert detect_node_eval_error("EvalError: illegal eval") is True
+    assert detect_node_headers_sent_error("Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers") is True
+    assert detect_posix_etimedout_error("Error: connect ETIMEDOUT") is True
