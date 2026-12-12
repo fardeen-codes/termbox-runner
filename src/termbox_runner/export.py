@@ -1064,3 +1064,7 @@ def format_markdown_blockquote(text: str) -> str:
 def format_markdown_code_inline(text: str) -> str:
     """Wrap text in inline Markdown backticks."""
     return f"`{text}`"
+
+def get_runs_csv_header() -> str:
+    """Return standard CSV header for exported run summaries."""
+    return "run_id,exit_code,duration_ms"
