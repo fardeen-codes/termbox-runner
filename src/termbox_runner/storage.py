@@ -1415,3 +1415,10 @@ async def get_run_created_at(storage, run_id: str) -> str | None:
     async with conn.execute("SELECT created_at FROM runs WHERE run_id = ?", (run_id,)) as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def get_run_finished_at(storage, run_id: str) -> str | None:
+    """Fetch ISO finished_at timestamp for run_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT finished_at FROM runs WHERE run_id = ?", (run_id,)) as cur:
+        row = await cur.fetchone()
+        return row[0] if row else None
