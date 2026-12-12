@@ -893,3 +893,7 @@ def is_cmd_not_executable_exit_code(exit_code: int) -> bool:
 def format_cgroup_io_max(maj_min: str, rbps: int, wbps: int) -> str:
     """Format cgroup v2 io.max rule string."""
     return f"{maj_min} rbps={rbps} wbps={wbps}"
+
+def format_cgroup_oom_group(enabled: bool) -> str:
+    """Format cgroup v2 memory.oom.group flag ('1' or '0')."""
+    return "1" if enabled else "0"
