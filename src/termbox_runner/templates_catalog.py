@@ -696,3 +696,5 @@ TEMPLATES["go-revive"] = BenchmarkTemplate(id="go-revive", name="Revive Go Linte
 TEMPLATES["rust-outdated"] = BenchmarkTemplate(id="rust-outdated", name="Cargo Outdated Deps", category="Rust", description="Checks Cargo.toml for newer crate versions.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=20.0)))
 
 TEMPLATES["rust-msrv"] = BenchmarkTemplate(id="rust-msrv", name="Cargo MSRV Checker", category="Rust", description="Verifies minimum supported Rust version.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
+
+TEMPLATES["docker-hadolint"] = BenchmarkTemplate(id="docker-hadolint", name="Hadolint Best Practices", category="Infra", description="Lints Dockerfiles for security and caching.", task=TaskSubmission(image="hadolint/hadolint:latest-alpine", main_cmd="hadolint --version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
