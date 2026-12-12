@@ -897,3 +897,8 @@ def format_cgroup_io_max(maj_min: str, rbps: int, wbps: int) -> str:
 def format_cgroup_oom_group(enabled: bool) -> str:
     """Format cgroup v2 memory.oom.group flag ('1' or '0')."""
     return "1" if enabled else "0"
+
+def build_bind_mount_flag(host_path: str, container_path: str, readonly: bool = True) -> list[str]:
+    """Build Docker -v bind mount CLI flags."""
+    mode = "ro" if readonly else "rw"
+    return ["-v", f"{host_path}:{container_path}:{mode}"]
