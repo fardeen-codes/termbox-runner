@@ -680,3 +680,5 @@ TEMPLATES["pytest-env"] = BenchmarkTemplate(id="pytest-env", name="Pytest Env Pl
 TEMPLATES["pytest-socket"] = BenchmarkTemplate(id="pytest-socket", name="Pytest Socket Blocker", category="Testing", description="Disables network sockets during pytest runs.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Socket OK", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
 
 TEMPLATES["pytest-deadfixtures"] = BenchmarkTemplate(id="pytest-deadfixtures", name="Pytest Dead Fixtures", category="Linting", description="Detects unused pytest fixtures.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Fixtures OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["python-pydocstyle"] = BenchmarkTemplate(id="python-pydocstyle", name="Pydocstyle Docstring Check", category="Linting", description="Checks Python docstring conventions.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Pydocstyle OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
