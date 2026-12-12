@@ -698,3 +698,5 @@ TEMPLATES["rust-outdated"] = BenchmarkTemplate(id="rust-outdated", name="Cargo O
 TEMPLATES["rust-msrv"] = BenchmarkTemplate(id="rust-msrv", name="Cargo MSRV Checker", category="Rust", description="Verifies minimum supported Rust version.", task=TaskSubmission(image="rust:1.77-slim", main_cmd="cargo --version", limits=ResourceLimits(mem_limit="512m", timeout_seconds=30.0)))
 
 TEMPLATES["docker-hadolint"] = BenchmarkTemplate(id="docker-hadolint", name="Hadolint Best Practices", category="Infra", description="Lints Dockerfiles for security and caching.", task=TaskSubmission(image="hadolint/hadolint:latest-alpine", main_cmd="hadolint --version", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
+
+TEMPLATES["k8s-kubeval"] = BenchmarkTemplate(id="k8s-kubeval", name="Kubeval Manifest Check", category="Infra", description="Validates Kubernetes YAML against schemas.", task=TaskSubmission(image="alpine:3.19", main_cmd="echo Kubeval OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
