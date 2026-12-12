@@ -1436,3 +1436,10 @@ async def count_finished_runs(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE finished_at IS NOT NULL") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def count_unfinished_runs(storage) -> int:
+    """Count runs with null finished_at timestamp."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT COUNT(*) FROM runs WHERE finished_at IS NULL") as cur:
+        row = await cur.fetchone()
+        return int(row[0]) if row else 0
