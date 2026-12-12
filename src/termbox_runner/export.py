@@ -1084,3 +1084,7 @@ def get_prometheus_content_type() -> str:
 def get_webhook_timestamp_header(ts_epoch: int) -> dict[str, str]:
     """Return X-Termbox-Timestamp HTTP header."""
     return {"X-Termbox-Timestamp": str(ts_epoch)}
+
+def wrap_ansi_underline(text: str) -> str:
+    """Wrap text in ANSI underline escape codes."""
+    return f"\033[4m{text}\033[0m"
