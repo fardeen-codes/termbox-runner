@@ -1357,3 +1357,8 @@ def detect_node_eval_error(output: str) -> bool:
 def detect_node_headers_sent_error(output: str) -> bool:
     """Detect Node.js ERR_HTTP_HEADERS_SENT error."""
     return "err_http_headers_sent" in output.lower()
+
+def detect_posix_etimedout_error(output: str) -> bool:
+    """Detect POSIX ETIMEDOUT connection timed out error."""
+    low = output.lower()
+    return "etimedout" in low or "connection timed out" in low
