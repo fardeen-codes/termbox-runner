@@ -103,3 +103,9 @@ def test_batch_78_v20_cli_commands():
     from termbox_runner import cli
     for fn in ("cmd_stdout_runs", "cmd_tail_ratio", "cmd_task_runs"):
         assert callable(getattr(cli, fn))
+
+
+def test_batch_89_v21_cli_commands():
+    from termbox_runner import cli
+    for fn in ("cmd_finished_counts", "cmd_quartile_dispersion", "cmd_fastest_runs", "cmd_slowest_runs"):
+        assert callable(getattr(cli, fn))
