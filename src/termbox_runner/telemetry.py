@@ -777,3 +777,10 @@ def calculate_tail_latency_ratio(durations: list[float]) -> float:
     if p50 <= 0:
         return 0.0
     return calculate_p99(durations) / p50
+
+def calculate_p02(durations: list[float]) -> float:
+    """Calculate 2nd percentile latency."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[int(len(s) * 0.02)]
