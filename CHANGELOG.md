@@ -168,3 +168,10 @@
 - Added Python, Java, Go, Rust E0596/E0308, Node.js, and POSIX EPIPE classifiers.
 - Added 12 profiling, SBOM, and security templates (Scalene, Memray, Flamegraph, Syft, Grype, TruffleHog).
 - Added CycloneDX, SPDX, OTLP, CloudEvents v1.0 exporters, winsorized mean, tail ratio, and 3 API/CLI endpoints.
+
+## [2.1.0] - 2026-12-12
+### Added
+- Added POSIX exit code checks, cgroup io.max/oom.group, and Docker CLI flag builders.
+- Added Python, Java, Go channel, Rust E0425/E0433, Node.js, and ETIMEDOUT classifiers.
+- Added 14 linter/infra templates (revive, rust-msrv, hadolint, kubeval, sqlcheck).
+- Added SARIF driver, JUnit tags, Markdown helpers, quartile dispersion, and 4 API/CLI endpoints.
