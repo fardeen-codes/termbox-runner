@@ -1443,3 +1443,10 @@ async def count_unfinished_runs(storage) -> int:
     async with conn.execute("SELECT COUNT(*) FROM runs WHERE finished_at IS NULL") as cur:
         row = await cur.fetchone()
         return int(row[0]) if row else 0
+
+async def query_runs_by_duration_asc(storage, limit: int = 20) -> list[str]:
+    """Fetch run IDs ordered by ascending duration_ms."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT run_id FROM runs WHERE duration_ms IS NOT NULL ORDER BY duration_ms ASC LIMIT ?", (limit,)) as cur:
+        rows = await cur.fetchall()
+        return [r[0] for r in rows]
