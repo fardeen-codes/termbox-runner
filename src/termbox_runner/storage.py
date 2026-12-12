@@ -1422,3 +1422,10 @@ async def get_run_finished_at(storage, run_id: str) -> str | None:
     async with conn.execute("SELECT finished_at FROM runs WHERE run_id = ?", (run_id,)) as cur:
         row = await cur.fetchone()
         return row[0] if row else None
+
+async def get_run_parent_id(storage, run_id: str) -> str | None:
+    """Fetch parent_run_id lineage pointer for run_id."""
+    conn = await storage.get_connection()
+    async with conn.execute("SELECT parent_run_id FROM runs WHERE run_id = ?", (run_id,)) as cur:
+        row = await cur.fetchone()
+        return row[0] if row else None
