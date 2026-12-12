@@ -521,3 +521,36 @@ def test_batch_78_v20_security():
     assert is_timeout_exit_code(124) is True
     assert is_sigterm_exit_code(143) is True
     assert is_sigsegv_exit_code(139) is True
+
+
+def test_batch_89_v21_security():
+    from termbox_runner.security import (
+        is_sigkill_exit_code,
+        is_sigabrt_exit_code,
+        is_sigbus_exit_code,
+        is_sigfpe_exit_code,
+        is_sigill_exit_code,
+        is_cmd_not_found_exit_code,
+        is_cmd_not_executable_exit_code,
+        format_cgroup_io_max,
+        format_cgroup_oom_group,
+        build_bind_mount_flag,
+        build_tmpfs_flag,
+        build_hostname_flag,
+        build_workdir_flag,
+        build_cap_drop_all_flag,
+    )
+    assert is_sigkill_exit_code(137) is True
+    assert is_sigabrt_exit_code(134) is True
+    assert is_sigbus_exit_code(135) is True
+    assert is_sigfpe_exit_code(136) is True
+    assert is_sigill_exit_code(132) is True
+    assert is_cmd_not_found_exit_code(127) is True
+    assert is_cmd_not_executable_exit_code(126) is True
+    assert format_cgroup_io_max("8:0", 1048576, 1048576) == "8:0 rbps=1048576 wbps=1048576"
+    assert format_cgroup_oom_group(True) == "1"
+    assert build_bind_mount_flag("/a", "/b", True) == ["-v", "/a:/b:ro"]
+    assert build_tmpfs_flag("/tmp", 32) == ["--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=32m"]
+    assert build_hostname_flag("box") == ["--hostname", "box"]
+    assert build_workdir_flag("/app") == ["-w", "/app"]
+    assert build_cap_drop_all_flag() == ["--cap-drop=ALL"]
