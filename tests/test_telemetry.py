@@ -410,3 +410,23 @@ def test_batch_78_v20_telemetry():
     assert calculate_percentile_rank(50.0, vals) == 50.0
     assert estimate_throughput_tpm(10, 60000.0) == 10.0
     assert calculate_tail_latency_ratio(vals) > 1.0
+
+
+def test_batch_89_v21_telemetry():
+    from termbox_runner.telemetry import (
+        calculate_p02,
+        calculate_p08,
+        calculate_p35,
+        calculate_p65,
+        calculate_p92,
+        calculate_p97,
+        calculate_quartile_dispersion,
+    )
+    vals = [float(i) for i in range(1, 101)]
+    assert calculate_p02(vals) == 3.0
+    assert calculate_p08(vals) == 9.0
+    assert calculate_p35(vals) == 36.0
+    assert calculate_p65(vals) == 66.0
+    assert calculate_p92(vals) == 93.0
+    assert calculate_p97(vals) == 98.0
+    assert calculate_quartile_dispersion(vals) > 0.0
