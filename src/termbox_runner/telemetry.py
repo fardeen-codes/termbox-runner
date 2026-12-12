@@ -798,3 +798,10 @@ def calculate_p35(durations: list[float]) -> float:
         return 0.0
     s = sorted(durations)
     return s[int(len(s) * 0.35)]
+
+def calculate_p65(durations: list[float]) -> float:
+    """Calculate 65th percentile latency."""
+    if not durations:
+        return 0.0
+    s = sorted(durations)
+    return s[min(int(len(s) * 0.65), len(s) - 1)]
