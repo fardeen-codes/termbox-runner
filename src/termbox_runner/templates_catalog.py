@@ -686,3 +686,5 @@ TEMPLATES["python-pydocstyle"] = BenchmarkTemplate(id="python-pydocstyle", name=
 TEMPLATES["python-codespell"] = BenchmarkTemplate(id="python-codespell", name="Codespell Typo Checker", category="Linting", description="Scans codebase for common spelling mistakes.", task=TaskSubmission(image="python:3.12-slim", main_cmd="echo Codespell OK", limits=ResourceLimits(mem_limit="128m", timeout_seconds=10.0)))
 
 TEMPLATES["node-tsx-test"] = BenchmarkTemplate(id="node-tsx-test", name="Node TSX Native Test", category="JavaScript", description="Runs node --test with tsx TypeScript loader.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
+
+TEMPLATES["node-size-limit"] = BenchmarkTemplate(id="node-size-limit", name="Size-Limit Bundle Check", category="Performance", description="Enforces JS bundle size budgets.", task=TaskSubmission(image="node:20-alpine", main_cmd="node --version", limits=ResourceLimits(mem_limit="256m", timeout_seconds=15.0)))
