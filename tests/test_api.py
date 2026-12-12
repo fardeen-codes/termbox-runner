@@ -293,3 +293,10 @@ async def test_batch_78_v20_endpoints(async_client: AsyncClient):
     for path in ("/stats/stdout-runs", "/stats/tail-ratio", "/runs/filter/task/sample-task"):
         res = await async_client.get(path)
         assert res.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_batch_89_v21_endpoints(async_client: AsyncClient):
+    for path in ("/stats/finished-counts", "/stats/quartile-dispersion", "/runs/order/fastest", "/runs/order/slowest"):
+        res = await async_client.get(path)
+        assert res.status_code == 200
