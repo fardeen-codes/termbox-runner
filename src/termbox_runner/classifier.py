@@ -1307,3 +1307,7 @@ def detect_python_process_lookup_error(output: str) -> bool:
 def detect_python_file_exists_error(output: str) -> bool:
     """Detect Python FileExistsError exception."""
     return "fileexistserror:" in output.lower()
+
+def detect_python_not_a_directory_error(output: str) -> bool:
+    """Detect Python NotADirectoryError exception."""
+    return "notadirectoryerror:" in output.lower()
